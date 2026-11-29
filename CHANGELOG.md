@@ -23,8 +23,48 @@
 
 #### Changed
 
+- **`<.alert_dialog>` keeps focus in the list when the confirm deletes its
+  opener.** Before, deleting a table row from its own Delete button with the
+  keyboard dropped focus on the page body, so nothing showed where the user
+  was. Now focus moves to the same control in the row that took its place
+  (measured in Chrome), or that row's first control if it is built
+  differently. When nothing is left, it goes to the empty state's first
+  control, or to the list or page section that held it. You get this with the
+  dialog inside the row it deletes, the `petal.gen.live` shape. A dialog
+  outside the row only gets it when the row goes before the dialog has
+  finished closing. So usually not with `phx-remove` on the row, not with
+  reduced motion and not on a slow reply. It acts when the dialog is opened
+  or answered from the keyboard, or by assistive technology that clicks the
+  `:trigger` or the dialog's buttons without a pointer. Mouse and touch users
+  get exactly what they had before, and focus the user moved is never taken.
+  The hooks change, nothing else: no new attr and no markup change.
+
 - **jason `~> 1.3`** (was `~> 1.2`): the JSON report uses
   `Jason.OrderedObject`, added in jason 1.3.0.
+- **`<.field>` ties its help text and errors to the control.** A field
+  with errors showed them, but a screen reader on the input heard
+  neither that it was invalid nor what was wrong. Now the control gets
+  `aria-invalid="true"` while there are errors, and `aria-describedby`
+  naming the help text and then the errors, after any value you pass
+  yourself. Two ids are added, `<id>-help` on the help text and
+  `<id>-errors` on a new `<div class="pc-form-field-errors">` that wraps
+  all of a field's `<p class="pc-form-field-error">` messages. Your own
+  `aria-invalid` wins, `false` included. A field with no id gets no ids,
+  so nothing names a missing element (a `number-field` with only a name
+  uses the id it already derives, `number_field_<name>`). A checkbox's
+  help text is inside its label already, so it is not named twice. On
+  checkbox-group, radio-group and radio-card every option's input
+  carries both attributes. `combobox` and `range-dual` are not covered
+  yet. Spacing is unchanged with the default wrapper. What to check
+  after you upgrade: a child selector such as
+  `.pc-form-field-wrapper > .pc-form-field-error` no longer matches
+  (use a descendant selector), exact-markup snapshot tests see the new
+  attributes and the wrapper div, and a flex or grid `wrapper_class`
+  now lays out the messages as one item, stacked inside the div,
+  instead of one item each. So with `wrapper_class="flex"` several
+  messages stack instead of sitting side by side, and with a `gap-*`
+  in a column or grid wrapper the gap no longer applies between
+  messages (with `gap-2`, two messages sit 8px closer).
 
 #### Fixed
 
@@ -129,6 +169,39 @@
   fails if a `pc-*` rule lands outside the layer again (seven
   reduced-motion and Firefox date-input rules stay outside, and the test
   names each one).
+- **`<.separator>` shows on a dark card.** In dark mode its line was an
+  opaque gray-800, one step from a card's gray-900, so the "or" divider
+  on a sign-in card all but disappeared (about 1.2 to 1). The
+  horizontal line and both flanks of a labelled one now wear the
+  hairline a card's border, table rows and the dropdown and command
+  separators already use, `dark:bg-gray-400/17`, which takes its
+  contrast from the surface under it. Light mode, the vertical
+  separator and `<.hr>` are unchanged. On the bare dark page the line
+  is a touch fainter than before (it matches a table row there), so a
+  dark screenshot test of a separator will see a new colour.
+- **Overlays no longer take their text styles from where they sit.**
+  An overlay is a DOM child of its call site, so an `<.alert_dialog>`
+  in a `text-right whitespace-nowrap uppercase tabular-nums` table cell
+  opened right-aligned and in capitals, with its description on one
+  line running off the panel. Text alignment, wrapping, case, tracking,
+  italics, numeral style and the cursor no longer come from the
+  container on the alert dialog, command dialog, modal, slide over,
+  dropdown menu, popover, context menu, hover card, tooltip and date
+  picker panel. Font weight, size, line height, colour and text
+  selection still inherit, as they did, because an app sets those on
+  `body` and wants them in its overlays. To style an overlay's text, put
+  the class on the element that holds it, and it still wins: `class` on
+  `<.alert_dialog>`, `<.modal>`, `<.slide_over>` and `<.command_dialog>`;
+  `panel_class` on `<.popover>` and `<.date_picker>`;
+  `menu_items_wrapper_class` on `<.dropdown>`; `content_class` on
+  `<.tooltip>`; `card_class` on `<.hover_card>`; `menu_class` on
+  `<.context_menu>`. A text class on the wrapper `class` of a tooltip,
+  popover, dropdown, hover card or date picker no longer reaches the
+  panel (it reached it before only by inheritance): move it to the attr
+  above. If you set tracking or tabular figures on `body` for the whole
+  app, overlays now drop them, so put them on the component too. A
+  wrapper you added only to undo the cell's alignment, such as a
+  `text-start` around a dialog, can go.
 
 ### 4.18.1 - 2026-11-20
 
