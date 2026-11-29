@@ -1641,6 +1641,10 @@ export const PetalInputOTP = {
       const input = this.input;
       const max = this.slots.length;
       const pasted = this.clean(text);
+      // Nothing the pattern accepts: swallow the paste and leave the field
+      // as it was. Carrying on would delete the selection and put nothing
+      // in its place.
+      if (!pasted) return;
       const next =
         pasted.length >= max
           ? pasted.slice(0, max)

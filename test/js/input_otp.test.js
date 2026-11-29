@@ -242,6 +242,20 @@ describe("paste", () => {
     expect(seen.inputs).toEqual([]);
   });
 
+  it("a paste the pattern rejects whole leaves selected digits alone", () => {
+    const { el, input } = mount({ value: "123456" });
+    const seen = listen(el, input);
+    input.focus();
+    input.setSelectionRange(2, 4);
+    const ev = paste(input, "abc");
+    expect(ev.defaultPrevented).toBe(true);
+    expect(input.value).toBe("123456");
+    expect(input.selectionStart).toBe(2);
+    expect(input.selectionEnd).toBe(4);
+    expect(seen.inputs).toEqual([]);
+    expect(seen.completes).toEqual([]);
+  });
+
   it("the slot count sets the cut for a length other than 6", () => {
     const { el, input } = mount({ length: 4 });
     const seen = listen(el, input);

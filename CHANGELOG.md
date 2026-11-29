@@ -40,10 +40,12 @@
   value as it was fires nothing. `maxlength` stays on the input. If your
   app has its own paste handler on the field or on an element around it,
   remove it when you upgrade: the event still reaches it, so a handler
-  that writes the paste itself inserts a part code twice. A paste is now done by script, so the browser's undo
-  step for it is gone. Text that arrives without a paste event, such as
-  an IME commit or the Android keyboard's clipboard chip, is still cut
-  before it is cleaned.
+  that writes the paste itself inserts a part code twice. A paste with
+  nothing the pattern accepts (letters into a numeric field) changes
+  nothing, even with digits selected. A paste is now done by script, so
+  the browser's undo step for it is gone. Text that arrives without a
+  paste event, such as an IME commit or the Android keyboard's clipboard
+  chip, is still cut before it is cleaned.
 - **A full `input_otp` still shows focus.** Once every slot was filled,
   no slot was marked active, so a focused field with a whole code looked
   the same as one without focus. The last slot now stays active while
