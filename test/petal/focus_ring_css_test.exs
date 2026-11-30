@@ -150,6 +150,25 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
+  # The overlay arrows sit on the slide image, where no one ring colour reads
+  # on every photo: a gray-900 band against the white glass button and a
+  # white ring outside it, so one of the two always reads.
+  test "the carousel's overlay arrows ring in two tones", %{rules: rules} do
+    body = rule_body(rules, ".pc-carousel__button--overlay")
+
+    for utility <- [
+          "focus:outline-hidden",
+          "focus-visible:ring-2",
+          "focus-visible:ring-white",
+          "focus-visible:ring-offset-2",
+          "focus-visible:ring-offset-gray-900"
+        ] do
+      assert has_utility?(body, utility), "the overlay arrow has no #{utility}: #{body}"
+    end
+
+    refute body =~ "ring-primary", "the overlay arrow still rings primary: #{body}"
+  end
+
   # The resting halo marks the error; on focus the ring turns solid danger.
   # Where a light halo sits under the ring, the light ring is danger-600:
   # danger-500 measured 2.77 to 1 against the halo it replaces (600 computes

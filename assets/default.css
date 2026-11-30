@@ -8196,13 +8196,15 @@
   /* Overlay button styles - inspired by Embla Carousel */
   /* Light glass in both schemes on purpose: these float on imagery,
      not on the page surface. */
+  /* The focus ring is two-tone because it sits on a photo: a dark band
+     against the white button and a white ring outside it, so one always reads. */
   .pc-carousel__button--overlay {
     @apply absolute top-1/2 -translate-y-1/2 z-30 w-10 h-10 md:w-12 md:h-12 rounded-full;
     @apply flex items-center justify-center cursor-pointer;
     @apply shadow-lg text-gray-800/80 bg-white/55 backdrop-blur-md ring-1 ring-white/30;
     @apply transition-all duration-200 ease-in-out;
     @apply hover:bg-white/75 hover:shadow-xl;
-    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-gray-900;
     @apply border-0;
   }
 
