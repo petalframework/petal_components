@@ -44,8 +44,10 @@
   both. The resting red halo is unchanged. Inside an alert, the close
   button rings in its own colour, and buttons in the actions slot ring
   white on a dark alert and dark gray on a light alert in dark mode, so
-  the ring shows on the alert's colour. The stepper's steps and the chat
-  composer had no ring at all; they now have the house ring. The chat
+  the ring shows on the alert's colour. The stepper's steps had no ring
+  at all, and the chat composer's text box changed only its border
+  colour (plus the 1px ring of `@tailwindcss/forms` where that plugin
+  is loaded); both now have the house ring. The chat
   tool call summary and the questionnaire's scale step fill a clipped
   card or row, so their ring is drawn inside them. Rings that sat next
   to `outline-none` now sit next to `outline-hidden`, which looks the
