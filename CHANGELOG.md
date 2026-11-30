@@ -27,9 +27,9 @@
   half strength. It measured 1.9 to 1 against a light page and 2.1 to 1
   against a dark one, under the usual 3 to 1 floor for a focus
   indicator. It is now `primary-500` at full strength, the same width and
-  offset as before, only solid: 3.6 to 1 or more in light and 3.9 to 1
-  or more in dark, on the page and card colours we measured (white, gray-50,
-  gray-950, gray-900 and gray-800, in Chrome on the default colours).
+  offset as before, only solid: 3.3 to 1 or more in light and 4.2 to 1
+  or more in dark, on the page, card and dropdown colours we measured
+  (white, gray-50, gray-950 and gray-900, in Chrome on the default colours).
   Every component with a ring changes, in both themes. The ring still
   shows where it showed before: on Tab for buttons and links, and on
   click too for text fields and the wrappers around them, as before.
