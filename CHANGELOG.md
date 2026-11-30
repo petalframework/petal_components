@@ -26,9 +26,9 @@
 - **The focus ring is solid.** The focus ring was the primary colour at
   half strength. It measured 1.9 to 1 against a light page and 2.1 to 1
   against a dark one, under the usual 3 to 1 floor for a focus
-  indicator. It is now `primary-500` at full strength, the same 2px ring
-  with no offset: 3.6 to 1 or more in light and 3.9 to 1 or more in
-  dark, on the page and card colours we measured (white, gray-50,
+  indicator. It is now `primary-500` at full strength, the same width and
+  offset as before, only solid: 3.6 to 1 or more in light and 3.9 to 1
+  or more in dark, on the page and card colours we measured (white, gray-50,
   gray-950, gray-900 and gray-800, in Chrome on the default colours).
   Every component with a ring changes, in both themes. The ring still
   shows where it showed before: on Tab for buttons and links, and on
@@ -46,8 +46,9 @@
   but leaves Windows High Contrast an outline to show where it drops the
   ring. If you copied the old recipe into your own markup, search for
   `ring-primary-500/50` and drop the `/50`; change `ring-danger-500/40`
-  after `focus-visible:` or `focus-within:` to `ring-danger-500`; and
-  swap `outline-none` for `outline-hidden` beside a ring. Your agent's
+  or `ring-danger-500/50` after `focus-visible:` or `focus-within:` to
+  `ring-danger-500`; and swap `outline-none` for `outline-hidden`
+  beside a ring. Your agent's
   instructions still teach the faded ring until you refresh them: run
   `mix usage_rules.sync` again if you use it, and update the
   petal-design skill or plugin if you installed it. If your theme sets a
