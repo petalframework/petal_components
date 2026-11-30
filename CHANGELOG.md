@@ -29,34 +29,40 @@
   indicator. It is now `primary-500` at full strength, the same width and
   offset as before, only solid: 3.3 to 1 or more in light and 4.2 to 1
   or more in dark, on the page, card and dropdown colours we measured
-  (white, gray-50, gray-950 and gray-900, in Chrome on the default colours).
-  Every component with a ring changes, in both themes. The ring still
-  shows where it showed before: on Tab for buttons and links, and on
-  click too for text fields and the wrappers around them, as before.
+  (white, gray-50, gray-950 and gray-900, in Chrome on the default
+  colours). Every component with a ring changes, in both themes. The
+  ring still shows where it showed before: on Tab for buttons and
+  links, and on click too for text fields and the wrappers around them,
+  as before.
   Anything filled with the primary colour now looks slightly larger
   when focused, because the ring is close to its fill: a solid primary
-  button, a checked checkbox or radio, a switch that is on. A field with
-  an error rings in solid `danger-600` when focused in light mode and
-  `danger-500` in dark (`danger-500` measured under 3 to 1 against the
-  light red halo it replaces); its resting red halo is unchanged. Inside an alert, the close button rings in its own
-  colour, and buttons in the actions slot ring white on a dark alert and
-  dark gray on a light alert in dark mode, so the ring shows on the
-  alert's colour. The stepper's steps and the chat composer had no ring
-  at all; they now have the house ring. Rings that sat next to
-  `outline-none` now sit next to `outline-hidden`, which looks the same
-  but leaves Windows High Contrast an outline to show where it drops the
-  ring. If you copied the old recipe into your own markup, search for
-  `ring-primary-500/50` and drop the `/50`; change `ring-danger-500/40`
-  or `ring-danger-500/50` after `focus-visible:` or `focus-within:` to
-  `ring-danger-500`, or to `ring-danger-600` with a `dark:` pair of
-  `ring-danger-500` where it replaces a light red halo; and swap `outline-none` for `outline-hidden`
-  beside a ring. Your agent's
-  instructions still teach the faded ring until you refresh them: run
-  `mix usage_rules.sync` again if you use it, and update the
-  petal-design skill or plugin if you installed it. If your theme sets a
-  light primary, check its 500 stop against your page: under 3 to 1,
-  darken that stop. Screenshot tests of focused controls will change;
-  the markup does not.
+  button, a checked checkbox or radio, a switch that is on. A text
+  field, select, textarea or input group with an error rings in solid
+  `danger-600` when focused in light mode and `danger-500` in dark
+  (`danger-500` measured under 3 to 1 against the light red halo it
+  replaces); the combo box, which has no halo, rings `danger-500` in
+  both. The resting red halo is unchanged. Inside an alert, the close
+  button rings in its own colour, and buttons in the actions slot ring
+  white on a dark alert and dark gray on a light alert in dark mode, so
+  the ring shows on the alert's colour. The stepper's steps and the chat
+  composer had no ring at all; they now have the house ring. The chat
+  tool call summary and the questionnaire's scale step fill a clipped
+  card or row, so their ring is drawn inside them. Rings that sat next
+  to `outline-none` now sit next to `outline-hidden`, which looks the
+  same but leaves Windows High Contrast an outline to show where it
+  drops the ring. If you copied the old recipe into your own markup,
+  search for `ring-primary-500/50` and drop the `/50`; change
+  `ring-danger-500/40` or `ring-danger-500/50` after `focus-visible:`
+  or `focus-within:` to `ring-danger-500`, or, where it sits on a light
+  red halo, to `focus-visible:ring-danger-600
+  dark:focus-visible:ring-danger-500` (`focus-within:` on a wrapper,
+  as in section 6 of the design guide); and swap `outline-none` for
+  `outline-hidden` beside a ring. Your agent's instructions still teach
+  the faded ring until you refresh them: run `mix usage_rules.sync`
+  again if you use it, and update the petal-design skill or plugin if
+  you installed it. If your theme sets a light primary, check its 500
+  stop against your page: under 3 to 1, darken that stop. Screenshot
+  tests of focused controls will change; the markup does not.
 - **`<.alert_dialog>` keeps focus in the list when the confirm deletes its
   opener.** Before, deleting a table row from its own Delete button with the
   keyboard dropped focus on the page body, so nothing showed where the user
@@ -110,10 +116,15 @@
   above: on its own it would have swapped a strong outline for a faint
   ring. `<.icon_button>` had no ring at all, only the browser's outline;
   it now has the house ring too. The chat citation, source and
-  attachment controls, the tool call summaries, the questionnaire's
-  Submit and Skip, and the resizable handle drew the ring and the
-  browser outline at once; they draw the ring only. An `outline` rule of
-  your own on `.pc-button` still wins.
+  attachment controls, the tool call summaries and the questionnaire's
+  Submit and Skip drew the ring and the browser outline at once; they
+  draw the ring only. The resizable handle already hid the outline; its
+  focused rule now leaves Windows High Contrast one. An `outline` rule
+  of your own on `.pc-button` still wins. If you swapped the ring on
+  `<.button>` or `<.icon_button>` for an outline with a width utility
+  such as `focus-visible:outline-2`, add `focus-visible:outline-solid`
+  next to it: the new reset sets Tailwind's outline style to none on
+  focus, and a width utility alone keeps that style.
 - **Pasting a code into `input_otp` keeps every digit.** The input's
   `maxlength` cut the pasted text before the hook stripped what the
   pattern rejects, so "123 456", "123-456" or a code with newlines around
