@@ -1267,7 +1267,7 @@
      never dims. Alert glyphs keep their per-colour tinted hovers. */
   .pc-alert__dismiss-button {
     @apply relative flex items-center h-7 hover:cursor-pointer opacity-60 transition duration-150 hover:opacity-100 rounded-sm;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:opacity-100;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-current focus-visible:opacity-100;
   }
 
   .pc-alert__dismiss-button::before {
@@ -1514,7 +1514,7 @@
     @apply w-14 h-7;
   }
   .pc-switch__fake-input {
-    @apply absolute mx-auto transition-colors duration-200 ease-in-out bg-gray-200 border border-transparent rounded-full pointer-events-none dark:bg-gray-400/25 peer-checked:bg-primary-600 peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500;
+    @apply absolute mx-auto transition-colors duration-200 ease-in-out bg-gray-200 border border-transparent rounded-full pointer-events-none dark:bg-gray-400/25 peer-checked:bg-primary-600 peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500 peer-focus-visible:outline-hidden;
   }
   .pc-switch__fake-input--xs {
     @apply h-4 w-7;
@@ -1642,7 +1642,7 @@
   .pc-password-field-toggle-button,
   .pc-copyable-field-button,
   .pc-clearable-field-button {
-    @apply absolute top-1/2 right-2 inline-flex h-6 w-6 shrink-0 -translate-y-1/2 items-center justify-center rounded-md border-none bg-transparent text-gray-400 cursor-pointer transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
+    @apply absolute top-1/2 right-2 inline-flex h-6 w-6 shrink-0 -translate-y-1/2 items-center justify-center rounded-md border-none bg-transparent text-gray-400 cursor-pointer transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
   }
 
   /* The chip stays 24x24; the tap target reaches field height through the
@@ -1770,7 +1770,7 @@
   /* Input Group */
 
   .pc-input-group {
-    @apply flex flex-col w-full bg-transparent border border-gray-300 shadow-xs transition-[color,box-shadow] duration-200 ease-out focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500 dark:bg-gray-400/8 dark:border-gray-400/25;
+    @apply flex flex-col w-full bg-transparent border border-gray-300 shadow-xs transition-[color,box-shadow] duration-200 ease-out focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500 focus-within:outline-hidden dark:bg-gray-400/8 dark:border-gray-400/25;
     border-radius: var(--pc-radius, 0.625rem);
   }
   .pc-input-group:has(input:disabled, select:disabled, textarea:disabled) {
@@ -1899,7 +1899,7 @@
     /* caret colour on the parent - dark: variants don't compile inside
        pseudo-element selectors, they'd silently drop */
     --pc-otp-caret: var(--color-gray-900, #18181b);
-    @apply border-primary-500 ring-2 ring-primary-500 z-10 dark:[--pc-otp-caret:#f4f4f5];
+    @apply border-primary-500 ring-2 ring-primary-500 outline-hidden z-10 dark:[--pc-otp-caret:#f4f4f5];
   }
   .pc-otp__slot--active:not(.pc-otp__slot--filled)::before {
     content: "";
@@ -1991,7 +1991,7 @@
     @apply scale-110;
   }
   .pc-range-input:focus-visible::-webkit-slider-thumb {
-    @apply scale-110 ring-2 ring-primary-500;
+    @apply scale-110 ring-2 ring-primary-500 outline-hidden;
   }
   .pc-range-input::-moz-range-thumb {
     @apply box-border w-5 h-5 rounded-full cursor-pointer bg-primary-500 border-[3px] border-white dark:border-gray-900 shadow shadow-black/25 transition-transform duration-100 ease-out;
@@ -2056,7 +2056,7 @@
   }
 
   .pc-dual-range__thumb:focus-visible::-webkit-slider-thumb {
-    @apply scale-110 ring-2 ring-primary-500 ring-offset-0;
+    @apply scale-110 ring-2 ring-primary-500 ring-offset-0 outline-hidden;
   }
 
   .pc-dual-range__thumb:hover::-moz-range-thumb {
@@ -2265,7 +2265,7 @@
 
   /* Keyboard focus surfaces on the card (the real input is sr-only) */
   .pc-radio-card__input:focus-visible ~ .pc-radio-card__fake-input {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   /* Disabled State */
@@ -2506,7 +2506,7 @@
      pill needs none: whitespace-nowrap makes its min-content the full
      label, so a flex row cannot crush it.) */
   .pc-command-trigger {
-    @apply inline-flex items-center gap-2 text-sm text-gray-400 bg-white border border-gray-200 pl-3 pr-2 py-1.5 shadow-xs whitespace-nowrap cursor-pointer transition-colors duration-150 hover:border-gray-300 hover:text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:text-gray-400;
+    @apply inline-flex items-center gap-2 text-sm text-gray-400 bg-white border border-gray-200 pl-3 pr-2 py-1.5 shadow-xs whitespace-nowrap cursor-pointer transition-colors duration-150 hover:border-gray-300 hover:text-gray-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:text-gray-400;
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -2523,7 +2523,7 @@
   }
 
   .pc-command-trigger--icon {
-    @apply inline-flex items-center justify-center w-9 h-9 shrink-0 text-gray-500 cursor-pointer transition-colors duration-200 hover:bg-gray-900/5 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:bg-gray-400/10 dark:hover:text-gray-200;
+    @apply inline-flex items-center justify-center w-9 h-9 shrink-0 text-gray-500 cursor-pointer transition-colors duration-200 hover:bg-gray-900/5 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:bg-gray-400/10 dark:hover:text-gray-200;
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -2631,7 +2631,7 @@
     @apply sr-only;
   }
   .pc-combo-box__control {
-    @apply flex items-center gap-1.5 w-full pr-3 bg-white border border-gray-300 shadow-xs touch-manipulation transition-[color,box-shadow] duration-200 ease-out focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500 dark:bg-gray-400/8 dark:border-gray-400/25;
+    @apply flex items-center gap-1.5 w-full pr-3 bg-white border border-gray-300 shadow-xs touch-manipulation transition-[color,box-shadow] duration-200 ease-out focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500 focus-within:outline-hidden dark:bg-gray-400/8 dark:border-gray-400/25;
     border-radius: var(--pc-radius, 0.625rem);
   }
   .pc-combo-box__control:has(.pc-combo-box__input:disabled) {
@@ -2678,7 +2678,7 @@
   /* trigger variant: a select-like button; the search input lives in the
      panel (command-palette grammar) */
   .pc-combo-box__trigger {
-    @apply flex w-full items-center justify-between gap-2 bg-white border border-gray-300 px-3 py-2 text-left text-sm text-gray-900 shadow-xs transition-[color,box-shadow] duration-200 ease-out focus-visible:outline-none focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-400/8 dark:border-gray-400/25 dark:text-gray-100;
+    @apply flex w-full items-center justify-between gap-2 bg-white border border-gray-300 px-3 py-2 text-left text-sm text-gray-900 shadow-xs transition-[color,box-shadow] duration-200 ease-out focus-visible:outline-hidden focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-400/8 dark:border-gray-400/25 dark:text-gray-100;
     border-radius: var(--pc-radius, 0.625rem);
   }
   .pc-combo-box__trigger[data-placeholder] .pc-combo-box__trigger-label {
@@ -2811,13 +2811,13 @@
   }
   /* interactive in-field icon = a real button: hit target, focus ring */
   .pc-combo-box__chip-remove {
-    @apply inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:bg-gray-400/25 dark:hover:text-white;
+    @apply inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-sm text-gray-500 transition-colors hover:bg-gray-200 hover:text-gray-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:bg-gray-400/25 dark:hover:text-white;
   }
   .pc-combo-box__chip-remove-icon.pc-combo-box__chip-remove-icon {
     @apply w-4! h-4!;
   }
   .pc-combo-box__clear {
-    @apply hidden h-6 w-6 shrink-0 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
+    @apply hidden h-6 w-6 shrink-0 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
   }
   .pc-combo-box[data-has-value] .pc-combo-box__clear {
     @apply inline-flex;
@@ -2827,7 +2827,7 @@
      the label yields truncation room only while a value is chosen, the
      exact grammar of the input variant's inline X. */
   .pc-combo-box__trigger-clear {
-    @apply absolute top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-none dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
+    @apply absolute top-1/2 hidden h-6 w-6 -translate-y-1/2 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
     /* the chip-to-chevron gap is the input variant's gap-1.5, spelled out
        because this chip floats over the trigger instead of sharing its
        flex row: trigger border + px-3 rail + the 20px chevron + 6px.
@@ -3265,7 +3265,7 @@
      the filter is something the pill itself doesn't do, so it wears the
      chip - the same box, radius, colours and wash as .pc-combo-box__clear. */
   .pc-data-table__filter-clear {
-    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
+    @apply inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-gray-400 transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
   }
   /* Doubled selector + !important: icon sizing contract (see pagination chevrons). */
   .pc-data-table__filter-clear-icon.pc-data-table__filter-clear-icon {
@@ -5269,7 +5269,7 @@
     clip-path: inset(50%);
   }
   .pc-rating__item:has(.pc-rating__input:focus-visible) {
-    @apply ring-2 ring-primary-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-950;
+    @apply ring-2 ring-primary-500 ring-offset-1 ring-offset-white dark:ring-offset-gray-950 outline-hidden;
   }
   .pc-rating--disabled {
     @apply pointer-events-none opacity-50;
@@ -7004,7 +7004,7 @@
      tight row squeezes the width while the height holds and the hover
      wash paints as a skinny vertical pill. */
   .pc-scheme-toggle {
-    @apply relative inline-flex items-center justify-center w-9 h-9 shrink-0 cursor-pointer text-gray-500 transition-colors duration-200 hover:bg-gray-900/5 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:bg-gray-400/10 dark:hover:text-gray-200;
+    @apply relative inline-flex items-center justify-center w-9 h-9 shrink-0 cursor-pointer text-gray-500 transition-colors duration-200 hover:bg-gray-900/5 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:bg-gray-400/10 dark:hover:text-gray-200;
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -7066,7 +7066,7 @@
   }
 
   .pc-scheme-segmented__option:has(:focus-visible) {
-    @apply ring-1 ring-primary-500;
+    @apply ring-1 ring-primary-500 outline-hidden;
   }
 
   .pc-scheme-segmented__input {
@@ -7093,7 +7093,7 @@
      from the clamped value - the pc-dropdown__menu-item rule verbatim - and
      the hover wash is the dropdown ramp. Selected sits one step above hover. */
   .pc-scheme-dropdown__item {
-    @apply flex items-center justify-center w-9 h-9 text-gray-500 cursor-pointer transition-colors duration-150 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-400/17 dark:hover:text-gray-200 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500;
+    @apply flex items-center justify-center w-9 h-9 text-gray-500 cursor-pointer transition-colors duration-150 hover:bg-gray-100 hover:text-gray-700 dark:text-gray-400 dark:hover:bg-gray-400/17 dark:hover:text-gray-200 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary-500;
     border-radius: max(calc(min(var(--pc-radius, 0.625rem), 1rem) - 0.25rem), 0px);
   }
 
@@ -7252,7 +7252,7 @@
      specificity (solid) or higher (outline, accent), so the pressed paint
      survives hover. */
   .pc-toggle-group__item {
-    @apply relative flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors duration-150 select-none hover:bg-gray-900/5 hover:text-gray-900 dark:hover:bg-gray-400/10 dark:hover:text-gray-100 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gray-600 dark:disabled:hover:bg-transparent dark:disabled:hover:text-gray-300;
+    @apply relative flex items-center justify-center gap-1.5 whitespace-nowrap cursor-pointer transition-colors duration-150 select-none hover:bg-gray-900/5 hover:text-gray-900 dark:hover:bg-gray-400/10 dark:hover:text-gray-100 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-primary-500 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-gray-600 dark:disabled:hover:bg-transparent dark:disabled:hover:text-gray-300;
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -7280,7 +7280,7 @@
   }
 
   .pc-toggle-group__item:has(.pc-toggle-group__input:focus-visible) {
-    @apply ring-1 ring-primary-500;
+    @apply ring-1 ring-primary-500 outline-hidden;
   }
 
   /* The radio form's disabled state lives on the input, so `disabled:` on the
@@ -7949,7 +7949,7 @@
     box-shadow: inset 0 -2px 0 var(--color-primary-500);
   }
   .pc-code__radio:focus-visible + .pc-code__tab {
-    @apply outline-none ring-2 ring-primary-500;
+    @apply outline-hidden ring-2 ring-primary-500;
   }
   .pc-code__actions {
     @apply flex items-center shrink-0;
@@ -7958,7 +7958,7 @@
   /* Copy. Hidden while the code is folded (see Folding): the folded block
      offers one action, View code. */
   .pc-code__copy {
-    @apply inline-flex items-center justify-center rounded-md size-7 shrink-0 transition-colors text-gray-500 hover:text-gray-900 hover:bg-gray-200/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-400/12;
+    @apply inline-flex items-center justify-center rounded-md size-7 shrink-0 transition-colors text-gray-500 hover:text-gray-900 hover:bg-gray-200/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-400 dark:hover:text-gray-100 dark:hover:bg-gray-400/12;
   }
   /* no header: the button sits in the corner, on the code's own surface so a
      long first line slides under it instead of through it */
@@ -8069,7 +8069,7 @@
   /* keyboard focus lands on the visually-hidden checkbox; ring the visible
      button so keyboard users can see where they are */
   .pc-code:has(.pc-code__expand:focus-visible) .pc-code__peek-btn {
-    @apply outline-none ring-2 ring-primary-500;
+    @apply outline-hidden ring-2 ring-primary-500;
   }
 
   .pc-code__lock {
@@ -8177,7 +8177,7 @@
 
   .pc-carousel {
     @apply relative w-full h-[240px] sm:h-[300px] md:h-[400px] overflow-hidden bg-transparent;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
     /* Same derivation as the slide surface, so the focus ring hugs the
        visible image corner at every dial position */
     border-radius: min(calc(var(--pc-radius, 0.625rem) * 1.6), 1.5rem);
@@ -8202,7 +8202,7 @@
     @apply shadow-lg text-gray-800/80 bg-white/55 backdrop-blur-md ring-1 ring-white/30;
     @apply transition-all duration-200 ease-in-out;
     @apply hover:bg-white/75 hover:shadow-xl;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     @apply border-0;
   }
 
@@ -8221,7 +8221,7 @@
     @apply text-gray-700 bg-white shadow-xs dark:text-gray-300 dark:bg-gray-400/10;
     @apply transition-all duration-200 ease-in-out;
     @apply hover:bg-gray-50 hover:text-gray-900 dark:hover:bg-gray-400/15 dark:hover:text-gray-100;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     @apply border border-gray-200 dark:border-gray-400/25;
   }
 
@@ -8236,7 +8236,7 @@
     @apply text-gray-700 bg-white shadow-xs dark:text-gray-300 dark:bg-gray-400/10;
     @apply transition-all duration-200 ease-in-out;
     @apply hover:bg-gray-50 hover:text-gray-900 dark:hover:bg-gray-400/15 dark:hover:text-gray-100;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     @apply border border-gray-200 dark:border-gray-400/25;
   }
 
@@ -8378,7 +8378,7 @@
      control - full themes get a soft corner, never a pill. */
   .pc-carousel__thumb {
     @apply relative w-16 h-10 shrink-0 overflow-hidden cursor-pointer transition-all duration-200 ease-out hover:opacity-75;
-    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
+    @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
     border-radius: min(max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem), 0.625rem);
   }
 
@@ -8447,7 +8447,7 @@
 
   .pc-carousel__indicator {
     @apply transition-all duration-500 ease-in-out opacity-50 bg-white rounded-full cursor-pointer hover:opacity-90;
-    @apply focus:outline-none focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white/80;
+    @apply focus:outline-hidden focus-visible:opacity-100 focus-visible:ring-2 focus-visible:ring-white/80;
   }
 
   /* The hook marks the active indicator by adding a literal
@@ -8678,7 +8678,7 @@
   .pc-toast__action {
     @apply shrink-0 self-center px-2.5 py-1.5 text-xs font-medium cursor-pointer;
     @apply bg-primary-600 hover:bg-primary-700 transition-colors duration-150;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     color: var(--pc-button-solid-fg, #fff);
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem);
   }
@@ -8686,7 +8686,7 @@
   .pc-toast__close {
     @apply relative flex shrink-0 items-center h-5 cursor-pointer text-gray-400 transition-colors duration-150 rounded-sm;
     @apply hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
   }
 
   .pc-toast__close::before {
@@ -9526,7 +9526,7 @@
     --pc-timeline-h-gap: 1.5rem;
     @apply flex snap-x snap-mandatory overflow-x-auto;
     gap: var(--pc-timeline-h-gap);
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-gray-950;
     border-radius: var(--pc-radius, 0.625rem);
     padding-block: calc(var(--pc-timeline-ring) + 0.25rem);
   }
@@ -9595,7 +9595,7 @@
   }
 
   .pc-number-field__button {
-    @apply flex items-center justify-center shrink-0 w-7 text-gray-500 cursor-pointer select-none transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed dark:text-gray-400 dark:hover:bg-gray-400/17 dark:hover:text-gray-100;
+    @apply flex items-center justify-center shrink-0 w-7 text-gray-500 cursor-pointer select-none transition-colors duration-150 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed dark:text-gray-400 dark:hover:bg-gray-400/17 dark:hover:text-gray-100;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.125rem), 0px);
   }
   .pc-number-field--sm .pc-number-field__button {
@@ -10027,11 +10027,11 @@
   /* Focus is the tree item (the li), but the ring belongs on the row - the li
      also wraps the whole collapsed subtree and would draw a box around it. */
   .pc-tree__item:focus {
-    @apply outline-hidden;
+    @apply outline-none;
   }
 
   .pc-tree__item:focus-visible > .pc-tree__row {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-tree__item--disabled > .pc-tree__row {
@@ -10592,7 +10592,7 @@
   /* focus-visible only - a persistent :focus ring would sit on the thumb for
      the whole of a mouse drag. */
   .pc-slider__input:focus-visible::-webkit-slider-thumb {
-    @apply scale-110 ring-2 ring-primary-500;
+    @apply scale-110 ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-slider__input:hover::-moz-range-thumb {
@@ -11346,7 +11346,7 @@
    * page matches :focus-visible, and the ring on a mouse drag reads as two
    * stray hairlines. */
   .pc-resizable__handle:focus-visible:not([data-pc-pointer-focus]) {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.375rem), 0.125rem);
   }
 
@@ -11901,7 +11901,7 @@
   }
 
   .pc-chat__citation:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   /* The chip's own <sup> would double-raise it — the chip is already
@@ -11968,7 +11968,7 @@
   }
 
   .pc-chat__sources-row:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-chat__sources-favicons {
@@ -12018,7 +12018,7 @@
   }
 
   .pc-chat__source-link:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-chat__source-favicon {
@@ -12054,7 +12054,7 @@
   }
 
   .pc-chat__sources-more-summary:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -12079,7 +12079,7 @@
   }
 
   .pc-chat__composer-attach:has(input:focus-visible) {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-chat__composer-attach-icon.pc-chat__composer-attach-icon {
@@ -12177,7 +12177,7 @@
   }
 
   .pc-chat__attachment-remove:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-chat__attachment-remove-icon.pc-chat__attachment-remove-icon {
@@ -12221,7 +12221,7 @@
   }
 
   .pc-chat__attachment-image:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   /* A single image goes large but still has to sit in a bubble, so cap the
@@ -12241,7 +12241,7 @@
   }
 
   .pc-chat__attachment-row:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   /* The user bubble is the inverted surface: page-level grays read
@@ -12367,7 +12367,7 @@
 
   .pc-sidebar-group__toggle {
     @apply flex items-center w-full gap-1 text-left cursor-pointer;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem);
   }
 
@@ -12402,7 +12402,7 @@
     @apply flex items-center w-full gap-2.5 px-2 py-2 text-sm font-medium text-left cursor-pointer;
     @apply text-gray-700 hover:bg-gray-200/70 hover:text-gray-900;
     @apply dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-50;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem);
     transition: background-color 150ms ease, color 150ms ease;
   }
@@ -12451,7 +12451,7 @@
     @apply inline-flex items-center justify-center flex-none w-8 h-8 cursor-pointer;
     @apply text-gray-600 hover:bg-gray-200/70 hover:text-gray-900;
     @apply dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-50;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem);
     transition: background-color 150ms ease, color 150ms ease;
   }
@@ -12659,7 +12659,7 @@
   /* The step is flush against its neighbours inside a clipped row, so the
      house ring goes inset rather than being cut off by the overflow. */
   .pc-questionnaire__scale-step:has(.pc-questionnaire__scale-input:focus-visible) {
-    @apply ring-2 ring-primary-500 ring-inset;
+    @apply ring-2 ring-primary-500 ring-inset outline-hidden;
   }
 
   .pc-questionnaire__scale-step:has(.pc-questionnaire__scale-input:disabled) {
@@ -12695,7 +12695,7 @@
 
   .pc-questionnaire__submit:focus-visible,
   .pc-questionnaire__skip:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-questionnaire__spinner-wrap {
@@ -12905,7 +12905,7 @@
   }
 
   .pc-chat__tool-panel-summary:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-chat__tool-panel[open] > .pc-chat__tool-panel-summary .pc-chat__tool-chevron {
@@ -12962,7 +12962,7 @@
   }
 
   .pc-chat__tool-summary:focus-visible {
-    @apply ring-2 ring-primary-500;
+    @apply ring-2 ring-primary-500 outline-hidden;
   }
 
   .pc-chat__tool--compact[open] > .pc-chat__tool-summary .pc-chat__tool-chevron {

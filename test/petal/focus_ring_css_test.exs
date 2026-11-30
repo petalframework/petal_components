@@ -26,7 +26,19 @@ defmodule PetalComponents.FocusRingCssTest do
         {selector, st.text}
       end
 
-    %{rules: rules}
+    # One entry per CSS rule: the statements written directly inside the
+    # same block, joined. Two rules that share a selector stay apart.
+    blocks =
+      statements
+      |> Enum.filter(&match?([{:style, _, _} | _], Enum.reverse(&1.stack)))
+      |> Enum.group_by(fn st -> hd(Enum.reverse(st.stack)) end)
+      |> Enum.map(fn {{:style, prelude, line}, sts} ->
+        {prelude |> String.replace(~r/\s+/, " ") |> String.trim(), line,
+         Enum.map_join(sts, "\n", & &1.text)}
+      end)
+      |> Enum.sort_by(&elem(&1, 1))
+
+    %{rules: rules, blocks: blocks}
   end
 
   # The one rule allowed a faded primary ring: it marks the message being
@@ -169,6 +181,86 @@ defmodule PetalComponents.FocusRingCssTest do
         assert has_utility?(body, utility), "#{wanted} has no #{utility}: #{body}"
       end
     end
+  end
+
+  # A ring width utility in any variant: ring, ring-1, ring-2. ring-0 and
+  # ring-offset-* draw nothing.
+  @ring_width ~r/(^|\s)(\S*:)?ring(-[12])?(?=\s|;|$)/
+  @outline_none ~r/(^|\s)(\S*:)?outline-none(?=\s|;|$)/
+
+  test "a ring never sits beside outline-none", %{blocks: blocks} do
+    # outline-none has no forced-colours part, so in Windows High Contrast,
+    # where the box-shadow ring is dropped, such a control shows nothing.
+    # outline-hidden leaves a transparent outline the browser repaints.
+    offenders =
+      for {selector, line, body} <- blocks,
+          body =~ @ring_width,
+          body =~ @outline_none,
+          do: {line, selector}
+
+    assert offenders == [], "rings beside outline-none: #{inspect(offenders)}"
+  end
+
+  # The ring is drawn on an element other than the focused one, so the
+  # focused element's own outline is elsewhere or hidden. Each of these rules
+  # carries outline-hidden under its own focus condition, so a forced-colours
+  # outline appears on the element that rings. {selector, its focus variant}
+  @away_rings [
+    {".pc-switch__fake-input", "peer-focus-visible"},
+    {".pc-input-group", "focus-within"},
+    {".pc-combo-box__control", "focus-within"},
+    {".pc-otp__slot--active", nil},
+    {".pc-radio-card__input:focus-visible ~ .pc-radio-card__fake-input", nil},
+    {".pc-rating__item:has(.pc-rating__input:focus-visible)", nil},
+    {".pc-scheme-segmented__option:has(:focus-visible)", nil},
+    {".pc-toggle-group__item:has(.pc-toggle-group__input:focus-visible)", nil},
+    {".pc-code__radio:focus-visible + .pc-code__tab", nil},
+    {".pc-code:has(.pc-code__expand:focus-visible) .pc-code__peek-btn", nil},
+    {".pc-file-upload__zone:has(.pc-file-upload__input:focus-visible)", nil},
+    {".pc-file-upload__grid:has(> .pc-file-upload__input:focus-visible) .pc-file-upload__tile--add",
+     nil},
+    {".pc-chat__composer-attach:has(input:focus-visible)", nil},
+    {".pc-questionnaire__scale-step:has(.pc-questionnaire__scale-input:focus-visible)", nil},
+    {".pc-tree__item:focus-visible > .pc-tree__row", nil},
+    {".pc-range-input:focus-visible::-webkit-slider-thumb", nil},
+    {".pc-dual-range__thumb:focus-visible::-webkit-slider-thumb", nil},
+    {".pc-slider__input:focus-visible::-webkit-slider-thumb", nil}
+  ]
+
+  # Focused elements whose :focus-visible rule draws the ring with no outline
+  # reset anywhere: the rule itself carries outline-hidden.
+  @raw_focus_rings [
+    ".pc-chat__citation:focus-visible",
+    ".pc-chat__sources-row:focus-visible",
+    ".pc-chat__source-link:focus-visible",
+    ".pc-chat__sources-more-summary:focus-visible",
+    ".pc-chat__attachment-remove:focus-visible",
+    ".pc-chat__attachment-image:focus-visible",
+    ".pc-chat__attachment-row:focus-visible",
+    ".pc-chat__tool-panel-summary:focus-visible",
+    ".pc-chat__tool-summary:focus-visible",
+    ".pc-questionnaire__submit:focus-visible, .pc-questionnaire__skip:focus-visible",
+    ".pc-resizable__handle:focus-visible:not([data-pc-pointer-focus])"
+  ]
+
+  test "rings drawn away from the focused element keep a forced-colours outline",
+       %{blocks: blocks} do
+    for {selector, variant} <- @away_rings ++ Enum.map(@raw_focus_rings, &{&1, nil}) do
+      bodies = for {^selector, _line, body} <- blocks, body =~ @ring_width, do: body
+      assert bodies != [], "no ring rule for #{selector}"
+
+      wanted = Enum.reject(["outline-hidden", variant && "#{variant}:outline-hidden"], &is_nil/1)
+
+      assert Enum.all?(bodies, fn body -> Enum.any?(wanted, &has_utility?(body, &1)) end),
+             "#{selector} has no #{Enum.join(wanted, " or ")}: #{inspect(bodies)}"
+    end
+
+    # The tree's li goes the other way: a transparent outline there would box
+    # the whole expanded subtree in forced colours. The row carries it.
+    li = for {".pc-tree__item:focus", _line, body} <- blocks, do: body
+    assert li != [], "no rule for .pc-tree__item:focus"
+    assert Enum.all?(li, &has_utility?(&1, "outline-none")), inspect(li)
+    refute Enum.any?(li, &has_utility?(&1, "outline-hidden")), inspect(li)
   end
 
   defp has_utility?(body, utility) do
