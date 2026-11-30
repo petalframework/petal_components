@@ -133,8 +133,18 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
+  # A light or soft alert is a -100 fill in light mode, where the house ring
+  # measured 3.00 to 1 on the light danger alert: primary-600 rings there.
+  # In dark a light alert is a -200 fill (gray-900 reads) and a soft alert a
+  # dark tint, where primary-600 computes under 3 to 1 and primary-500 reads.
+  @alert_action_rings [
+    {"dark", ["ring-white"]},
+    {"light", ["ring-primary-600", "dark:ring-gray-900"]},
+    {"soft", ["ring-primary-600", "dark:ring-primary-500"]}
+  ]
+
   test "buttons in an alert's actions ring in a colour that reads there", %{rules: rules} do
-    for {tone, utility} <- [{"dark", "ring-white"}, {"light", "dark:ring-gray-900"}] do
+    for {tone, utilities} <- @alert_action_rings, utility <- utilities do
       wanted = alert_action_selectors(tone)
 
       matching =
@@ -145,7 +155,7 @@ defmodule PetalComponents.FocusRingCssTest do
 
       assert matching != [], "no rule groups the five #{tone} alert action selectors"
 
-      assert Enum.any?(matching, &(&1 =~ ~r/(^|\s)#{Regex.escape(utility)}(\s|;|$)/)),
+      assert Enum.any?(matching, &has_utility?(&1, utility)),
              "the #{tone} alert action rule does not apply #{utility}: #{inspect(matching)}"
     end
   end

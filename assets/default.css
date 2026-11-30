@@ -1390,7 +1390,10 @@
 
   /* An alert is a coloured fill, so the primary ring can vanish on it.
      Buttons in the actions slot ring white on a dark alert, and dark gray
-     on a light alert in dark mode (its fill is a -200 there). */
+     on a light alert in dark mode (its fill is a -200 there). On a light or
+     soft alert in light mode (a -100 fill) they ring primary-600, a stop
+     darker than the house ring. A soft alert in dark is a dark tint, where
+     primary-500 reads and primary-600 does not. */
   .pc-alert--info-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
   .pc-alert--success-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
   .pc-alert--warning-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
@@ -1403,7 +1406,14 @@
   .pc-alert--warning-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
   .pc-alert--danger-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
   .pc-alert--gray-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible {
-    @apply dark:ring-gray-900;
+    @apply ring-primary-600 dark:ring-gray-900;
+  }
+  .pc-alert--info-soft .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--success-soft .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--warning-soft .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--danger-soft .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--gray-soft .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible {
+    @apply ring-primary-600 dark:ring-primary-500;
   }
 
   /* Alerts - with icon */
