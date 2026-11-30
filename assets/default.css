@@ -1433,12 +1433,12 @@
 
   .pc-form-field-wrapper--error .pc-combo-box__control,
   .pc-form-field-wrapper--error .pc-combo-box__trigger {
-    @apply border-danger-500 focus-within:border-danger-500 focus-within:ring-danger-500/50 dark:border-danger-400;
+    @apply border-danger-500 focus-within:border-danger-500 focus-within:ring-danger-500 dark:border-danger-400;
   }
   .pc-form-field-wrapper--error input,
   .pc-form-field-wrapper--error select,
   .pc-form-field-wrapper--error textarea {
-    @apply border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-500/40 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-visible:ring-danger-500/40;
+    @apply border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-500 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-visible:ring-danger-500;
   }
   .pc-form-field-wrapper--error input[type="checkbox"] {
     @apply border-danger-500 dark:border-danger-500/70;
@@ -1864,7 +1864,7 @@
   }
 
   .pc-form-field-wrapper--error .pc-input-group {
-    @apply border-danger-500 ring-2 ring-danger-500/20 focus-within:ring-danger-500/40 dark:border-danger-500/70 dark:ring-danger-500/25;
+    @apply border-danger-500 ring-2 ring-danger-500/20 focus-within:ring-danger-500 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-within:ring-danger-500;
   }
   /* Input OTP */
 

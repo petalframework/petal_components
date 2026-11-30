@@ -138,6 +138,39 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
+  # The resting halo marks the error; on focus the ring turns solid danger.
+  # The dark focus pairs win over the resting dark halo under an :is() dark
+  # variant too, where source order would otherwise decide.
+  @error_rings [
+    {".pc-form-field-wrapper--error .pc-combo-box__control", "focus-within", [], []},
+    {".pc-form-field-wrapper--error input", "focus-visible",
+     ["dark:focus-visible:ring-danger-500"], ["ring-danger-500/20", "dark:ring-danger-500/25"]},
+    {".pc-form-field-wrapper--error .pc-input-group", "focus-within",
+     ["dark:focus-within:ring-danger-500"], ["ring-danger-500/20", "dark:ring-danger-500/25"]}
+  ]
+
+  test "focused error rings are solid danger", %{rules: rules} do
+    for {wanted, variant, dark_pairs, resting} <- @error_rings do
+      body =
+        Enum.join(
+          for({selector, text} <- rules, wanted in split_selectors(selector), do: text),
+          "\n"
+        )
+
+      assert body != "", "no rule for #{wanted}"
+
+      assert has_utility?(body, "#{variant}:ring-danger-500"),
+             "#{wanted} has no #{variant}:ring-danger-500: #{body}"
+
+      refute body =~ ~r/focus-(visible|within):ring-danger-500\//,
+             "#{wanted} has a faded focused danger ring: #{body}"
+
+      for utility <- dark_pairs ++ resting do
+        assert has_utility?(body, utility), "#{wanted} has no #{utility}: #{body}"
+      end
+    end
+  end
+
   defp has_utility?(body, utility) do
     body =~ ~r/(^|\s)#{Regex.escape(utility)}(\s|;|$)/
   end
