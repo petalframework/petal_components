@@ -38,7 +38,7 @@ defmodule PetalComponents.FocusRingCssTest do
       end)
       |> Enum.sort_by(&elem(&1, 1))
 
-    %{rules: rules, blocks: blocks}
+    %{rules: rules, blocks: blocks, statements: statements}
   end
 
   # The one rule allowed a faded primary ring: it marks the message being
@@ -151,18 +151,21 @@ defmodule PetalComponents.FocusRingCssTest do
   end
 
   # The resting halo marks the error; on focus the ring turns solid danger.
+  # Where a light halo sits under the ring, the light ring is danger-600:
+  # danger-500 measured 2.77 to 1 against the halo it replaces (600 computes
+  # about 3.5). The combo box control has no halo, so 500 clears 3 to 1 there.
   # The dark focus pairs win over the resting dark halo under an :is() dark
   # variant too, where source order would otherwise decide.
   @error_rings [
-    {".pc-form-field-wrapper--error .pc-combo-box__control", "focus-within", [], []},
-    {".pc-form-field-wrapper--error input", "focus-visible",
+    {".pc-form-field-wrapper--error .pc-combo-box__control", "focus-within", "500", [], []},
+    {".pc-form-field-wrapper--error input", "focus-visible", "600",
      ["dark:focus-visible:ring-danger-500"], ["ring-danger-500/20", "dark:ring-danger-500/25"]},
-    {".pc-form-field-wrapper--error .pc-input-group", "focus-within",
+    {".pc-form-field-wrapper--error .pc-input-group", "focus-within", "600",
      ["dark:focus-within:ring-danger-500"], ["ring-danger-500/20", "dark:ring-danger-500/25"]}
   ]
 
   test "focused error rings are solid danger", %{rules: rules} do
-    for {wanted, variant, dark_pairs, resting} <- @error_rings do
+    for {wanted, variant, stop, dark_pairs, resting} <- @error_rings do
       body =
         Enum.join(
           for({selector, text} <- rules, wanted in split_selectors(selector), do: text),
@@ -171,10 +174,15 @@ defmodule PetalComponents.FocusRingCssTest do
 
       assert body != "", "no rule for #{wanted}"
 
-      assert has_utility?(body, "#{variant}:ring-danger-500"),
-             "#{wanted} has no #{variant}:ring-danger-500: #{body}"
+      assert has_utility?(body, "#{variant}:ring-danger-#{stop}"),
+             "#{wanted} has no #{variant}:ring-danger-#{stop}: #{body}"
 
-      refute body =~ ~r/focus-(visible|within):ring-danger-500\//,
+      if stop == "600" do
+        refute has_utility?(body, "#{variant}:ring-danger-500"),
+               "#{wanted} rings danger-500 over its halo in light: #{body}"
+      end
+
+      refute body =~ ~r/focus-(visible|within):ring-danger-\d+\//,
              "#{wanted} has a faded focused danger ring: #{body}"
 
       for utility <- dark_pairs ++ resting do
@@ -269,6 +277,20 @@ defmodule PetalComponents.FocusRingCssTest do
     assert li != [], "no rule for .pc-tree__item:focus"
     assert Enum.all?(li, &has_utility?(&1, "outline-none")), inspect(li)
     refute Enum.any?(li, &has_utility?(&1, "outline-hidden")), inspect(li)
+  end
+
+  # The tool summary fills its overflow-hidden card, so the transparent
+  # outline outline-hidden leaves in forced colours (2px outside the box)
+  # was clipped away and the summary showed nothing there. It is drawn inside.
+  test "the chat tool summary's forced-colours outline sits inside its card",
+       %{statements: statements} do
+    inset =
+      for st <- statements,
+          {:style, ".pc-chat__tool-summary:focus-visible", _} <- [List.last(st.stack)],
+          Enum.any?(st.stack, &match?({:at, "@media (forced-colors: active)", _}, &1)),
+          do: st.text
+
+    assert "outline-offset: -2px" in inset, inspect(inset)
   end
 
   defp has_utility?(body, utility) do

@@ -113,7 +113,7 @@ Fields add `focus-visible:border-primary-500` and animate with `transition-[colo
 
 - Wrapper containing a real input: `focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500`
 - Fake control next to a hidden peer input: `peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500`
-- Error state swaps the hue and keeps the shape: `border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-500 dark:border-danger-500/70`
+- Error state swaps the hue and keeps the shape: `border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-600 dark:border-danger-500/70 dark:focus-visible:ring-danger-500` (600 in light: 500 measured under 3 to 1 against the pink halo it replaces)
 
 The ring is primary-500 at full strength, never a fraction of it: at half strength it measured under 3 to 1 against the page in both themes, and solid it clears 3 to 1 on the page and card surfaces we measured. It is one value in both themes, so it needs no `dark:` pair (the "Dark-pair coverage" review check does not apply to it). On a coloured fill, such as an alert, use a ring colour that reads on that fill, like the fill's own text colour. If your theme makes primary a light colour (a yellow, a light green), check its 500 stop against your page, and darken that stop when it is under 3 to 1.
 

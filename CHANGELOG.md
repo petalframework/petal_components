@@ -36,8 +36,9 @@
   Anything filled with the primary colour now looks slightly larger
   when focused, because the ring is close to its fill: a solid primary
   button, a checked checkbox or radio, a switch that is on. A field with
-  an error rings in solid `danger-500` when focused; its resting red
-  halo is unchanged. Inside an alert, the close button rings in its own
+  an error rings in solid `danger-600` when focused in light mode and
+  `danger-500` in dark (`danger-500` measured under 3 to 1 against the
+  light red halo it replaces); its resting red halo is unchanged. Inside an alert, the close button rings in its own
   colour, and buttons in the actions slot ring white on a dark alert and
   dark gray on a light alert in dark mode, so the ring shows on the
   alert's colour. The stepper's steps and the chat composer had no ring
@@ -47,7 +48,8 @@
   ring. If you copied the old recipe into your own markup, search for
   `ring-primary-500/50` and drop the `/50`; change `ring-danger-500/40`
   or `ring-danger-500/50` after `focus-visible:` or `focus-within:` to
-  `ring-danger-500`; and swap `outline-none` for `outline-hidden`
+  `ring-danger-500`, or to `ring-danger-600` with a `dark:` pair of
+  `ring-danger-500` where it replaces a light red halo; and swap `outline-none` for `outline-hidden`
   beside a ring. Your agent's
   instructions still teach the faded ring until you refresh them: run
   `mix usage_rules.sync` again if you use it, and update the

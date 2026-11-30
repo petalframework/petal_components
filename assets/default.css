@@ -1438,7 +1438,7 @@
   .pc-form-field-wrapper--error input,
   .pc-form-field-wrapper--error select,
   .pc-form-field-wrapper--error textarea {
-    @apply border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-500 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-visible:ring-danger-500;
+    @apply border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-600 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-visible:ring-danger-500;
   }
   .pc-form-field-wrapper--error input[type="checkbox"] {
     @apply border-danger-500 dark:border-danger-500/70;
@@ -1864,7 +1864,7 @@
   }
 
   .pc-form-field-wrapper--error .pc-input-group {
-    @apply border-danger-500 ring-2 ring-danger-500/20 focus-within:ring-danger-500 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-within:ring-danger-500;
+    @apply border-danger-500 ring-2 ring-danger-500/20 focus-within:ring-danger-600 dark:border-danger-500/70 dark:ring-danger-500/25 dark:focus-within:ring-danger-500;
   }
   /* Input OTP */
 
@@ -12963,6 +12963,14 @@
 
   .pc-chat__tool-summary:focus-visible {
     @apply ring-2 ring-primary-500 outline-hidden;
+  }
+
+  /* The summary fills its overflow-hidden card, so the forced-colours outline
+     outline-hidden leaves (2px out) would be clipped away. Draw it inside. */
+  @media (forced-colors: active) {
+    .pc-chat__tool-summary:focus-visible {
+      outline-offset: -2px;
+    }
   }
 
   .pc-chat__tool--compact[open] > .pc-chat__tool-summary .pc-chat__tool-chevron {
