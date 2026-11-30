@@ -148,8 +148,10 @@
 
   /* Buttons (New) */
 
+  /* The outline is hidden because a focused link gets the browser's outline
+     at offset 1px, which paints over the ring. The ring is the indicator. */
   .pc-button {
-    @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -429,7 +431,7 @@
   /* Icon Button */
 
   .pc-icon-button {
-    @apply inline-block p-2 transition-colors duration-200 ease-out;
+    @apply inline-block p-2 transition-colors duration-200 ease-out focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
   }
 
   .pc-icon-button__inner {

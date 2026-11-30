@@ -74,6 +74,24 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
+  test "the button rule hides the browser outline under its ring", %{rules: rules} do
+    body = rule_body(rules, ".pc-button")
+
+    assert has_utility?(body, "focus:outline-hidden")
+    assert has_utility?(body, "focus-visible:ring-2")
+    assert has_utility?(body, "focus-visible:ring-primary-500")
+    refute body =~ "ring-primary-500/"
+  end
+
+  test "the icon button carries the house ring", %{rules: rules} do
+    body = rule_body(rules, ".pc-icon-button")
+
+    assert has_utility?(body, "focus:outline-hidden")
+    assert has_utility?(body, "focus-visible:ring-2")
+    assert has_utility?(body, "focus-visible:ring-primary-500")
+    refute body =~ "ring-primary-500/"
+  end
+
   test "the alert dismiss ring reads on its alert", %{rules: rules} do
     body = rule_body(rules, ".pc-alert__dismiss-button")
 
@@ -105,6 +123,10 @@ defmodule PetalComponents.FocusRingCssTest do
       assert Enum.any?(matching, &(&1 =~ ~r/(^|\s)#{Regex.escape(utility)}(\s|;|$)/)),
              "the #{tone} alert action rule does not apply #{utility}: #{inspect(matching)}"
     end
+  end
+
+  defp has_utility?(body, utility) do
+    body =~ ~r/(^|\s)#{Regex.escape(utility)}(\s|;|$)/
   end
 
   defp rule_body(rules, wanted) do
