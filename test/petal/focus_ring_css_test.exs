@@ -153,7 +153,8 @@ defmodule PetalComponents.FocusRingCssTest do
             Enum.all?(wanted, &(&1 in list)),
             do: text
 
-      assert matching != [], "no rule groups the five #{tone} alert action selectors"
+      assert length(matching) == 1,
+             "want one rule grouping the five #{tone} alert action selectors: #{inspect(matching)}"
 
       assert Enum.any?(matching, &has_utility?(&1, utility)),
              "the #{tone} alert action rule does not apply #{utility}: #{inspect(matching)}"
@@ -177,6 +178,19 @@ defmodule PetalComponents.FocusRingCssTest do
     end
 
     refute body =~ "ring-primary", "the overlay arrow still rings primary: #{body}"
+
+    # The button is light glass in both themes, so the ring is the same in
+    # both: a dark: ring or offset colour would undo the dark band in dark.
+    refute body =~ ~r/dark:\S*ring/, "the overlay ring is the same in both themes: #{body}"
+
+    others =
+      for {selector, text} <- rules,
+          selector != ".pc-carousel__button--overlay",
+          String.contains?(selector, ".pc-carousel__button--overlay"),
+          text =~ ~r/(^|\s)(\S+:)?ring(-|\s|;|$)/,
+          do: {selector, text}
+
+    assert others == [], "another overlay arrow rule sets a ring: #{inspect(others)}"
   end
 
   # The resting halo marks the error; on focus the ring turns solid danger.
