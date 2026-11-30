@@ -249,10 +249,18 @@ defmodule PetalComponents.FocusRingCssTest do
       bodies = for {^selector, _line, body} <- blocks, body =~ @ring_width, do: body
       assert bodies != [], "no ring rule for #{selector}"
 
-      wanted = Enum.reject(["outline-hidden", variant && "#{variant}:outline-hidden"], &is_nil/1)
+      # A raw outline-hidden is only right where the selector holds the focus
+      # condition. On a base rule it would box the control at rest in forced
+      # colours, so a rule with a focus variant needs the variant form.
+      wanted = if variant, do: "#{variant}:outline-hidden", else: "outline-hidden"
 
-      assert Enum.all?(bodies, fn body -> Enum.any?(wanted, &has_utility?(body, &1)) end),
-             "#{selector} has no #{Enum.join(wanted, " or ")}: #{inspect(bodies)}"
+      assert Enum.all?(bodies, &has_utility?(&1, wanted)),
+             "#{selector} has no #{wanted}: #{inspect(bodies)}"
+
+      if variant do
+        refute Enum.any?(bodies, &has_utility?(&1, "outline-hidden")),
+               "#{selector} has a raw outline-hidden: #{inspect(bodies)}"
+      end
     end
 
     # The tree's li goes the other way: a transparent outline there would box
