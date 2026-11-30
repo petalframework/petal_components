@@ -5,7 +5,7 @@ defmodule PetalComponents.Check.Rules.FocusRingTest do
 
   defp run(kind, src), do: findings(kind, src, rules: [FocusRing])
 
-  @house "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50"
+  @house "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
 
   describe "must flag" do
     test "case a: focus rings, one finding per token" do
@@ -128,6 +128,10 @@ defmodule PetalComponents.Check.Rules.FocusRingTest do
     test "an offset colour with no width" do
       assert run(:heex, ~s(<a class="dark:ring-offset-gray-900">x</a>\n)) == []
     end
+  end
+
+  test "the house example is the solid ring" do
+    assert FocusRing.house() == @house
   end
 
   test "every replacement is pasteable" do

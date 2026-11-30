@@ -155,4 +155,48 @@ defmodule PetalComponents.DesignGuideTest do
              "#{ref} does not point at guides/design.md"
     end
   end
+
+  test "every copy of the house ring is the same solid recipe" do
+    recipe = "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
+    solid = ~r/#{Regex.escape(recipe)}(?![\/0-9])/
+
+    files = [
+      "guides/design.md",
+      "skills/petal-design/references/tokens.md",
+      "skills/petal-design/SKILL.md",
+      "usage-rules.md"
+    ]
+
+    for file <- files do
+      text = File.read!(Path.join(@root, file))
+      assert text =~ solid, "#{file} does not quote the solid house ring"
+
+      for faded <-
+            ~w(focus-visible:ring-primary-500/ focus-within:ring-primary-500/ peer-focus-visible:ring-primary-500/ focus-visible:ring-danger-500/) do
+        refute String.contains?(text, faded), "#{file} still has a faded ring: #{faded}"
+      end
+    end
+
+    assert PetalComponents.Check.Rules.FocusRing.house() =~ solid
+  end
+
+  # The showcase markup is hand-written and ships in the package, and its
+  # schemas.json copy is what the MCP server's schemas pick up at the next
+  # extract. A faded ring there would teach the old recipe with every doc
+  # test still green.
+  test "no shipped markup or schema snapshot carries a faded focus ring" do
+    faded = ~r/(focus-visible|focus-within|peer-focus-visible|focus):ring-(primary|danger)-500\//
+
+    files =
+      Path.wildcard(Path.join(@root, "lib/**/*.{ex,heex}")) ++
+        [Path.join(@root, "skills/petal-design/data/schemas.json")]
+
+    offenders =
+      for file <- files,
+          {line, n} <- file |> File.read!() |> String.split("\n") |> Enum.with_index(1),
+          line =~ faded,
+          do: "#{Path.relative_to(file, @root)}:#{n}"
+
+    assert offenders == [], "faded focus rings: #{Enum.join(offenders, ", ")}"
+  end
 end

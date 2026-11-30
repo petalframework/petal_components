@@ -271,7 +271,7 @@ defmodule PetalComponents.Showcase.SlideOver do
             ]
           }
           type="button"
-          class="flex items-center gap-3 px-2 py-3 text-left transition-colors rounded-lg cursor-pointer hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50 dark:hover:bg-white/5"
+          class="flex items-center gap-3 px-2 py-3 text-left transition-colors rounded-lg cursor-pointer hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-white/5"
         >
           <div class="flex items-center justify-center flex-none w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10">
             <.icon name={icon} class="w-4 h-4 text-gray-500 dark:text-gray-400" />

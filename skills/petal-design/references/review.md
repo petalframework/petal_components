@@ -177,6 +177,10 @@ dark sibling for the SAME property in the SAME class string:
 - surfaces: `bg-white` -> `dark:bg-gray-900` (panels/cards), or the ghost material `dark:bg-gray-400/8`
 - borders: `border-gray-200`/`border-gray-300` -> `dark:border-gray-400/17` hairline, `dark:border-gray-400/25` on inputs
 
+One exemption: the house focus ring (`ring-primary-500` under a focus variant,
+such as `focus-visible:ring-primary-500`) is one value in both themes and needs
+no `dark:` pair. Do not flag it.
+
 A `dark:` token for a different property does not count - `bg-white
 dark:text-white` still has an unpaired background. pc components handle their
 own dark styling; this check is for the hand-written markup around them.

@@ -23,6 +23,62 @@
 
 #### Changed
 
+- **The focus ring is solid.** The library's focus ring (the guide's
+  "house ring") was the primary colour at half strength. It measured
+  1.9 to 1 against a light page and 2.1 to 1 against a dark one, under
+  the usual 3 to 1 floor for a focus indicator. It is now `primary-500`
+  at full strength, the same width and offset as before, only solid:
+  3.3 to 1 or more in light and 4.2 to 1 or more in dark, on the page,
+  card and dropdown colours we measured (white, gray-50, gray-950 and
+  gray-900, in Chrome on the default colours). Every component with a
+  ring changes, in both themes. The ring still shows where it showed
+  before: on Tab for buttons and links, and on click too for text fields
+  and the wrappers around them. What you will see:
+  - Anything filled with the primary colour looks slightly larger when
+    focused, because the ring is close to its fill: a solid primary
+    button, a checked checkbox or radio, a switch that is on.
+  - A text field, select, textarea or input group with an error rings in
+    solid `danger-600` when focused in light mode and `danger-500` in
+    dark (`danger-500` measured under 3 to 1 against the light red halo
+    it replaces). The combo box, which has no halo, rings `danger-500`
+    in both. The resting red halo is unchanged.
+  - Inside an alert, the close button rings in its own colour. Buttons
+    in the actions slot ring white on a dark alert, and dark gray on a
+    light alert in dark mode. On a light or soft alert in light mode
+    they ring `primary-700`, a shade darker than the library's ring and
+    than a solid primary button's fill; on a soft alert in dark mode
+    they ring `primary-500`. Each of these shows on the alert's colour.
+  - The carousel's arrows that sit over a slide get a two-tone ring, the
+    same in both themes: a dark band against the button and a white ring
+    outside it, so one of the two reads on any photo.
+  - The stepper's steps had no ring at all, and the chat composer's text
+    box changed only its border colour (plus the 1px ring of
+    `@tailwindcss/forms` where that plugin is loaded); both now have the
+    library's ring.
+  - The chat tool call summary and the questionnaire's scale step fill a
+    clipped card or row, so their ring is drawn inside them.
+  - Rings that sat next to `outline-none` now sit next to
+    `outline-hidden`, which looks the same but leaves Windows High
+    Contrast an outline to show where it drops the ring.
+
+  After upgrading:
+  - If you copied the old recipe into your own markup, search for
+    `ring-primary-500/50` and drop the `/50`. Change
+    `ring-danger-500/40` or `ring-danger-500/50` after `focus-visible:`
+    or `focus-within:` to `ring-danger-500`, or, where it sits on a
+    light red halo, to `focus-visible:ring-danger-600
+    dark:focus-visible:ring-danger-500` (`focus-within:` on a wrapper,
+    as in section 6 of the design guide). Swap `outline-none` for
+    `outline-hidden` beside a ring.
+  - If you put an outline of your own on a button, see the entry under
+    Fixed on a `<.button>` that is a link.
+  - Your agent's instructions still teach the faded ring until you
+    refresh them: run `mix usage_rules.sync` again if you use it, and
+    update the petal-design skill or plugin if you installed it.
+  - If your theme sets a light primary, check its 500 stop against your
+    page: under 3 to 1, darken that stop.
+  - Screenshot tests of focused controls will change; the markup does
+    not.
 - **`<.alert_dialog>` keeps focus in the list when the confirm deletes its
   opener.** Before, deleting a table row from its own Delete button with the
   keyboard dropped focus on the page body, so nothing showed where the user
@@ -38,7 +94,6 @@
   `:trigger` or the dialog's buttons without a pointer. Mouse and touch users
   get exactly what they had before, and focus the user moved is never taken.
   The hooks change, nothing else: no new attr and no markup change.
-
 - **jason `~> 1.3`** (was `~> 1.2`): the JSON report uses
   `Jason.OrderedObject`, added in jason 1.3.0.
 - **`<.field>` ties its help text and errors to the control.** A field
@@ -68,6 +123,24 @@
 
 #### Fixed
 
+- **A `<.button>` that is a link shows the library's focus ring, not
+  the browser's outline.** With `link_type` `a`, `live_patch` or
+  `live_redirect`, the browser drew its own focus outline on top of the
+  ring, offset by a pixel, and a plain button had a thin outline inside
+  its ring. The button rule now hides the browser outline, so every
+  `link_type` shows the same ring. This waited for the solid ring
+  above: on its own it would have swapped a strong outline for a faint
+  ring. `<.icon_button>` had no ring at all, only the browser's outline;
+  it now has that ring too. The chat citation, source and
+  attachment controls, the tool call summaries and the questionnaire's
+  Submit and Skip drew the ring and the browser outline at once; they
+  draw the ring only. The resizable handle already hid the outline; its
+  focused rule now leaves Windows High Contrast one. An `outline` rule
+  of your own on `.pc-button` still wins. If you swapped the ring on
+  `<.button>` or `<.icon_button>` for an outline with a width utility
+  such as `focus-visible:outline-2`, add `focus-visible:outline-solid`
+  next to it: the new reset sets Tailwind's outline style to none on
+  focus, and a width utility alone keeps that style.
 - **Pasting a code into `input_otp` keeps every digit.** The input's
   `maxlength` cut the pasted text before the hook stripped what the
   pattern rejects, so "123 456", "123-456" or a code with newlines around
