@@ -23,6 +23,37 @@
 
 #### Changed
 
+- **The focus ring is solid.** The focus ring was the primary colour at
+  half strength. It measured 1.9 to 1 against a light page and 2.1 to 1
+  against a dark one, under the usual 3 to 1 floor for a focus
+  indicator. It is now `primary-500` at full strength, the same 2px ring
+  with no offset: 3.6 to 1 or more in light and 3.9 to 1 or more in
+  dark, on the page and card colours we measured (white, gray-50,
+  gray-950, gray-900 and gray-800, in Chrome on the default colours).
+  Every component with a ring changes, in both themes. The ring still
+  shows where it showed before: on Tab for buttons and links, and on
+  click too for text fields and the wrappers around them, as before.
+  Anything filled with the primary colour now looks slightly larger
+  when focused, because the ring is close to its fill: a solid primary
+  button, a checked checkbox or radio, a switch that is on. A field with
+  an error rings in solid `danger-500` when focused; its resting red
+  halo is unchanged. Inside an alert, the close button rings in its own
+  colour, and buttons in the actions slot ring white on a dark alert and
+  dark gray on a light alert in dark mode, so the ring shows on the
+  alert's colour. The stepper's steps and the chat composer had no ring
+  at all; they now have the house ring. Rings that sat next to
+  `outline-none` now sit next to `outline-hidden`, which looks the same
+  but leaves Windows High Contrast an outline to show where it drops the
+  ring. If you copied the old recipe into your own markup, search for
+  `ring-primary-500/50` and drop the `/50`; change `ring-danger-500/40`
+  after `focus-visible:` or `focus-within:` to `ring-danger-500`; and
+  swap `outline-none` for `outline-hidden` beside a ring. Your agent's
+  instructions still teach the faded ring until you refresh them: run
+  `mix usage_rules.sync` again if you use it, and update the
+  petal-design skill or plugin if you installed it. If your theme sets a
+  light primary, check its 500 stop against your page: under 3 to 1,
+  darken that stop. Screenshot tests of focused controls will change;
+  the markup does not.
 - **`<.alert_dialog>` keeps focus in the list when the confirm deletes its
   opener.** Before, deleting a table row from its own Delete button with the
   keyboard dropped focus on the page body, so nothing showed where the user
@@ -38,7 +69,6 @@
   `:trigger` or the dialog's buttons without a pointer. Mouse and touch users
   get exactly what they had before, and focus the user moved is never taken.
   The hooks change, nothing else: no new attr and no markup change.
-
 - **jason `~> 1.3`** (was `~> 1.2`): the JSON report uses
   `Jason.OrderedObject`, added in jason 1.3.0.
 - **`<.field>` ties its help text and errors to the control.** A field
@@ -68,6 +98,19 @@
 
 #### Fixed
 
+- **A `<.button>` that is a link shows the house ring, not the
+  browser's outline.** With `link_type` `a`, `live_patch` or
+  `live_redirect`, the browser drew its own focus outline on top of the
+  ring, offset by a pixel, and a plain button had a thin outline inside
+  its ring. The button rule now hides the browser outline, so every
+  `link_type` shows the same ring. This waited for the solid ring
+  above: on its own it would have swapped a strong outline for a faint
+  ring. `<.icon_button>` had no ring at all, only the browser's outline;
+  it now has the house ring too. The chat citation, source and
+  attachment controls, the tool call summaries, the questionnaire's
+  Submit and Skip, and the resizable handle drew the ring and the
+  browser outline at once; they draw the ring only. An `outline` rule of
+  your own on `.pc-button` still wins.
 - **Pasting a code into `input_otp` keeps every digit.** The input's
   `maxlength` cut the pasted text before the hook stripped what the
   pattern rejects, so "123 456", "123-456" or a code with newlines around
