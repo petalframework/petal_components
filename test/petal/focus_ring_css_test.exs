@@ -279,18 +279,34 @@ defmodule PetalComponents.FocusRingCssTest do
     refute Enum.any?(li, &has_utility?(&1, "outline-hidden")), inspect(li)
   end
 
-  # The tool summary fills its overflow-hidden card, so the transparent
-  # outline outline-hidden leaves in forced colours (2px outside the box)
-  # was clipped away and the summary showed nothing there. It is drawn inside.
-  test "the chat tool summary's forced-colours outline sits inside its card",
-       %{statements: statements} do
-    inset =
-      for st <- statements,
-          {:style, ".pc-chat__tool-summary:focus-visible", _} <- [List.last(st.stack)],
-          Enum.any?(st.stack, &match?({:at, "@media (forced-colors: active)", _}, &1)),
-          do: st.text
+  # These fill a clipped parent edge to edge: the tool summary its
+  # overflow-hidden card, the scale step its overflow-hidden row. A ring
+  # outside the box was cut to corner ticks, and the transparent outline
+  # outline-hidden leaves in forced colours (2px out) was clipped to one
+  # side. Both are drawn inside.
+  @clipped_rings [
+    ".pc-chat__tool-summary:focus-visible",
+    ".pc-questionnaire__scale-step:has(.pc-questionnaire__scale-input:focus-visible)"
+  ]
 
-    assert "outline-offset: -2px" in inset, inspect(inset)
+  test "a ring that fills a clipped parent is drawn inside it",
+       %{blocks: blocks, statements: statements} do
+    for selector <- @clipped_rings do
+      bodies = for {^selector, _line, body} <- blocks, body =~ @ring_width, do: body
+      assert bodies != [], "no ring rule for #{selector}"
+
+      assert Enum.all?(bodies, &has_utility?(&1, "ring-inset")),
+             "#{selector} rings outside its clipped parent: #{inspect(bodies)}"
+
+      inset =
+        for st <- statements,
+            {:style, ^selector, _} <- [List.last(st.stack)],
+            Enum.any?(st.stack, &match?({:at, "@media (forced-colors: active)", _}, &1)),
+            do: st.text
+
+      assert "outline-offset: -2px" in inset,
+             "#{selector} has no forced-colours outline inside its box: #{inspect(inset)}"
+    end
   end
 
   defp has_utility?(body, utility) do

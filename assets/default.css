@@ -12662,6 +12662,14 @@
     @apply ring-2 ring-primary-500 ring-inset outline-hidden;
   }
 
+  /* The forced-colours outline outline-hidden leaves sits 2px out, where the
+     clipped row cuts it to one edge. Draw it inside, like the ring. */
+  @media (forced-colors: active) {
+    .pc-questionnaire__scale-step:has(.pc-questionnaire__scale-input:focus-visible) {
+      outline-offset: -2px;
+    }
+  }
+
   .pc-questionnaire__scale-step:has(.pc-questionnaire__scale-input:disabled) {
     @apply cursor-not-allowed opacity-60;
   }
@@ -12961,12 +12969,13 @@
     @apply bg-gray-50 dark:bg-gray-400/8;
   }
 
+  /* The summary fills its overflow-hidden card, so a ring outside it is cut
+     to the corners and the forced-colours outline outline-hidden leaves (2px
+     out) is clipped away. Both are drawn inside. */
   .pc-chat__tool-summary:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500 ring-inset outline-hidden;
   }
 
-  /* The summary fills its overflow-hidden card, so the forced-colours outline
-     outline-hidden leaves (2px out) would be clipped away. Draw it inside. */
   @media (forced-colors: active) {
     .pc-chat__tool-summary:focus-visible {
       outline-offset: -2px;
