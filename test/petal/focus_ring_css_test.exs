@@ -134,13 +134,14 @@ defmodule PetalComponents.FocusRingCssTest do
   end
 
   # A light or soft alert is a -100 fill in light mode, where the house ring
-  # measured 3.00 to 1 on the light danger alert: primary-600 rings there.
-  # In dark a light alert is a -200 fill (gray-900 reads) and a soft alert a
-  # dark tint, where primary-600 computes under 3 to 1 and primary-500 reads.
+  # measured 3.00 to 1 on the light danger alert: primary-700 rings there.
+  # Not primary-600: that is the solid primary button's own fill, so the ring
+  # would merge with it. In dark a light alert is a -200 fill (gray-900
+  # reads) and a soft alert a dark tint, where primary-500 reads.
   @alert_action_rings [
     {"dark", ["ring-white"]},
-    {"light", ["ring-primary-600", "dark:ring-gray-900"]},
-    {"soft", ["ring-primary-600", "dark:ring-primary-500"]}
+    {"light", ["ring-primary-700", "dark:ring-gray-900"]},
+    {"soft", ["ring-primary-700", "dark:ring-primary-500"]}
   ]
 
   test "buttons in an alert's actions ring in a colour that reads there", %{rules: rules} do
