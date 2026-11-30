@@ -172,7 +172,7 @@ defmodule PetalComponents.DesignGuideTest do
       assert text =~ solid, "#{file} does not quote the solid house ring"
 
       for faded <-
-            ~w(focus-visible:ring-primary-500/ focus-within:ring-primary-500/ peer-focus-visible:ring-primary-500/) do
+            ~w(focus-visible:ring-primary-500/ focus-within:ring-primary-500/ peer-focus-visible:ring-primary-500/ focus-visible:ring-danger-500/) do
         refute String.contains?(text, faded), "#{file} still has a faded ring: #{faded}"
       end
     end
