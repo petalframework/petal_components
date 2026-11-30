@@ -92,6 +92,19 @@ defmodule PetalComponents.FocusRingCssTest do
     refute body =~ "ring-primary-500/"
   end
 
+  test "controls that hid the outline with no ring now ring", %{rules: rules} do
+    for selector <- [".pc-stepper__item-content", ".pc-chat__composer-input"] do
+      body = rule_body(rules, selector)
+
+      assert has_utility?(body, "focus-visible:ring-2"), "#{selector} has no focus-visible:ring-2"
+
+      assert has_utility?(body, "focus-visible:ring-primary-500"),
+             "#{selector} has no focus-visible:ring-primary-500"
+    end
+
+    refute rule_body(rules, ".pc-chat__composer-input") =~ "outline-none"
+  end
+
   test "the alert dismiss ring reads on its alert", %{rules: rules} do
     body = rule_body(rules, ".pc-alert__dismiss-button")
 

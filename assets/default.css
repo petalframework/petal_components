@@ -4854,7 +4854,7 @@
   }
 
   .pc-stepper__item-content {
-    @apply flex items-center gap-3 ring-0 focus:outline-hidden;
+    @apply flex items-center gap-3 ring-0 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
   }
 
   /* Node */
@@ -5899,7 +5899,7 @@
     @apply rounded p-0.5 text-gray-400 transition-colors hover:bg-gray-200 hover:text-gray-700 dark:hover:bg-gray-400/17 dark:hover:text-gray-100;
   }
   .pc-chat__composer-input {
-    @apply flex-1 resize-none overflow-y-hidden border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-none disabled:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100;
+    @apply flex-1 resize-none overflow-y-hidden border border-gray-300 px-3 py-2 text-sm focus:border-primary-500 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:bg-gray-50 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100;
     border-radius: var(--pc-radius, 0.625rem);
     field-sizing: content;
   }
