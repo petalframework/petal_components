@@ -106,16 +106,18 @@ Note the crossover in dark: muted brightens (500 to 400) while glyphs dim (400 t
 The house recipe, on the focusable element itself:
 
 ```text
-focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50
+focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500
 ```
 
 Fields add `focus-visible:border-primary-500` and animate with `transition-[color,box-shadow] duration-200 ease-out`. Use `focus-visible:`, not `focus:`, for the ring: keyboard users get it, mouse clicks do not. When the real control is somewhere else:
 
-- Wrapper containing a real input: `focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500/50`
-- Fake control next to a hidden peer input: `peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500/50`
-- Error state swaps the hue and keeps the shape: `border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-500/40 dark:border-danger-500/70`
+- Wrapper containing a real input: `focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500`
+- Fake control next to a hidden peer input: `peer-focus-visible:ring-2 peer-focus-visible:ring-primary-500`
+- Error state swaps the hue and keeps the shape: `border-danger-500 ring-2 ring-danger-500/20 focus-visible:border-danger-500 focus-visible:ring-danger-500 dark:border-danger-500/70`
 
-No ring offsets and no full-opacity rings in new markup. The lone library exception is the button group's offset ring; do not copy it. Never `outline-none` without a visible replacement.
+The ring is primary-500 at full strength, never a fraction of it: at half strength it measured under 3 to 1 against the page in both themes, and solid it clears 3 to 1 on the page and card surfaces we measured. It is one value in both themes, so it needs no `dark:` pair (the "Dark-pair coverage" review check does not apply to it). On a coloured fill, such as an alert, use a ring colour that reads on that fill, like the fill's own text colour. If your theme makes primary a light colour (a yellow, a light green), check its 500 stop against your page, and darken that stop when it is under 3 to 1.
+
+No ring offsets in new markup. The lone library exception is the button group's offset ring; do not copy it. Never `outline-none` without a visible replacement, and beside a ring write `outline-hidden`, not `outline-none`: Windows High Contrast does not draw rings, and only `outline-hidden` leaves it an outline to show.
 
 ## 7. Fills, variants and colour as accent
 
@@ -410,7 +412,7 @@ No numeric score, only findings and counts. Close with the per-severity count, a
 | `bg-gray-100`, `border-gray-200`, `text-gray-700`: semantic gray rides the dial | `bg-zinc-100`, `border-slate-200`: literal palettes in chrome |
 | `border-radius: var(--pc-radius, 0.625rem)`; clamp with `min(..., 1rem)` if multi-line | `rounded-lg` / `rounded-xl` hardcoded on surfaces |
 | `text-gray-500 dark:text-gray-400` for muted copy | `text-gray-400` body copy; inventing `dark:text-gray-600` |
-| `focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50` | `focus:ring`, offset rings, `outline-none` alone |
+| `focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500` | `focus:ring`, offset rings, a faded ring such as `ring-primary-500/50`, `outline-none` alone |
 | Solid states walk the ramp: `bg-primary-600 hover:bg-primary-700 active:bg-primary-800` | `hover:opacity-90` or `hover:brightness-*` on solids |
 | Text on solid primary: `color: var(--pc-button-solid-fg, #fff)` | hardcoded `text-white` on primary solids |
 | Hover wash `hover:bg-gray-100 dark:hover:bg-gray-400/17`; glyphs brighten on hover | dimming on hover; washes on non-interactive indicators |

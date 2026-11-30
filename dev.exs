@@ -5806,7 +5806,7 @@ defmodule Dev.PlaygroundLive do
             top_layer
             placement="bottom-start"
             class="shrink-0"
-            trigger_class="flex items-center gap-1.5 h-7 px-2 text-xs font-medium lining-nums border rounded-md border-gray-300 bg-white text-gray-600 hover:bg-gray-100 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:outline-none"
+            trigger_class="flex items-center gap-1.5 h-7 px-2 text-xs font-medium lining-nums border rounded-md border-gray-300 bg-white text-gray-600 hover:bg-gray-100 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
           >
             <:trigger>
               <span
@@ -5828,7 +5828,7 @@ defmodule Dev.PlaygroundLive do
                     phx-click="font_shuffle"
                     aria-label="Shuffle fonts"
                     title="Shuffle fonts"
-                    class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:outline-none"
+                    class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
                   >
                     <.icon name="hero-arrow-path-mini" class="w-4 h-4" />
                   </button>
@@ -5841,7 +5841,7 @@ defmodule Dev.PlaygroundLive do
                     disabled={
                       @font_heading == "system" and @font_body == "system" and @font_mono == "system"
                     }
-                    class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:outline-none disabled:opacity-30 disabled:pointer-events-none"
+                    class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden disabled:opacity-30 disabled:pointer-events-none"
                   >
                     <.icon name="hero-x-mark-mini" class="w-4 h-4" />
                   </button>
@@ -5877,7 +5877,7 @@ defmodule Dev.PlaygroundLive do
                     <select
                       id={"pg-typeset-" <> name}
                       name={name}
-                      class="h-7 w-36 py-0 pl-2 pr-7 text-xs font-medium border rounded-md border-gray-300 bg-white text-gray-600 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary-500/50 focus-visible:border-primary-500"
+                      class="h-7 w-36 py-0 pl-2 pr-7 text-xs font-medium border rounded-md border-gray-300 bg-white text-gray-600 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:border-primary-500"
                     >
                       {Phoenix.HTML.Form.options_for_select(@font_select_options, value)}
                     </select>
@@ -16752,7 +16752,7 @@ defmodule Dev.PlaygroundLive do
         <.container max_width="md" class="flex h-16 items-center justify-between gap-4">
           <a
             href="/"
-            class="flex items-center gap-2.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50"
+            class="flex items-center gap-2.5 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
             style="border-radius: var(--pc-radius, 0.625rem);"
           >
             <span
@@ -16912,7 +16912,7 @@ defmodule Dev.PlaygroundLive do
                     <:col :let={invoice} label="Invoice" class="text-right" row_class="text-right">
                       <.a
                         to={invoice.pdf}
-                        class="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50 transition-colors duration-200 ease-out"
+                        class="inline-flex items-center gap-1.5 text-sm font-medium text-primary-600 hover:text-primary-700 dark:text-primary-400 dark:hover:text-primary-300 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 transition-colors duration-200 ease-out"
                         style="border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem);"
                       >
                         <.icon name="hero-arrow-down-tray-micro" class="h-4 w-4" />

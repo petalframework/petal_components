@@ -155,4 +155,28 @@ defmodule PetalComponents.DesignGuideTest do
              "#{ref} does not point at guides/design.md"
     end
   end
+
+  test "every copy of the house ring is the same solid recipe" do
+    recipe = "focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500"
+    solid = ~r/#{Regex.escape(recipe)}(?![\/0-9])/
+
+    files = [
+      "guides/design.md",
+      "skills/petal-design/references/tokens.md",
+      "skills/petal-design/SKILL.md",
+      "usage-rules.md"
+    ]
+
+    for file <- files do
+      text = File.read!(Path.join(@root, file))
+      assert text =~ solid, "#{file} does not quote the solid house ring"
+
+      for faded <-
+            ~w(focus-visible:ring-primary-500/ focus-within:ring-primary-500/ peer-focus-visible:ring-primary-500/) do
+        refute String.contains?(text, faded), "#{file} still has a faded ring: #{faded}"
+      end
+    end
+
+    assert PetalComponents.Check.Rules.FocusRing.house() =~ solid
+  end
 end
