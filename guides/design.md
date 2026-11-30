@@ -378,6 +378,8 @@ Finish row 8's candidates by hand. For every class string in the diff that sets 
 - surfaces: `bg-white` pairs with `dark:bg-gray-900` (panels and cards), or the ghost material `dark:bg-gray-400/8`
 - borders: `border-gray-200` and `border-gray-300` pair with `dark:border-gray-400/17` hairline, `dark:border-gray-400/25` on inputs
 
+One exemption: the house focus ring (`ring-primary-500` under a focus variant, such as `focus-visible:ring-primary-500`) is one value in both themes and needs no `dark:` pair. Do not flag it.
+
 A `dark:` token for a different property does not count: `bg-white dark:text-white` still has an unpaired background. Components handle their own dark styling; this check is for the hand-written markup around them. Default minor; promote to major when the unpaired surface is a whole page or panel.
 
 ### Severity and the report
