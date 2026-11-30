@@ -73,4 +73,60 @@ defmodule PetalComponents.FocusRingCssTest do
              "#{thumb} box-shadow: #{inspect(shadows)}"
     end
   end
+
+  test "the alert dismiss ring reads on its alert", %{rules: rules} do
+    body = rule_body(rules, ".pc-alert__dismiss-button")
+
+    assert body =~ "focus-visible:ring-current"
+    assert body =~ "focus-visible:opacity-100"
+    refute body =~ "ring-primary-500"
+  end
+
+  @alert_colours ~w(info success warning danger gray)
+
+  defp alert_action_selectors(tone) do
+    for colour <- @alert_colours do
+      ".pc-alert--#{colour}-#{tone} .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible"
+    end
+  end
+
+  test "buttons in an alert's actions ring in a colour that reads there", %{rules: rules} do
+    for {tone, utility} <- [{"dark", "ring-white"}, {"light", "dark:ring-gray-900"}] do
+      wanted = alert_action_selectors(tone)
+
+      matching =
+        for {selector, text} <- rules,
+            list = split_selectors(selector),
+            Enum.all?(wanted, &(&1 in list)),
+            do: text
+
+      assert matching != [], "no rule groups the five #{tone} alert action selectors"
+
+      assert Enum.any?(matching, &(&1 =~ ~r/(^|\s)#{Regex.escape(utility)}(\s|;|$)/)),
+             "the #{tone} alert action rule does not apply #{utility}: #{inspect(matching)}"
+    end
+  end
+
+  defp rule_body(rules, wanted) do
+    bodies = for {^wanted, text} <- rules, do: text
+    assert bodies != [], "no rule for #{wanted}"
+    Enum.join(bodies, "\n")
+  end
+
+  # Splits a selector list on its top-level commas, so the comma inside
+  # :is(...) stays with its selector.
+  defp split_selectors(prelude) do
+    {parts, current, _depth} =
+      prelude
+      |> String.graphemes()
+      |> Enum.reduce({[], "", 0}, fn
+        ",", {parts, current, 0} -> {[current | parts], "", 0}
+        "(", {parts, current, d} -> {parts, current <> "(", d + 1}
+        ")", {parts, current, d} -> {parts, current <> ")", d - 1}
+        c, {parts, current, d} -> {parts, current <> c, d}
+      end)
+
+    Enum.reverse([current | parts])
+    |> Enum.map(&(&1 |> String.replace(~r/\s+/, " ") |> String.trim()))
+  end
 end

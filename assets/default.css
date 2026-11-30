@@ -1265,7 +1265,7 @@
      never dims. Alert glyphs keep their per-colour tinted hovers. */
   .pc-alert__dismiss-button {
     @apply relative flex items-center h-7 hover:cursor-pointer opacity-60 transition duration-150 hover:opacity-100 rounded-sm;
-    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply focus:outline-none focus-visible:ring-2 focus-visible:ring-current focus-visible:opacity-100;
   }
 
   .pc-alert__dismiss-button::before {
@@ -1384,6 +1384,24 @@
   }
   .pc-alert__dismiss-button--gray-outline {
     @apply text-gray-700 dark:text-gray-300;
+  }
+
+  /* An alert is a coloured fill, so the primary ring can vanish on it.
+     Buttons in the actions slot ring white on a dark alert, and dark gray
+     on a light alert in dark mode (its fill is a -200 there). */
+  .pc-alert--info-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--success-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--warning-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--danger-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--gray-dark .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible {
+    @apply ring-white;
+  }
+  .pc-alert--info-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--success-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--warning-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--danger-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible,
+  .pc-alert--gray-light .pc-alert__actions :is(.pc-button, .pc-icon-button):focus-visible {
+    @apply dark:ring-gray-900;
   }
 
   /* Alerts - with icon */
