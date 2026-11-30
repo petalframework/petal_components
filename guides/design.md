@@ -117,7 +117,7 @@ Fields add `focus-visible:border-primary-500` and animate with `transition-[colo
 
 The ring is primary-500 at full strength, never a fraction of it: at half strength it measured under 3 to 1 against the page in both themes, and solid it clears 3 to 1 on the page and card surfaces we measured. It is one value in both themes, so it needs no `dark:` pair (the "Dark-pair coverage" review check does not apply to it). On a coloured fill, such as an alert, use a ring colour that reads on that fill, like the fill's own text colour. If your theme makes primary a light colour (a yellow, a light green), check its 500 stop against your page, and darken that stop when it is under 3 to 1.
 
-No ring offsets in new markup. The lone library exception is the button group's offset ring; do not copy it. Never `outline-none` without a visible replacement, and beside a ring write `outline-hidden`, not `outline-none`: Windows High Contrast does not draw rings, and only `outline-hidden` leaves it an outline to show.
+No ring offsets in new markup. The library keeps an offset in a few places of its own: the button group, the rating, the horizontal timeline, the carousel and its thumbnails, and a two-tone ring on the carousel's arrows, which sit on a photo. Do not copy them. Never `outline-none` without a visible replacement, and beside a ring write `outline-hidden`, not `outline-none`: Windows High Contrast does not draw rings, and only `outline-hidden` leaves it an outline to show.
 
 ## 7. Fills, variants and colour as accent
 
