@@ -648,14 +648,15 @@ describe("PetalAlertDialog - surviving a LiveView patch", () => {
   });
 });
 
-// The way in. The dialog opens with one of its buttons where the pointer is,
-// so the second click of a double click on the opener, or a second tap,
-// would answer it unread (on a phone, Delete is full width and on top). For
-// 500ms after the open, a pointer click within 48px of the last press before
-// the open is dropped before the button, onAction or LiveView hear it, and
-// the press's mousedown is kept from moving focus. A dropped click restarts
-// the half second. Everything else goes through: the keyboard, Escape, a
-// click elsewhere, a late click, any click in a dialog the keyboard opened.
+// The way in. The dialog can open with one of its buttons where the pointer
+// is, and then the second click of a double click on the opener, or a second
+// tap, would answer it unread (on a phone, Delete is full width and on top).
+// For 500ms after the open, a pointer click within 48px of the last press
+// before the open is dropped before the button, onAction or LiveView hear
+// it, and the press's mousedown is kept from moving focus. A dropped click
+// restarts the half second. Everything else goes through: the keyboard,
+// Escape, a click more than 48px away, a late click, any click in a dialog
+// the keyboard opened.
 describe("PetalAlertDialog - the second click of a double click", () => {
   // The hook reads performance.now() at the open, and at a press or click
   // whose own timeStamp is not on that clock (jsdom stamps events in epoch
@@ -782,16 +783,22 @@ describe("PetalAlertDialog - the second click of a double click", () => {
   });
 
   it("drops it at 150, 300 and 499ms, and whatever detail the engine reports", () => {
-    // iOS Safari is believed to report 1 for every tap; Chrome counts 2.
-    const { el, confirm } = openFrom(P);
-
+    // iOS Safari is believed to report 1 for every tap; Chrome counts 2 for
+    // a fast second tap and 1 for a slower one. A fresh dialog each time: a
+    // dropped click restarts the half second, so three clicks on one dialog
+    // would each be timed from the click before.
+    let opened = 0;
     for (const [ms, detail] of [
       [150, 2],
       [300, 1],
       [499, 1],
     ]) {
-      after(ms);
+      after(opened);
+      const { el, confirm } = openFrom(P);
+
+      after(opened + ms);
       expectUnanswered(el, secondClick(confirm, P, detail));
+      opened += 1000;
     }
   });
 
@@ -803,8 +810,8 @@ describe("PetalAlertDialog - the second click of a double click", () => {
   });
 
   it("drops a click 48px from the open point and lets one 49px away through", () => {
-    // 49px away is where a browser test clicks confirm when it did not open
-    // the dialog from that very spot
+    // 49px is just outside the circle: a browser test that clicks confirm's
+    // centre 49px or more from where it clicked the opener is never held back
     const { el, confirm } = openFrom(P);
 
     after(40);
@@ -872,6 +879,22 @@ describe("PetalAlertDialog - the second click of a double click", () => {
     expectAnswered(el, secondClick(confirm, { x: 0, y: 0 }));
   });
 
+  it("a press the page stops on its way up still sets the point", () => {
+    // an opener inside something that stops pointerdown (a drag handle, a
+    // menu): the document listener is in the capture phase, so it hears
+    // the press before anything can stop it
+    const { el, confirm } = mount();
+    const stopper = document.createElement("div");
+    document.body.appendChild(stopper);
+    stopper.addEventListener("pointerdown", (e) => e.stopPropagation());
+    pressAt(stopper, P);
+    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+    stopper.remove();
+
+    after(40);
+    expectUnanswered(el, secondClick(confirm, P));
+  });
+
   it("each open takes its own point and time", () => {
     const { el, confirm } = openFrom(P);
     after(700);
@@ -892,14 +915,28 @@ describe("PetalAlertDialog - the second click of a double click", () => {
   it("an open request for a dialog already open moves neither point nor time", () => {
     // a third click on the opener behind the dialog cannot reach it, but a
     // second open_alert_dialog/2 push can arrive while it is up
-    const { el, confirm } = openFrom(P);
+    const openAgainFrom = (el, at) => {
+      pressAt(document.body, at);
+      el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+    };
 
-    after(400);
-    pressAt(document.body, Q);
-    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+    // the point is still P: inside the half second, a click at Q (where the
+    // pointer was for the second request) is a click elsewhere and answers
+    const first = openFrom(P);
+    after(300);
+    openAgainFrom(first.el, Q);
+    after(450);
+    expectAnswered(first.el, secondClick(first.confirm, Q));
+    windowHeard = [];
 
-    after(600);
-    expectAnswered(el, secondClick(confirm, Q));
+    // the time is still the first request's: 600ms after it a click at P
+    // answers, though the second request came only 300ms before
+    after(1000);
+    const second = openFrom(P);
+    after(1300);
+    openAgainFrom(second.el, Q);
+    after(1600);
+    expectAnswered(second.el, secondClick(second.confirm, P));
   });
 
   it("a reopen that abandons the exit takes a new point and time", () => {
@@ -1098,6 +1135,27 @@ describe("PetalAlertDialog - the second click of a double click", () => {
       expectUnanswered(el, clickAt(confirm, P));
       after(1039);
       expectAnswered(el, clickAt(confirm, P));
+    });
+
+    it("falls back to performance.now() for a stamp of 0", () => {
+      // no real input is stamped 0; an event that is must not read as made
+      // before the open and be held for as long as the dialog is up
+      after(100);
+      const { el, confirm } = openFrom(P);
+
+      after(700);
+      expectAnswered(el, clickAt(confirm, P, 1, 0));
+    });
+
+    it("a dropped click restarts the half second from its own stamp", () => {
+      const { el, confirm } = openFrom(P);
+
+      after(900);
+      expectUnanswered(el, clickAt(confirm, P, 1, 100));
+      // 550ms after the dropped click was made, though only 100ms after it
+      // was handled
+      after(1000);
+      expectAnswered(el, clickAt(confirm, P, 1, 650));
     });
 
     it("a click stamped before the open counts and does not shorten the half second", () => {

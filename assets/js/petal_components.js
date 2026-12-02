@@ -2543,9 +2543,9 @@ const ALERT_DIALOG_EXIT_GRACE_MS = 60;
 // How long, and how near the last press before it opened, a pointer press
 // or click inside a fresh dialog is taken for the second half of a double
 // click (see isOpeningEcho). 500ms is the default double-click time on
-// Windows and macOS and longer than a phone's double tap; 48px covers a
-// thumb that rolled. Nobody reads the question and answers it inside half
-// a second.
+// Windows and macOS and longer than Android's double-tap time (300ms);
+// 48px covers a thumb that rolled. Nobody reads the question and answers
+// it inside half a second.
 const ALERT_DIALOG_DOUBLE_CLICK_MS = 500;
 const ALERT_DIALOG_DOUBLE_CLICK_PX = 48;
 
@@ -2693,8 +2693,12 @@ export const PetalAlertDialog = {
     };
     // Where the last pointer went down, for isOpeningEcho. A new object at
     // every press, never changed after, so the open point kept from an
-    // earlier press cannot move under it. A pointerdown with no position
-    // (only a script makes one) leaves no point.
+    // earlier press cannot move under it. An event with no clientX and
+    // clientY (a bare Event, which only a script makes) leaves no point.
+    // A press inside an open dialog counts too: when its confirm opens the
+    // next dialog, that press is the next one's open point. And a press
+    // never goes stale: a dialog that a slow server reply opens late is still
+    // guarded at the press that asked for it.
     this.lastPointer = null;
     this.openPoint = null;
     this.openedAt = 0;
@@ -2749,10 +2753,10 @@ export const PetalAlertDialog = {
       this.requestClose();
     };
     // The way in has the same trap as the way out (the closing class stops
-    // a click during the exit): the dialog opens with one of its buttons
-    // where the pointer is, so the second click of a double click on the
-    // opener, or a second tap, answers it before anyone has read it. On a
-    // phone the buttons are full width and confirm is on top. So for the
+    // a click during the exit): the dialog can open with one of its buttons
+    // where the pointer is, and then the second click of a double click on
+    // the opener, or a second tap, answers it before anyone has read it. On
+    // a phone the buttons are full width and confirm is on top. So for the
     // first half second a pointer press and click near the last press
     // before the open are held back (isOpeningEcho), here in the capture
     // phase. The click is dropped, so the button's phx-click (LiveView
@@ -2767,8 +2771,10 @@ export const PetalAlertDialog = {
     // clicks (a tremor, a second try on a slow phone) is held until it
     // pauses; one deliberate click after the pause works. The keyboard
     // (detail 0) and a dialog opened from it are never held back, and
-    // neither is a click elsewhere, so a browser test that clicks the
-    // opener and then the confirm button straight away still works.
+    // neither is a click more than 48px away, so a browser test that
+    // clicks the opener and then a confirm button further away than that
+    // still works with no wait. A press and its click are each judged on
+    // their own, by where and when each one happened.
     this.onOpeningPress = (e) => {
       if (this.isOpeningEcho(e)) e.preventDefault();
     };
