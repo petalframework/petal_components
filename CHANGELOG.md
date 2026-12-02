@@ -123,6 +123,29 @@
 
 #### Fixed
 
+- **A double click on an `<.alert_dialog>` opener no longer answers the
+  dialog.** The first click opened it, and when the dialog put one of its
+  buttons under the pointer, the second click pressed that button. On a
+  phone, and on a desktop zoomed to 400%, the buttons are full width with
+  confirm on top, so a destructive dialog could be confirmed unread: in
+  Chrome at phone size, a Delete button that sat where the dialog's
+  confirm button opens deleted the record with two quick taps (presses
+  about 100ms apart, and on some pages also about 210 or 360ms apart).
+  Now, for 500ms after the dialog shows, a click or tap (mouse, finger
+  or pen) within 48px of the last press before it opened is ignored, on
+  a button or on anything else in the dialog: the button's `phx-click`
+  never runs, the dialog stays open and focus stays on Cancel. The time
+  is when the click was made, not when a busy page got to it, and each
+  ignored click starts the half second again, so a run of quick clicks
+  at that spot is ignored until it pauses. Never held back: the
+  keyboard, a click more than 48px away, a click half a second or more
+  after the dialog showed and after the last ignored click, and any
+  click in a dialog opened from the keyboard. If a browser test's
+  confirm click now does nothing (the dialog stays open, unanswered), it
+  clicked within 48px of where it clicked the opener, inside half a
+  second: test tools click an element's centre, so wait 500ms after the
+  dialog opens or click with an offset. `Phoenix.LiveViewTest` runs no
+  JavaScript and is not affected. No new attr and no markup change.
 - **A `<.button>` that is a link shows the library's focus ring, not
   the browser's outline.** With `link_type` `a`, `live_patch` or
   `live_redirect`, the browser drew its own focus outline on top of the

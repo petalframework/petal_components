@@ -26,6 +26,12 @@ defmodule PetalComponents.AlertDialog do
       keyboard-driven open, absent for a tap or click.
     * Escape cancels.
     * Clicking the backdrop does **nothing**. The friction is the point.
+    * For the first half second after it opens, a click or tap within
+      48px of the spot that opened it is ignored, and so is a run of quick
+      clicks there until it pauses. The second click of a double click
+      lands there, on a button if the dialog put one under the pointer,
+      and would answer the question before anyone has read it. Focus stays
+      on Cancel. The keyboard is never held back.
 
   Reach for `modal/1` when the user needs to fill something in. Reach for
   `alert_dialog/1` when the user needs to choose.
@@ -131,8 +137,14 @@ defmodule PetalComponents.AlertDialog do
   the mirror of the entrance, and only when the animation ends - or a
   watchdog timer fires - does the real `close()` run. Under
   `prefers-reduced-motion: reduce` the hook skips straight to `close()`,
-  because no animation would ever fire the event it waits on. Everything else
-  - the surface, the animations themselves - is CSS.
+  because no animation would ever fire the event it waits on. The way in has
+  a guard too. The second click of a double click on the opener lands where
+  the dialog may have put a button, so for 500ms after the dialog shows, a
+  mouse click or tap within 48px of the last press before it opened is
+  dropped before anything in the dialog hears it (the button's `phx-click`
+  never runs), and its press is kept from moving focus. Each dropped click
+  starts the 500ms again. Everything else - the surface, the animations
+  themselves - is CSS.
 
   One LiveView detail worth knowing: `showModal()` sets the `open` attribute
   client-side, and the server never renders it. A patch reaching this element

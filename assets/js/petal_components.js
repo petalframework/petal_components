@@ -2540,6 +2540,15 @@ export const PetalCommandDialog = {
 const ALERT_DIALOG_EXIT_MS = 150;
 const ALERT_DIALOG_EXIT_GRACE_MS = 60;
 
+// How long, and how near the last press before it opened, a pointer press
+// or click inside a fresh dialog is taken for the second half of a double
+// click (see isOpeningEcho). 500ms is the default double-click time on
+// Windows and macOS and longer than Android's double-tap time (300ms);
+// 48px covers a thumb that rolled. Nobody reads the question and answers
+// it inside half a second.
+const ALERT_DIALOG_DOUBLE_CLICK_MS = 500;
+const ALERT_DIALOG_DOUBLE_CLICK_PX = 48;
+
 // What counts as a control, for the opener and for where focus may land. The
 // trigger hook uses the same list, so the two agree on what was clicked.
 const ALERT_DIALOG_FOCUSABLE =
@@ -2682,8 +2691,23 @@ export const PetalAlertDialog = {
         this.lastInputWasKeyboard = true;
       }
     };
-    this.onModalityPointer = () => {
+    // Where the last pointer went down, for isOpeningEcho. A new object at
+    // every press, never changed after, so the open point kept from an
+    // earlier press cannot move under it. An event with no clientX and
+    // clientY (a bare Event, which only a script makes) leaves no point.
+    // A press inside an open dialog counts too: when its confirm opens the
+    // next dialog, that press is the next one's open point. And a press
+    // never goes stale: a dialog that a slow server reply opens late is still
+    // guarded at the press that asked for it.
+    this.lastPointer = null;
+    this.openPoint = null;
+    this.openedAt = 0;
+    this.onModalityPointer = (e) => {
       this.lastInputWasKeyboard = false;
+      this.lastPointer =
+        typeof e.clientX === "number" && typeof e.clientY === "number"
+          ? { x: e.clientX, y: e.clientY }
+          : null;
     };
     // A click a script makes while handling a pointer click has detail 0
     // too: LiveView's JS.dispatch("click") from a menu item, app code
@@ -2728,6 +2752,40 @@ export const PetalAlertDialog = {
         this.actionWithoutPointer = true;
       this.requestClose();
     };
+    // The way in has the same trap as the way out (the closing class stops
+    // a click during the exit): the dialog can open with one of its buttons
+    // where the pointer is, and then the second click of a double click on
+    // the opener, or a second tap, answers it before anyone has read it. On
+    // a phone the buttons are full width and confirm is on top. So for the
+    // first half second a pointer press and click near the last press
+    // before the open are held back (isOpeningEcho), here in the capture
+    // phase. The click is dropped, so the button's phx-click (LiveView
+    // listens on window, bubbling), onAction and the close funnel never
+    // hear it: the dialog stays open. Capturing listeners above the dialog
+    // (onModalityClick) still see it, which changes nothing. The press is
+    // held back too: its mousedown would move focus to the button under
+    // the pointer (a touch sends one as well), and Enter would then answer
+    // the question the click was kept from answering. Only its default is
+    // stopped; LiveView's own mousedown listener just notes where a click
+    // started. A dropped click restarts the half second, so a run of quick
+    // clicks (a tremor, a second try on a slow phone) is held until it
+    // pauses; one deliberate click after the pause works. The keyboard
+    // (detail 0) and a dialog opened from it are never held back, and
+    // neither is a click more than 48px away, so a browser test that
+    // clicks the opener and then a confirm button further away than that
+    // still works with no wait. A press and its click are each judged on
+    // their own, by where and when each one happened.
+    this.onOpeningPress = (e) => {
+      if (this.isOpeningEcho(e)) e.preventDefault();
+    };
+    this.onOpeningClick = (e) => {
+      if (!this.isOpeningEcho(e)) return;
+      // Never earlier than the open: a click stamped before the dialog
+      // showed must not shorten the half second after it.
+      this.openedAt = Math.max(this.openedAt, this.eventTime(e));
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    };
     // The native close event is where the dialog is really gone, so the
     // scroll unlock lives here - it drains every path, including the ones
     // that never reached requestClose(). Chrome's close watcher lets a second
@@ -2768,6 +2826,9 @@ export const PetalAlertDialog = {
     this.el.addEventListener("pc:alert-dialog-open", this.onOpen);
     this.el.addEventListener("pc:alert-dialog-close", this.onCloseEvent);
     this.el.addEventListener("cancel", this.onCancel);
+    // Capture, so they run before any listener on a button inside.
+    this.el.addEventListener("mousedown", this.onOpeningPress, true);
+    this.el.addEventListener("click", this.onOpeningClick, true);
     this.el.addEventListener("click", this.onAction);
     this.el.addEventListener("close", this.onClose);
     this.el.addEventListener("animationend", this.onExitEnd);
@@ -2819,6 +2880,8 @@ export const PetalAlertDialog = {
     this.el.removeEventListener("pc:alert-dialog-open", this.onOpen);
     this.el.removeEventListener("pc:alert-dialog-close", this.onCloseEvent);
     this.el.removeEventListener("cancel", this.onCancel);
+    this.el.removeEventListener("mousedown", this.onOpeningPress, true);
+    this.el.removeEventListener("click", this.onOpeningClick, true);
     this.el.removeEventListener("click", this.onAction);
     this.el.removeEventListener("close", this.onClose);
     this.el.removeEventListener("animationend", this.onExitEnd);
@@ -2863,6 +2926,31 @@ export const PetalAlertDialog = {
     return true;
   },
 
+  // When a press or click happened, on the clock open() reads. The event's
+  // own stamp, not the moment it is handled: a click made 100ms after the
+  // open can wait behind a long task (a big patch, a slow phone) and be
+  // handled after the half second. A stamp on another clock (an engine
+  // using epoch time, as jsdom does) falls back to now.
+  eventTime(e) {
+    const now = performance.now();
+    return e.timeStamp > 0 && e.timeStamp <= now ? e.timeStamp : now;
+  },
+
+  // The second half of a double click on the opener: a pointer press or
+  // click (detail 0 is the keyboard, or no pointer at all) in a dialog a
+  // pointer opened, less than 500ms after it showed or after the last
+  // click dropped here, within 48px of the last press before the open.
+  // A stamp earlier than the open gives a negative time and counts.
+  isOpeningEcho(e) {
+    const at = this.openPoint;
+    if (e.detail === 0 || !at) return false;
+    if (this.eventTime(e) - this.openedAt >= ALERT_DIALOG_DOUBLE_CLICK_MS)
+      return false;
+    // Written so an event with no position (NaN) is never held back.
+    const far = Math.hypot(e.clientX - at.x, e.clientY - at.y);
+    return far <= ALERT_DIALOG_DOUBLE_CLICK_PX;
+  },
+
   reducedMotion() {
     return (
       typeof window.matchMedia === "function" &&
@@ -2881,6 +2969,10 @@ export const PetalAlertDialog = {
     this.openedByKeyboard =
       this.lastInputWasKeyboard ||
       (detail?.keyboard === true && !this.inPointerClick());
+    // Where and when this open was made, for isOpeningEcho. A reopen that
+    // abandons an exit shows the question again, so it counts as new.
+    this.openedAt = performance.now();
+    this.openPoint = this.openedByKeyboard ? null : this.lastPointer;
     // Reopened mid-exit. The dialog is still open and still on the top layer,
     // so the recovery is to abandon the exit rather than close and reopen -
     // that would drop and re-take focus and restart the entrance from a
