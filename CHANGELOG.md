@@ -2,12 +2,13 @@
 
 ### 4.19.0 - 2026-12-03
 
-No component's attrs or slots change in this release. These changes can
-alter how an app looks, or how its tests run, with no code change. Each
-entry below says what to check:
+No component's attrs or slots change in this release. These are the
+changes most likely to alter how an app looks, or how its tests run,
+with no code change. Each entry below says what to check:
 
-- Every focus ring is solid, `<.icon_button>` gets one, and a `<.button>`
-  no longer shows the browser's outline with it (Changed, Fixed).
+- The library's focus ring is solid, `<.icon_button>` gets one, and a
+  `<.button>` no longer shows the browser's outline with it (Changed,
+  Fixed).
 - Plain utilities now apply to `carousel` and `filters`, and the toast's
   icons are pinned (Fixed).
 - Overlays stop taking text alignment, wrapping and case from where they
@@ -18,6 +19,9 @@ entry below says what to check:
   a second, near where it clicked the opener, now does nothing (Fixed).
 - The dark `<.separator>` line changes colour, and some empty wrappers
   are gone (Fixed).
+- A `<.tab>` with a `label` now shows its `number` badge, an `<.alert>`
+  with a `label` and `:actions` shows its label, and `input_otp` takes
+  a paste itself (Fixed).
 - jason must be 1.3 or later (Changed).
 
 #### Added
@@ -94,10 +98,10 @@ entry below says what to check:
     `focus-visible:` or `focus-within:` prefix. Where the ring sits on
     an error field's light red halo (`ring-danger-500/20`), use
     `focus-visible:ring-danger-600 dark:focus-visible:ring-danger-500`
-    on a control, or
+    on a control (section 6 of the design guide), or
     `focus-within:ring-danger-600 dark:focus-within:ring-danger-500` on
-    a wrapper (section 6 of the design guide). Swap `outline-none` for
-    `outline-hidden` beside a ring.
+    a wrapper, as the library's input group does. Swap `outline-none`
+    for `outline-hidden` beside a ring.
   - If you put an outline of your own on a button, see the entry under
     Fixed on a `<.button>` that is a link.
   - Your agent's instructions still teach the faded ring until you
@@ -120,13 +124,13 @@ entry below says what to check:
   control, or to the list or page section that held it. You get this with the
   dialog inside the row it deletes. A dialog outside the row only gets it
   when the row goes before the dialog has finished closing: usually not with
-  `phx-remove` on the row, with reduced motion or on a slow reply. It acts
-  when the dialog is opened or answered from the keyboard, or by assistive
-  technology that clicks the `:trigger` or the dialog's buttons without a
-  pointer. With a mouse or a finger, focus does what it did before (the
-  double click guard under Fixed is a separate change), and focus the user
-  moved is never taken. The hooks change, nothing else: no new attr and no
-  markup change.
+  `phx-remove` on the row, not with reduced motion and not on a slow reply.
+  It acts when the dialog is opened or answered from the keyboard, or by
+  assistive technology that clicks the `:trigger` or the dialog's buttons
+  without a pointer. With a mouse or a finger, focus does what it did before
+  (the double click guard under Fixed is a separate change), and focus the
+  user moved is never taken. The hooks change, nothing else: no new attr and
+  no markup change.
 - **`<.field>` ties its help text and errors to the control.** A field
   with errors showed them, but a screen reader on the input heard
   neither that it was invalid nor what was wrong. Now the control gets
@@ -332,8 +336,8 @@ entry below says what to check:
   `panel_class` on `<.popover>` and `<.date_picker>`;
   `menu_items_wrapper_class` on `<.dropdown>`; `content_class` on
   `<.tooltip>`; `card_class` on `<.hover_card>`; `menu_class` on
-  `<.context_menu>`. A text alignment, wrapping, case, tracking, italic
-  or numeral class on the wrapper `class` of a tooltip, popover,
+  `<.context_menu>`. A text alignment, wrapping, case, tracking, italic,
+  numeral or cursor class on the wrapper `class` of a tooltip, popover,
   dropdown, hover card or date picker no longer reaches the panel (it
   reached it before only by inheritance): move it to the attr above. If
   you set tracking or tabular figures on `body` for the whole app,
