@@ -49,14 +49,16 @@ defmodule PetalComponents.UsePetalComponentsTest do
 
       env = module.env()
 
+      # Everything in scope besides Kernel: an import of any other module
+      # added to `use` (a helper, say) would change every app's scope.
       imported =
         for {mod, _funs} <- env.functions ++ env.macros,
-            String.starts_with?(Atom.to_string(mod), "Elixir.PetalComponents."),
+            mod != Kernel,
             into: MapSet.new(),
             do: mod
 
       assert imported == MapSet.new(PetalComponents.imported_modules())
-      assert {HeroiconsV1, PetalComponents.HeroiconsV1} in env.aliases
+      assert env.aliases == [{HeroiconsV1, PetalComponents.HeroiconsV1}]
     after
       :code.purge(Module.concat(__MODULE__, "Probe"))
       :code.delete(Module.concat(__MODULE__, "Probe"))
