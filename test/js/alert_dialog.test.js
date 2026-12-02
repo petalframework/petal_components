@@ -648,6 +648,499 @@ describe("PetalAlertDialog - surviving a LiveView patch", () => {
   });
 });
 
+// The way in. The dialog opens with one of its buttons where the pointer is,
+// so the second click of a double click on the opener, or a second tap,
+// would answer it unread (on a phone, Delete is full width and on top). For
+// 500ms after the open, a pointer click within 48px of the last press before
+// the open is dropped before the button, onAction or LiveView hear it, and
+// the press's mousedown is kept from moving focus. A dropped click restarts
+// the half second. Everything else goes through: the keyboard, Escape, a
+// click elsewhere, a late click, any click in a dialog the keyboard opened.
+describe("PetalAlertDialog - the second click of a double click", () => {
+  // The hook reads performance.now() at the open, and at a press or click
+  // whose own timeStamp is not on that clock (jsdom stamps events in epoch
+  // milliseconds, far past the stub, so every event falls back). The spy
+  // hands it `now`, so a spec says to the millisecond how long the user took.
+  // A spec that needs an event's own time stamps it with stamp().
+  let now = 0;
+  const after = (ms) => {
+    now = ms;
+  };
+  // Where the opener sits on screen, and so where the dialog put a button.
+  const P = { x: 200, y: 600 };
+  const Q = { x: 120, y: 300 };
+
+  // LiveView hears a click on window, bubbling. A spec that sees nothing
+  // here knows the button's phx-click never ran.
+  let windowHeard;
+  const onWindowClick = (e) => windowHeard.push(e);
+
+  beforeEach(() => {
+    now = 0;
+    vi.spyOn(performance, "now").mockImplementation(() => now);
+    windowHeard = [];
+    window.addEventListener("click", onWindowClick);
+  });
+
+  afterEach(() => {
+    window.removeEventListener("click", onWindowClick);
+    vi.restoreAllMocks();
+    mounted.splice(0).forEach(({ hooks, wrap }) => {
+      hooks.forEach((h) => h.destroyed());
+      wrap.remove();
+    });
+  });
+
+  // A press with a position, the way a mouse, a finger or a pen gives one.
+  // jsdom has no PointerEvent; a MouseEvent carries clientX/clientY.
+  const pressAt = (el, { x, y }) =>
+    el.dispatchEvent(
+      new MouseEvent("pointerdown", { bubbles: true, clientX: x, clientY: y }),
+    );
+  // The event's own time, on the performance clock, as a browser stamps it.
+  const stamp = (e, t) => {
+    if (t !== undefined) Object.defineProperty(e, "timeStamp", { value: t });
+    return e;
+  };
+  const mouseAt = (type, el, { x, y }, detail = 1, t = undefined) => {
+    const e = stamp(
+      new MouseEvent(type, {
+        bubbles: true,
+        cancelable: true,
+        detail,
+        clientX: x,
+        clientY: y,
+      }),
+      t,
+    );
+    el.dispatchEvent(e);
+    return e;
+  };
+  const clickAt = (el, at, detail = 1, t = undefined) =>
+    mouseAt("click", el, at, detail, t);
+  const mousedownAt = (el, at, detail = 1, t = undefined) =>
+    mouseAt("mousedown", el, at, detail, t);
+  // The second half of a double click: the press (pointerdown, then the
+  // mousedown that would move focus) and the click all land on whatever
+  // the dialog put at that spot.
+  const secondClick = (el, at, detail = 1) => {
+    pressAt(el, at);
+    mousedownAt(el, at, detail);
+    return clickAt(el, at, detail);
+  };
+
+  // A pointer press on the page at `at`, then the open: what a click on an
+  // opener that calls open_alert_dialog/2 comes to.
+  function openFrom(at, detail) {
+    const ctx = mount();
+    pressAt(document.body, at);
+    ctx.el.dispatchEvent(new CustomEvent("pc:alert-dialog-open", { detail }));
+    return ctx;
+  }
+
+  // `opens` is how many times the spec opened the dialog, every open but
+  // this one answered: a dropped click neither shows it again nor closes it.
+  function expectUnanswered(el, e, opens = 1) {
+    expect(e.defaultPrevented).toBe(true);
+    expect(windowHeard).toEqual([]);
+    expect(closing(el)).toBe(false);
+    expect(el.open).toBe(true);
+    expect(el.showModalCalls).toBe(opens);
+    expect(el.closeCalls).toBe(opens - 1);
+  }
+
+  function expectAnswered(el, e) {
+    expect(e.defaultPrevented).toBe(false);
+    expect(windowHeard).toContain(e);
+    expect(closing(el)).toBe(true);
+    const closes = el.closeCalls;
+    endExit(el);
+    expect(el.closeCalls).toBe(closes + 1);
+    expect(el.open).toBe(false);
+  }
+
+  it("drops a second click on confirm at the open point 40ms after the open", () => {
+    const { el, confirm } = openFrom(P);
+    let confirmHeard = 0;
+    confirm.addEventListener("click", () => confirmHeard++);
+
+    after(40);
+    const e = secondClick(confirm, P);
+
+    expectUnanswered(el, e);
+    expect(confirmHeard).toBe(0);
+  });
+
+  it("drops it on cancel too: the dialog does not flash and go", () => {
+    const { el, cancel } = openFrom(P);
+
+    after(40);
+    const e = secondClick(cancel, P);
+
+    expectUnanswered(el, e);
+    expect(document.activeElement).toBe(cancel);
+  });
+
+  it("drops it at 150, 300 and 499ms, and whatever detail the engine reports", () => {
+    // iOS Safari is believed to report 1 for every tap; Chrome counts 2.
+    const { el, confirm } = openFrom(P);
+
+    for (const [ms, detail] of [
+      [150, 2],
+      [300, 1],
+      [499, 1],
+    ]) {
+      after(ms);
+      expectUnanswered(el, secondClick(confirm, P, detail));
+    }
+  });
+
+  it("lets the same click through 500ms after the open", () => {
+    const { el, confirm } = openFrom(P);
+
+    after(500);
+    expectAnswered(el, secondClick(confirm, P));
+  });
+
+  it("drops a click 48px from the open point and lets one 49px away through", () => {
+    // 49px away is where a browser test clicks confirm when it did not open
+    // the dialog from that very spot
+    const { el, confirm } = openFrom(P);
+
+    after(40);
+    expectUnanswered(el, secondClick(confirm, { x: P.x + 48, y: P.y }));
+    expectAnswered(el, secondClick(confirm, { x: P.x, y: P.y - 49 }));
+  });
+
+  it("measures the distance in a straight line", () => {
+    // 30 across and 40 down: each under 48, but 50 away
+    const { el, confirm } = openFrom(P);
+
+    after(40);
+    expectAnswered(el, secondClick(confirm, { x: P.x + 30, y: P.y + 40 }));
+  });
+
+  it("never holds back a keyboard click (detail 0)", () => {
+    const { el, confirm } = openFrom(P);
+
+    after(40);
+    // Enter on confirm: the browser's click has detail 0 and the position
+    // of nothing in particular; give it the open point to be sure
+    expectAnswered(el, clickAt(confirm, P, 0));
+  });
+
+  it("never holds back Escape: the hook's own Cancel click goes through", () => {
+    const { el, cancel } = openFrom(P);
+    const clicked = [];
+    cancel.addEventListener("click", () => clicked.push("cancel"));
+
+    after(40);
+    el.dispatchEvent(new Event("cancel", { cancelable: true }));
+
+    expect(clicked).toEqual(["cancel"]);
+    expect(closing(el)).toBe(true);
+    endExit(el);
+    expect(el.closeCalls).toBe(1);
+  });
+
+  it("holds nothing back in a dialog opened from the keyboard", () => {
+    // the pointer was last at P, then the user tabbed to the opener
+    const { el, confirm } = mount();
+    pressAt(document.body, P);
+    document.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Tab", bubbles: true }),
+    );
+    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+
+    after(40);
+    expectAnswered(el, secondClick(confirm, P));
+  });
+
+  it("holds nothing back when the trigger says its click had no pointer", () => {
+    // assistive technology's activate: detail 0 on the trigger, no key press
+    const { el, confirm } = openFrom(P, { keyboard: true });
+
+    after(40);
+    expectAnswered(el, secondClick(confirm, P));
+  });
+
+  it("holds nothing back when no pointer ever went down", () => {
+    const { el, confirm } = mount();
+    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+
+    after(40);
+    expectAnswered(el, secondClick(confirm, { x: 0, y: 0 }));
+  });
+
+  it("each open takes its own point and time", () => {
+    const { el, confirm } = openFrom(P);
+    after(700);
+    expectAnswered(el, secondClick(confirm, P));
+    windowHeard = [];
+
+    // the next opener is somewhere else, a while later
+    after(1000);
+    pressAt(document.body, Q);
+    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+
+    after(1040);
+    expectUnanswered(el, secondClick(confirm, Q), 2);
+    windowHeard = [];
+    expectAnswered(el, secondClick(confirm, P));
+  });
+
+  it("an open request for a dialog already open moves neither point nor time", () => {
+    // a third click on the opener behind the dialog cannot reach it, but a
+    // second open_alert_dialog/2 push can arrive while it is up
+    const { el, confirm } = openFrom(P);
+
+    after(400);
+    pressAt(document.body, Q);
+    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+
+    after(600);
+    expectAnswered(el, secondClick(confirm, Q));
+  });
+
+  it("a reopen that abandons the exit takes a new point and time", () => {
+    const { el, cancel, confirm } = openFrom(P);
+    after(600);
+    secondClick(cancel, P);
+    expect(closing(el)).toBe(true);
+
+    after(650);
+    pressAt(document.body, Q);
+    el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+    expect(closing(el)).toBe(false);
+    windowHeard = [];
+
+    after(690);
+    expectUnanswered(el, secondClick(confirm, Q));
+    expect(closing(el)).toBe(false);
+    after(700);
+    expectAnswered(el, secondClick(confirm, P));
+  });
+
+  it("guards a dialog opened through the trigger hook", () => {
+    const { el, wrap, confirm } = mount({ withTrigger: true });
+    const opener = wrap.querySelector("#opener");
+
+    // the first click of the double click opens it
+    secondClick(opener, P);
+    expect(el.open).toBe(true);
+    windowHeard = [];
+
+    after(40);
+    expectUnanswered(el, secondClick(confirm, P));
+  });
+
+  it("guards a dialog opened by open_alert_dialog/2 (a dispatched event)", () => {
+    const row = document.createElement("tr");
+    document.body.appendChild(row);
+    const { el, confirm } = openFrom(P, { dispatcher: row });
+
+    after(40);
+    expectUnanswered(el, secondClick(confirm, P));
+    row.remove();
+  });
+
+  it("a LiveView patch to the open dialog does not reset the guard", () => {
+    const { el, hook, confirm } = openFrom(P);
+
+    after(20);
+    hook.beforeUpdate();
+    el.open = false;
+    hook.updated();
+
+    after(40);
+    const e = secondClick(confirm, P);
+    expect(e.defaultPrevented).toBe(true);
+    expect(el.open).toBe(true);
+    expect(el.closeCalls).toBe(0);
+  });
+
+  it("still holds under reduced motion, where an answer closes at once", () => {
+    withReducedMotion(() => {
+      const { el, confirm } = openFrom(P);
+
+      after(40);
+      expectUnanswered(el, secondClick(confirm, P));
+      after(700);
+      const e = secondClick(confirm, P);
+      expect(e.defaultPrevented).toBe(false);
+      expect(el.closeCalls).toBe(1);
+    });
+  });
+
+  it("a dropped click leaves the close and focus-return state as it was", () => {
+    const opener = document.createElement("button");
+    document.body.appendChild(opener);
+    const { el, hook, cancel, confirm } = openFrom(P, { opener });
+    const state = () => ({
+      closeKind: hook.closeKind,
+      actionWithoutPointer: hook.actionWithoutPointer,
+      closedByKeyboard: hook.closedByKeyboard,
+      closing: hook.closing,
+      focusArmed: hook.focusArmed,
+      opener: hook.opener,
+      active: document.activeElement,
+    });
+    const before = state();
+    expect(before.focusArmed).toBe(true);
+    expect(before.opener).toBe(opener);
+    expect(before.active).toBe(cancel);
+
+    after(40);
+    secondClick(confirm, P);
+
+    expect(state()).toEqual(before);
+    opener.remove();
+  });
+
+  it("destroyed() takes the guard away with the hook", () => {
+    const { el, hook, confirm } = openFrom(P);
+    hook.destroyed();
+
+    after(40);
+    expect(mousedownAt(confirm, P).defaultPrevented).toBe(false);
+    const e = secondClick(confirm, P);
+    expect(e.defaultPrevented).toBe(false);
+    expect(windowHeard).toContain(e);
+  });
+
+  // The press. Chrome moves focus to a button on its mousedown, and a touch
+  // sends a mousedown too, so a dropped click alone left focus on confirm
+  // and the next Enter answered. jsdom moves no focus, so the specs read
+  // defaultPrevented, which is what keeps the browser from moving it.
+  describe("the press", () => {
+    it("holds back a mousedown at the open point 40ms after the open", () => {
+      const { confirm, cancel } = openFrom(P);
+      // a listener on the button already sees it held back: capture phase
+      let preventedAtButton = null;
+      confirm.addEventListener("mousedown", (e) => {
+        preventedAtButton = e.defaultPrevented;
+      });
+
+      after(40);
+      const e = mousedownAt(confirm, P);
+      expect(e.defaultPrevented).toBe(true);
+      expect(preventedAtButton).toBe(true);
+      // only its default: LiveView's window listener still hears it
+      let windowDown = 0;
+      const onDown = () => windowDown++;
+      window.addEventListener("mousedown", onDown);
+      mousedownAt(cancel, P);
+      window.removeEventListener("mousedown", onDown);
+      expect(windowDown).toBe(1);
+    });
+
+    it("lets a mousedown 49px away, at 500ms or with detail 0 through", () => {
+      const { confirm } = openFrom(P);
+
+      after(40);
+      expect(mousedownAt(confirm, { x: P.x, y: P.y - 49 }).defaultPrevented)
+        .toBe(false);
+      expect(mousedownAt(confirm, P, 0).defaultPrevented).toBe(false);
+      after(500);
+      expect(mousedownAt(confirm, P).defaultPrevented).toBe(false);
+    });
+
+    it("holds back no mousedown in a dialog opened from the keyboard", () => {
+      const { el, confirm } = mount();
+      pressAt(document.body, P);
+      document.dispatchEvent(
+        new KeyboardEvent("keydown", { key: "Enter", bubbles: true }),
+      );
+      el.dispatchEvent(new CustomEvent("pc:alert-dialog-open"));
+
+      after(40);
+      expect(mousedownAt(confirm, P).defaultPrevented).toBe(false);
+    });
+
+    it("a held-back mousedown alone does not restart the half second", () => {
+      const { el, confirm } = openFrom(P);
+
+      after(400);
+      expect(mousedownAt(confirm, P).defaultPrevented).toBe(true);
+      after(600);
+      expectAnswered(el, clickAt(confirm, P));
+    });
+  });
+
+  // The clock. A click made soon after the open but handled late (behind a
+  // long task on a slow phone) is judged by when it happened.
+  describe("the clock", () => {
+    it("drops a click stamped 100ms after the open though handled at 900ms", () => {
+      const { el, confirm } = openFrom(P);
+
+      after(900);
+      expect(mousedownAt(confirm, P, 1, 100).defaultPrevented).toBe(true);
+      expectUnanswered(el, clickAt(confirm, P, 1, 100));
+    });
+
+    it("lets a click stamped 600ms after the open through", () => {
+      const { el, confirm } = openFrom(P);
+
+      after(650);
+      expectAnswered(el, clickAt(confirm, P, 1, 600));
+    });
+
+    it("falls back to performance.now() for a stamp on another clock", () => {
+      const { el, confirm } = openFrom(P);
+
+      after(40);
+      const e = clickAt(confirm, P);
+      // jsdom's own stamp, in epoch milliseconds
+      expect(e.timeStamp).toBeGreaterThan(performance.now());
+      expectUnanswered(el, e);
+      // the dropped click at 40 restarted the half second
+      after(539);
+      expectUnanswered(el, clickAt(confirm, P));
+      after(1039);
+      expectAnswered(el, clickAt(confirm, P));
+    });
+
+    it("a click stamped before the open counts and does not shorten the half second", () => {
+      // made while the dialog was on its way, delivered onto it
+      after(100);
+      const { el, confirm } = openFrom(P);
+
+      after(120);
+      expectUnanswered(el, clickAt(confirm, P, 1, 60));
+      // 460ms after the open: still held, though 500ms after that stamp
+      after(560);
+      expectUnanswered(el, clickAt(confirm, P, 1, 560));
+      after(1100);
+      expectAnswered(el, clickAt(confirm, P, 1, 1100));
+    });
+  });
+
+  // A run of quick clicks at the spot: a tremor, a second try on a slow
+  // phone. Each dropped click restarts the half second, so the run is held
+  // until it pauses.
+  describe("a run of clicks", () => {
+    it("drops clicks at 200, 400, 600 and 800ms, then answers at 1400ms", () => {
+      const { el, confirm } = openFrom(P);
+
+      for (const ms of [200, 400, 600, 800]) {
+        after(ms);
+        expectUnanswered(el, secondClick(confirm, P));
+      }
+      after(1400);
+      expectAnswered(el, secondClick(confirm, P));
+    });
+
+    it("a click 60px away in the middle of a run still answers", () => {
+      const { el, confirm } = openFrom(P);
+
+      after(300);
+      expectUnanswered(el, secondClick(confirm, P));
+      after(500);
+      expectAnswered(el, secondClick(confirm, { x: P.x, y: P.y - 60 }));
+    });
+  });
+});
+
 describe("PetalAlertDialogTrigger", () => {
   afterEach(() => {
     mounted.splice(0).forEach(({ hooks, wrap }) => {
