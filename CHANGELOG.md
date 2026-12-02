@@ -2,24 +2,46 @@
 
 ### 4.19.0 - 2026-12-03
 
+No component's attrs or slots change in this release. These changes can
+alter how an app looks, or how its tests run, with no code change. Each
+entry below says what to check:
+
+- Every focus ring is solid, `<.icon_button>` gets one, and a `<.button>`
+  no longer shows the browser's outline with it (Changed, Fixed).
+- Plain utilities now apply to `carousel` and `filters`, and the toast's
+  icons are pinned (Fixed).
+- Overlays stop taking text alignment, wrapping and case from where they
+  sit (Fixed).
+- `<.field>` wraps its errors in a new div and adds `aria-invalid` and
+  `aria-describedby` (Changed).
+- A browser test that clicks an `<.alert_dialog>`'s confirm within half
+  a second, near where it clicked the opener, now does nothing (Fixed).
+- The dark `<.separator>` line changes colour, and some empty wrappers
+  are gone (Fixed).
+- jason must be 1.3 or later (Changed).
+
 #### Added
 
 - **`mix petal.check`** reads your app's templates and CSS and reports
   design-system mistakes with the exact fix, one line each. Errors:
   literal neutral palettes, white-alpha dark ghosts, `!` utilities on
-  component calls and `!important` on `pc-*` selectors, the `pc_`
-  prefix, `~E`, `variant` on a combobox field, runtime heroicon names,
-  Tailwind v3 directives and partial ramp remaps. Warnings: legacy
-  dropdown spellings, focus rings and literal hues next to a word for
-  their semantic role. It never compiles your app. Plain runs only report;
-  `--strict` exits non-zero for CI and your agent, and `--changed`
-  checks only the files you touched. A baseline file and
-  `petal-check:ignore` comments handle existing code. `usage-rules.md`
-  gains a rule telling your agent to run it after UI changes, and
-  section 11 of the design guide says which review rows it covers.
-  Component rules count a `<.button>` call as petal_components' only
-  when the file brings PetalComponents in (directly or through
-  `use MyAppWeb, :html`), so an app's own `button` is never flagged.
+  component calls and `!important` on `pc-*` selectors (a warning where
+  the library may set the property itself, such as sizes, positions and
+  display), the `pc_` prefix, `~E`, `variant` on a combobox field,
+  runtime heroicon names, Tailwind v3 directives and partial ramp
+  remaps. Warnings: legacy dropdown spellings, focus rings and literal
+  hues next to a word for their semantic role. It never compiles your
+  app. Plain runs only report; `--strict` exits non-zero for CI and your
+  agent, and `--changed` checks only the files that differ from git
+  HEAD, new files included. A baseline file (`--update-baseline` writes
+  `.petal-check-baseline.json`) and `petal-check:ignore` comments handle
+  existing code; `mix help petal.check` lists every flag and shows the
+  comment forms. `usage-rules.md` gains a rule telling your agent to run
+  it after UI changes, and section 11 of the design guide says which
+  review rows it covers. Component rules count a `<.button>` call as
+  petal_components' only when the file brings PetalComponents in
+  (directly or through `use MyAppWeb, :html`), so an app's own `button`
+  is never flagged.
 
 #### Changed
 
@@ -42,12 +64,13 @@
     dark (`danger-500` measured under 3 to 1 against the light red halo
     it replaces). The combo box, which has no halo, rings `danger-500`
     in both. The resting red halo is unchanged.
-  - Inside an alert, the close button rings in its own colour. Buttons
-    in the actions slot ring white on a dark alert, and dark gray on a
-    light alert in dark mode. On a light or soft alert in light mode
-    they ring `primary-700`, a shade darker than the library's ring and
-    than a solid primary button's fill; on a soft alert in dark mode
-    they ring `primary-500`. Each of these shows on the alert's colour.
+  - Inside an alert, the close button rings in its own colour and shows
+    at full strength while it has keyboard focus. Buttons in the actions
+    slot ring white on a dark alert, and dark gray on a light alert in
+    dark mode. On a light or soft alert in light mode they ring
+    `primary-700`, darker than the library's ring and than a solid
+    primary button's fill; on a soft alert in dark mode they ring
+    `primary-500`. Each of these shows on the alert's colour.
   - The carousel's arrows that sit over a slide get a two-tone ring, the
     same in both themes: a dark band against the button and a white ring
     outside it, so one of the two reads on any photo.
@@ -55,30 +78,39 @@
     box changed only its border colour (plus the 1px ring of
     `@tailwindcss/forms` where that plugin is loaded); both now have the
     library's ring.
-  - The chat tool call summary and the questionnaire's scale step fill a
-    clipped card or row, so their ring is drawn inside them.
+  - The chat tool call summary fills a clipped card, so its ring is now
+    drawn inside it, as the questionnaire's scale step's already was.
+  - `<.icon_button>` gets this ring, and a `<.button>` no longer shows
+    the browser's outline with it (see Fixed).
   - Rings that sat next to `outline-none` now sit next to
     `outline-hidden`, which looks the same but leaves Windows High
     Contrast an outline to show where it drops the ring.
 
   After upgrading:
   - If you copied the old recipe into your own markup, search for
-    `ring-primary-500/50` and drop the `/50`. Change
-    `ring-danger-500/40` or `ring-danger-500/50` after `focus-visible:`
-    or `focus-within:` to `ring-danger-500`, or, where it sits on a
-    light red halo, to `focus-visible:ring-danger-600
-    dark:focus-visible:ring-danger-500` (`focus-within:` on a wrapper,
-    as in section 6 of the design guide). Swap `outline-none` for
+    `ring-primary-500/50` and drop the `/50` (`mix petal.check` does not
+    look for it). For error rings, change `ring-danger-500/40` or
+    `ring-danger-500/50` to `ring-danger-500`, keeping its
+    `focus-visible:` or `focus-within:` prefix. Where the ring sits on
+    an error field's light red halo (`ring-danger-500/20`), use
+    `focus-visible:ring-danger-600 dark:focus-visible:ring-danger-500`
+    on a control, or
+    `focus-within:ring-danger-600 dark:focus-within:ring-danger-500` on
+    a wrapper (section 6 of the design guide). Swap `outline-none` for
     `outline-hidden` beside a ring.
   - If you put an outline of your own on a button, see the entry under
     Fixed on a `<.button>` that is a link.
   - Your agent's instructions still teach the faded ring until you
     refresh them: run `mix usage_rules.sync` again if you use it, and
-    update the petal-design skill or plugin if you installed it.
+    update the petal-design skill if you installed it. As a Claude Code
+    plugin: `claude plugin marketplace update petal`, then
+    `claude plugin update petal-design@petal`. Copied by hand: copy
+    `skills/petal-design` from the GitHub repository again.
   - If your theme sets a light primary, check its 500 stop against your
-    page: under 3 to 1, darken that stop.
-  - Screenshot tests of focused controls will change; the markup does
-    not.
+    page: under 3 to 1, darken that stop. That changes every use of
+    `primary-500`, not only the ring.
+  - Screenshot tests of focused controls will change; the ring change
+    alters no markup.
 - **`<.alert_dialog>` keeps focus in the list when the confirm deletes its
   opener.** Before, deleting a table row from its own Delete button with the
   keyboard dropped focus on the page body, so nothing showed where the user
@@ -86,16 +118,15 @@
   (measured in Chrome), or that row's first control if it is built
   differently. When nothing is left, it goes to the empty state's first
   control, or to the list or page section that held it. You get this with the
-  dialog inside the row it deletes, the `petal.gen.live` shape. A dialog
-  outside the row only gets it when the row goes before the dialog has
-  finished closing. So usually not with `phx-remove` on the row, not with
-  reduced motion and not on a slow reply. It acts when the dialog is opened
-  or answered from the keyboard, or by assistive technology that clicks the
-  `:trigger` or the dialog's buttons without a pointer. Mouse and touch users
-  get exactly what they had before, and focus the user moved is never taken.
-  The hooks change, nothing else: no new attr and no markup change.
-- **jason `~> 1.3`** (was `~> 1.2`): the JSON report uses
-  `Jason.OrderedObject`, added in jason 1.3.0.
+  dialog inside the row it deletes. A dialog outside the row only gets it
+  when the row goes before the dialog has finished closing: usually not with
+  `phx-remove` on the row, with reduced motion or on a slow reply. It acts
+  when the dialog is opened or answered from the keyboard, or by assistive
+  technology that clicks the `:trigger` or the dialog's buttons without a
+  pointer. With a mouse or a finger, focus does what it did before (the
+  double click guard under Fixed is a separate change), and focus the user
+  moved is never taken. The hooks change, nothing else: no new attr and no
+  markup change.
 - **`<.field>` ties its help text and errors to the control.** A field
   with errors showed them, but a screen reader on the input heard
   neither that it was invalid nor what was wrong. Now the control gets
@@ -109,9 +140,10 @@
   uses the id it already derives, `number_field_<name>`). A checkbox's
   help text is inside its label already, so it is not named twice. On
   checkbox-group, radio-group and radio-card every option's input
-  carries both attributes. `combobox` and `range-dual` are not covered
-  yet. Spacing is unchanged with the default wrapper. What to check
-  after you upgrade: a child selector such as
+  carries both attributes. `combobox` and `range-dual` get neither
+  attribute nor the ids yet, but their messages now sit in the same
+  `pc-form-field-errors` div. Spacing is unchanged with the default
+  wrapper. What to check after you upgrade: a child selector such as
   `.pc-form-field-wrapper > .pc-form-field-error` no longer matches
   (use a descendant selector), exact-markup snapshot tests see the new
   attributes and the wrapper div, and a flex or grid `wrapper_class`
@@ -120,6 +152,10 @@
   messages stack instead of sitting side by side, and with a `gap-*`
   in a column or grid wrapper the gap no longer applies between
   messages (with `gap-2`, two messages sit 8px closer).
+- **jason `~> 1.3`** (was `~> 1.2`): `mix petal.check --format json`
+  uses `Jason.OrderedObject`, added in jason 1.3.0. If your `mix.lock`
+  holds jason 1.2, update both together:
+  `mix deps.update petal_components jason`.
 
 #### Fixed
 
@@ -257,11 +293,15 @@
   as the typography plugin's `.prose`: a toast or a filter bar inside
   `.prose` picks up its link colour and paragraph margins, so wrap it in
   `not-prose`. And if your CSS resized the toast's icons, it no longer
-  does: they are pinned like the library's other internal icons, and the
-  icon sizing contract comment in `default.css` says how to override
-  one. `mix petal.check` reports a `!` on `carousel` and `filters` like
-  on any other component. It leaves alone the components that take no
-  class, such as `toast_group`, which drops a class passed to it. A test
+  does: they are pinned like the library's other internal icons. To
+  resize one, write an `!important` rule with the doubled selector
+  (`.pc-toast__icon.pc-toast__icon` or
+  `.pc-toast__close-icon.pc-toast__close-icon`) inside
+  `@layer components`, after the library's import; the icon sizing
+  contract comment in `default.css` says why. `mix petal.check` reports
+  a `!` on `carousel` and `filters` like on any other component. It
+  leaves alone the components that take no class, such as `toast_group`,
+  which drops a class passed to it. A test
   fails if a `pc-*` rule lands outside the layer again (seven
   reduced-motion and Firefox date-input rules stay outside, and the test
   names each one).
@@ -283,21 +323,23 @@
   italics, numeral style and the cursor no longer come from the
   container on the alert dialog, command dialog, modal, slide over,
   dropdown menu, popover, context menu, hover card, tooltip and date
-  picker panel. Font weight, size, line height, colour and text
-  selection still inherit, as they did, because an app sets those on
-  `body` and wants them in its overlays. To style an overlay's text, put
-  the class on the element that holds it, and it still wins: `class` on
+  picker panel. The combo box's panel is not covered. Font weight, size,
+  line height, colour and text selection still inherit, as they did,
+  because an app sets those on `body` and wants them in its overlays. To
+  style an overlay's text, put the class on the element that holds it,
+  and it still wins: `class` on
   `<.alert_dialog>`, `<.modal>`, `<.slide_over>` and `<.command_dialog>`;
   `panel_class` on `<.popover>` and `<.date_picker>`;
   `menu_items_wrapper_class` on `<.dropdown>`; `content_class` on
   `<.tooltip>`; `card_class` on `<.hover_card>`; `menu_class` on
-  `<.context_menu>`. A text class on the wrapper `class` of a tooltip,
-  popover, dropdown, hover card or date picker no longer reaches the
-  panel (it reached it before only by inheritance): move it to the attr
-  above. If you set tracking or tabular figures on `body` for the whole
-  app, overlays now drop them, so put them on the component too. A
-  wrapper you added only to undo the cell's alignment, such as a
-  `text-start` around a dialog, can go.
+  `<.context_menu>`. A text alignment, wrapping, case, tracking, italic
+  or numeral class on the wrapper `class` of a tooltip, popover,
+  dropdown, hover card or date picker no longer reaches the panel (it
+  reached it before only by inheritance): move it to the attr above. If
+  you set tracking or tabular figures on `body` for the whole app,
+  overlays now drop them, so put them on the component too. A wrapper
+  you added only to undo the cell's alignment, such as a `text-start`
+  around a dialog, can go.
 
 ### 4.18.1 - 2026-11-20
 
