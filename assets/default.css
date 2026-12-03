@@ -149,15 +149,18 @@
   /* Buttons (New) */
 
   /* The ring is the house focus sign, and the browser's own outline stays
-     beside it, as it did before 4.19. A button is the control an app puts on
-     its own surfaces and restyles most, and the ring is easy to lose there
-     without meaning to: on a band in the primary colour it blends in (a
-     white button on bg-primary-600 changed no pixel by 3 to 1), a ring
-     utility in the button's class sits in the utilities layer and replaces
-     it in every state, and a box-shadow in the app's own CSS replaces it
-     too. The outline is what a keyboard user has left then. So no rule
-     hides it on .pc-button or .pc-icon-button, and the price is two lines
-     around a focused button. test/petal/focus_ring_css_test.exs pins it. */
+     with it, as it did on a button before 4.19. A button is the control an
+     app puts on its own surfaces and restyles most, and the ring is easy to
+     lose there without meaning to. On a band in the primary colour it blends
+     in: measured in Chrome, a white button on bg-primary-600 had no pixel
+     around it that changed with a contrast of 3 to 1 on focus. A ring width
+     and colour in the button's class (ring-1 ring-gray-300) sit in the
+     utilities layer and replace it in every state, focus included. So does
+     an unlayered box-shadow in the app's own CSS, or one in a style
+     attribute. The outline is what a keyboard user has left then. So no
+     rule hides it on .pc-button or .pc-icon-button, and the price is two
+     lines around a focused button. test/petal/focus_ring_css_test.exs pins
+     the rules that name these elements. */
   .pc-button {
     @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
     border-radius: var(--pc-radius, 0.625rem);

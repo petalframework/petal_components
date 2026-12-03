@@ -93,7 +93,7 @@ defmodule PetalComponents.FocusRingCssTest do
   # bg-primary-600 band changed no pixel by 3 to 1 on focus (4.18.1: 563),
   # and on Petal Pro 4.5.2 a button with `ring-1 ring-white/30` in its class
   # changed no pixel at all (4.18.0: 565).
-  @hides_outline ~r/(^|[\s:])outline-(hidden|none|0)(?=\s|;|$)|outline(-style|-width)?\s*:/
+  @hides_outline ~r/(^|[\s:!])outline-(hidden|none|0)!?(?=\s|;|$)|outline(-style|-width)?\s*:/
 
   for {name, root} <- [{"button", ".pc-button"}, {"icon button", ".pc-icon-button"}] do
     test "the #{name} rings and never hides the browser outline",
@@ -107,8 +107,13 @@ defmodule PetalComponents.FocusRingCssTest do
 
       # Any rule that names the root or one of its modifiers, anywhere in its
       # selector and at any nesting level: a colour or size modifier sits on
-      # the same element, so a hide there is the same hide.
-      names_root = ~r/#{Regex.escape(root)}(-bg)?(--[\w-]+)?(?![\w-])/
+      # the same element, so a hide there is the same hide. The composed
+      # button group styles its children, which are these buttons, through
+      # `.pc-button-group > :where(*)`, so its child rules count too. (The
+      # legacy group's own buttons, .pc-button-group__button, are another
+      # element and hid their outline in 4.18 as well.) A rule that reaches a
+      # button through an ancestor or a bare tag is beyond a scan by name.
+      names_root = ~r/#{Regex.escape(root)}(-bg)?(--[\w-]+)?(?![\w-])|\.pc-button-group\s*>/
 
       hiders =
         for st <- statements,
@@ -411,8 +416,9 @@ defmodule PetalComponents.FocusRingCssTest do
     ".pc-resizable__handle:focus-visible:not([data-pc-pointer-focus])"
   ]
 
-  # Focused elements that ring and keep the browser's outline, as they did in
-  # 4.18. Two of the attachment controls sit inside the user's chat bubble,
+  # Focused elements (ten rules, eleven controls) that ring and keep the
+  # browser's outline, as they did in 4.18. Two of the attachment controls,
+  # the row and the image, sit inside the user's chat bubble,
   # which is filled with primary-600: the primary ring cannot be seen there,
   # and the outline is the focus sign.
   @rings_beside_the_outline [
@@ -435,9 +441,9 @@ defmodule PetalComponents.FocusRingCssTest do
       assert bodies != [], "no ring rule for #{selector}"
       assert Enum.all?(bodies, &has_utility?(&1, "ring-primary-500")), inspect(bodies)
 
-      # Every rule on any of the selector's elements, at any nesting level
-      # and outside forced colours (where the tool summary moves its outline
-      # inside with outline-offset, which hides nothing).
+      # Every rule on any of the selector's elements, at any nesting level,
+      # forced colours included (the tool summary's outline-offset there
+      # moves its outline inside and hides nothing, so it does not match).
       for single <- split_selectors(selector) do
         element = String.replace_suffix(single, ":focus-visible", "")
         names = ~r/#{Regex.escape(element)}(?![\w-])/
