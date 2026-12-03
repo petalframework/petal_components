@@ -233,7 +233,7 @@ These rules apply to every line of custom markup and CSS you write next to the c
 - Dark translucent chrome is alpha of gray-400, never white alpha and never opaque gray-800 on ghost surfaces: `dark:bg-gray-400/8` resting surface, `dark:hover:bg-gray-400/17` hover wash, `dark:border-gray-400/17` panel hairline, `dark:border-gray-400/25` input border and active wash.
 - Opaque panels: `bg-white dark:bg-gray-900`, hairline `border-gray-200 dark:border-gray-400/17`. `shadow-xs` resting, `shadow-lg` or `shadow-xl` for floating panels, no `shadow-md`.
 - Radius comes from one knob: `var(--pc-radius, 0.625rem)` on custom controls, clamped to `min(var(--pc-radius, 0.625rem), 1rem)` on anything that can grow past one line. Never hardcode `rounded-lg` or `rounded-xl` next to the components.
-- Focus is the house ring: `focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50`, plus `focus-visible:border-primary-500` on fields. Never `outline-none` without a visible replacement.
+- Focus is the house ring: `focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500`, plus `focus-visible:border-primary-500` on fields. The ring is solid, never `ring-primary-500/50`. Never `outline-none` without a visible replacement.
 - Solid fills walk the ramp: `bg-primary-600 hover:bg-primary-700 active:bg-primary-800`. Never `hover:opacity-90` or `hover:brightness-*` on solids.
 - Colour is an accent, not paint: a neutral surface, with the semantic hue arriving as an icon and a hairline rather than a tinted background flood.
 - Disabled is `disabled:opacity-50 disabled:cursor-not-allowed`. Transitions are `transition-colors duration-200 ease-out`.

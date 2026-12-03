@@ -83,10 +83,10 @@ Applies to every line of HEEx and CSS you write, in every mode.
   controls. Anything that can grow past one line clamps to `min(var(--pc-radius, 0.625rem), 1rem)`.
   Inner chips go concentric: `max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem)`.
   Never hardcode `rounded-lg`/`rounded-xl` on a Petal-adjacent surface.
-- Focus is the house ring: `focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50`,
-  plus `focus-visible:border-primary-500` on fields.
+- Focus is the house ring: `focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500`,
+  solid primary-500, plus `focus-visible:border-primary-500` on fields.
   Wrappers holding the real input use `focus-within:`; fake controls use `peer-focus-visible:`.
-  Never `outline-none` without a visible replacement.
+  Never `outline-none` without a visible replacement; beside a ring use `outline-hidden`.
 - Solid fills walk the ramp: `bg-primary-600 hover:bg-primary-700 active:bg-primary-800`;
   text on them is `var(--pc-button-solid-fg, #fff)`.
   Never `hover:opacity-90` or `hover:brightness-*` on solids.

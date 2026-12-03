@@ -434,4 +434,60 @@ defmodule PetalComponents.ButtonTest do
       assert has_icon?(html, "hero-home")
     end
   end
+
+  describe "focus ring" do
+    # Every link_type renders the base class, so the one .pc-button rule (and
+    # its focus:outline-hidden) covers links rendered as buttons too.
+    for link_type <- ["a", "live_patch", "live_redirect", "button"] do
+      test "link_type #{link_type} carries the base pc-button class" do
+        assigns = %{link_type: unquote(link_type)}
+
+        html =
+          if unquote(link_type) == "button" do
+            rendered_to_string(~H"""
+            <.button link_type={@link_type} label="Go" />
+            """)
+          else
+            rendered_to_string(~H"""
+            <.button link_type={@link_type} to="/x" label="Go" />
+            """)
+          end
+
+        tag = if unquote(link_type) == "button", do: "button", else: "a"
+
+        assert [_] =
+                 html
+                 |> LazyHTML.from_fragment()
+                 |> LazyHTML.query("#{tag}.pc-button")
+                 |> Enum.to_list()
+      end
+
+      test "icon_button link_type #{link_type} carries the base pc-icon-button class" do
+        assigns = %{link_type: unquote(link_type)}
+
+        html =
+          if unquote(link_type) == "button" do
+            rendered_to_string(~H"""
+            <.icon_button link_type={@link_type} aria-label="Settings">
+              <.icon name="hero-cog" />
+            </.icon_button>
+            """)
+          else
+            rendered_to_string(~H"""
+            <.icon_button link_type={@link_type} to="/x" aria-label="Settings">
+              <.icon name="hero-cog" />
+            </.icon_button>
+            """)
+          end
+
+        tag = if unquote(link_type) == "button", do: "button", else: "a"
+
+        assert [_] =
+                 html
+                 |> LazyHTML.from_fragment()
+                 |> LazyHTML.query("#{tag}.pc-icon-button")
+                 |> Enum.to_list()
+      end
+    end
+  end
 end

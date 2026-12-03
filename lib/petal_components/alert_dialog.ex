@@ -26,6 +26,12 @@ defmodule PetalComponents.AlertDialog do
       keyboard-driven open, absent for a tap or click.
     * Escape cancels.
     * Clicking the backdrop does **nothing**. The friction is the point.
+    * For the first half second after it opens, a click or tap within
+      48px of the spot that opened it is ignored, and so is a run of quick
+      clicks there until it pauses. The second click of a double click
+      lands there, on a button if the dialog put one under the pointer,
+      and would answer the question before anyone has read it. Focus stays
+      on Cancel. The keyboard is never held back.
 
   Reach for `modal/1` when the user needs to fill something in. Reach for
   `alert_dialog/1` when the user needs to choose.
@@ -95,6 +101,29 @@ defmodule PetalComponents.AlertDialog do
   modal dialog ignores backdrop clicks, which is exactly the behaviour the
   WAI-ARIA alertdialog pattern wants.
 
+  The native restoration only works while the opener is still in the page.
+  Delete a table row from the keyboard and the confirm takes its own Delete
+  button with it, so focus would fall to `<body>`. The dialog's hook catches
+  that.
+  Confirm the Delete on row 2 and focus lands on the Delete of the row below:
+  the same control in the row that took its place, or that row's first
+  control if it is built differently. When nothing is left, focus goes to the
+  empty state's first control, or to the list or page section that held it.
+
+  You get this with the dialog rendered inside the row it deletes, which is
+  the `petal.gen.live` shape. A dialog rendered outside the row only gets it
+  when the row goes before the dialog has finished closing. That usually
+  rules out a row with `phx-remove`, a user who prefers reduced motion, and a
+  slow reply. In those cases focus falls to `<body>` as before: render the
+  dialog inside the row to get it there too.
+
+  It acts when the dialog is opened or answered from the keyboard, or by
+  assistive technology that clicks a button for the user without a pointer:
+  the dialog's own buttons, or the opener in the `:trigger` slot (an opener
+  using `open_alert_dialog/2` only counts from the keyboard). A dialog opened
+  and answered with a mouse or a finger behaves exactly as it did before. And
+  it never takes focus from where the user put it.
+
   Two small hooks carry the parts `Phoenix.LiveView.JS` cannot reach:
   `showModal()`/`close()` are DOM methods with no JS-command equivalent, and
   Escape's native `cancel` event has to be intercepted so it runs `on_cancel`
@@ -108,8 +137,14 @@ defmodule PetalComponents.AlertDialog do
   the mirror of the entrance, and only when the animation ends - or a
   watchdog timer fires - does the real `close()` run. Under
   `prefers-reduced-motion: reduce` the hook skips straight to `close()`,
-  because no animation would ever fire the event it waits on. Everything else
-  - the surface, the animations themselves - is CSS.
+  because no animation would ever fire the event it waits on. The way in has
+  a guard too. The second click of a double click on the opener lands where
+  the dialog may have put a button, so for 500ms after the dialog shows, a
+  mouse click or tap within 48px of the last press before it opened is
+  dropped before anything in the dialog hears it (the button's `phx-click`
+  never runs), and its press is kept from moving focus. Each dropped click
+  starts the 500ms again. Everything else - the surface, the animations
+  themselves - is CSS.
 
   One LiveView detail worth knowing: `showModal()` sets the `open` attribute
   client-side, and the server never renders it. A patch reaching this element
@@ -120,6 +155,7 @@ defmodule PetalComponents.AlertDialog do
   """
   use Phoenix.Component
 
+  alias PetalComponents.Helpers
   alias Phoenix.LiveView.JS
 
   import PetalComponents.Button
@@ -219,7 +255,12 @@ defmodule PetalComponents.AlertDialog do
           <p :if={@description} id={"#{@id}-description"} class="pc-alert-dialog__description">
             {@description}
           </p>
-          <div :if={@inner_block != []} class="pc-alert-dialog__content">
+          <%!-- Not `@inner_block != []`: a call with only :trigger still has
+                an inner block. Test what the block renders. --%>
+          <div
+            :if={!Helpers.blank_render?(render_slot(@inner_block))}
+            class="pc-alert-dialog__content"
+          >
             {render_slot(@inner_block)}
           </div>
         </div>

@@ -23,11 +23,217 @@
 
 #### Changed
 
+- **The focus ring is solid.** The library's focus ring (the guide's
+  "house ring") was the primary colour at half strength. It measured
+  1.9 to 1 against a light page and 2.1 to 1 against a dark one, under
+  the usual 3 to 1 floor for a focus indicator. It is now `primary-500`
+  at full strength, the same width and offset as before, only solid:
+  3.3 to 1 or more in light and 4.2 to 1 or more in dark, on the page,
+  card and dropdown colours we measured (white, gray-50, gray-950 and
+  gray-900, in Chrome on the default colours). Every component with a
+  ring changes, in both themes. The ring still shows where it showed
+  before: on Tab for buttons and links, and on click too for text fields
+  and the wrappers around them. What you will see:
+  - Anything filled with the primary colour looks slightly larger when
+    focused, because the ring is close to its fill: a solid primary
+    button, a checked checkbox or radio, a switch that is on.
+  - A text field, select, textarea or input group with an error rings in
+    solid `danger-600` when focused in light mode and `danger-500` in
+    dark (`danger-500` measured under 3 to 1 against the light red halo
+    it replaces). The combo box, which has no halo, rings `danger-500`
+    in both. The resting red halo is unchanged.
+  - Inside an alert, the close button rings in its own colour. Buttons
+    in the actions slot ring white on a dark alert, and dark gray on a
+    light alert in dark mode. On a light or soft alert in light mode
+    they ring `primary-700`, a shade darker than the library's ring and
+    than a solid primary button's fill; on a soft alert in dark mode
+    they ring `primary-500`. Each of these shows on the alert's colour.
+  - The carousel's arrows that sit over a slide get a two-tone ring, the
+    same in both themes: a dark band against the button and a white ring
+    outside it, so one of the two reads on any photo.
+  - The stepper's steps had no ring at all, and the chat composer's text
+    box changed only its border colour (plus the 1px ring of
+    `@tailwindcss/forms` where that plugin is loaded); both now have the
+    library's ring.
+  - The chat tool call summary and the questionnaire's scale step fill a
+    clipped card or row, so their ring is drawn inside them.
+  - Rings that sat next to `outline-none` now sit next to
+    `outline-hidden`, which looks the same but leaves Windows High
+    Contrast an outline to show where it drops the ring.
+
+  After upgrading:
+  - If you copied the old recipe into your own markup, search for
+    `ring-primary-500/50` and drop the `/50`. Change
+    `ring-danger-500/40` or `ring-danger-500/50` after `focus-visible:`
+    or `focus-within:` to `ring-danger-500`, or, where it sits on a
+    light red halo, to `focus-visible:ring-danger-600
+    dark:focus-visible:ring-danger-500` (`focus-within:` on a wrapper,
+    as in section 6 of the design guide). Swap `outline-none` for
+    `outline-hidden` beside a ring.
+  - If you put an outline of your own on a button, see the entry under
+    Fixed on a `<.button>` that is a link.
+  - Your agent's instructions still teach the faded ring until you
+    refresh them: run `mix usage_rules.sync` again if you use it, and
+    update the petal-design skill or plugin if you installed it.
+  - If your theme sets a light primary, check its 500 stop against your
+    page: under 3 to 1, darken that stop.
+  - Screenshot tests of focused controls will change; the markup does
+    not.
+- **`<.alert_dialog>` keeps focus in the list when the confirm deletes its
+  opener.** Before, deleting a table row from its own Delete button with the
+  keyboard dropped focus on the page body, so nothing showed where the user
+  was. Now focus moves to the same control in the row that took its place
+  (measured in Chrome), or that row's first control if it is built
+  differently. When nothing is left, it goes to the empty state's first
+  control, or to the list or page section that held it. You get this with the
+  dialog inside the row it deletes, the `petal.gen.live` shape. A dialog
+  outside the row only gets it when the row goes before the dialog has
+  finished closing. So usually not with `phx-remove` on the row, not with
+  reduced motion and not on a slow reply. It acts when the dialog is opened
+  or answered from the keyboard, or by assistive technology that clicks the
+  `:trigger` or the dialog's buttons without a pointer. Mouse and touch users
+  get exactly what they had before, and focus the user moved is never taken.
+  The hooks change, nothing else: no new attr and no markup change.
 - **jason `~> 1.3`** (was `~> 1.2`): the JSON report uses
   `Jason.OrderedObject`, added in jason 1.3.0.
+- **`<.field>` ties its help text and errors to the control.** A field
+  with errors showed them, but a screen reader on the input heard
+  neither that it was invalid nor what was wrong. Now the control gets
+  `aria-invalid="true"` while there are errors, and `aria-describedby`
+  naming the help text and then the errors, after any value you pass
+  yourself. Two ids are added, `<id>-help` on the help text and
+  `<id>-errors` on a new `<div class="pc-form-field-errors">` that wraps
+  all of a field's `<p class="pc-form-field-error">` messages. Your own
+  `aria-invalid` wins, `false` included. A field with no id gets no ids,
+  so nothing names a missing element (a `number-field` with only a name
+  uses the id it already derives, `number_field_<name>`). A checkbox's
+  help text is inside its label already, so it is not named twice. On
+  checkbox-group, radio-group and radio-card every option's input
+  carries both attributes. `combobox` and `range-dual` are not covered
+  yet. Spacing is unchanged with the default wrapper. What to check
+  after you upgrade: a child selector such as
+  `.pc-form-field-wrapper > .pc-form-field-error` no longer matches
+  (use a descendant selector), exact-markup snapshot tests see the new
+  attributes and the wrapper div, and a flex or grid `wrapper_class`
+  now lays out the messages as one item, stacked inside the div,
+  instead of one item each. So with `wrapper_class="flex"` several
+  messages stack instead of sitting side by side, and with a `gap-*`
+  in a column or grid wrapper the gap no longer applies between
+  messages (with `gap-2`, two messages sit 8px closer).
 
 #### Fixed
 
+- **A double click on an `<.alert_dialog>` opener no longer answers the
+  dialog.** The first click opened it, and when the dialog put one of its
+  buttons under the pointer, the second click pressed that button. On a
+  phone, and on a desktop zoomed to 400%, the buttons are full width with
+  confirm on top, so a destructive dialog could be confirmed unread: in
+  Chrome at phone size, a Delete button that sat where the dialog's
+  confirm button opens deleted the record with two quick taps (presses
+  about 100ms apart, and on some pages also about 210 or 360ms apart).
+  Now, for 500ms after the dialog shows, a click or tap (mouse, finger
+  or pen) within 48px of the last press before it opened is ignored, on
+  a button or on anything else in the dialog: the button's `phx-click`
+  never runs, the dialog stays open and focus stays on Cancel. The time
+  is when the click was made, not when a busy page got to it, and each
+  ignored click starts the half second again, so a run of quick clicks
+  at that spot is ignored until it pauses. Never held back: the
+  keyboard, a click more than 48px away, a click half a second or more
+  after the dialog showed and after the last ignored click, and any
+  click in a dialog opened from the keyboard. If a browser test's
+  confirm click now does nothing (the dialog stays open, unanswered), it
+  clicked within 48px of where it clicked the opener, inside half a
+  second: test tools click an element's centre, so wait 500ms after the
+  dialog opens or click with an offset. `Phoenix.LiveViewTest` runs no
+  JavaScript and is not affected. No new attr and no markup change.
+- **A `<.button>` that is a link shows the library's focus ring, not
+  the browser's outline.** With `link_type` `a`, `live_patch` or
+  `live_redirect`, the browser drew its own focus outline on top of the
+  ring, offset by a pixel, and a plain button had a thin outline inside
+  its ring. The button rule now hides the browser outline, so every
+  `link_type` shows the same ring. This waited for the solid ring
+  above: on its own it would have swapped a strong outline for a faint
+  ring. `<.icon_button>` had no ring at all, only the browser's outline;
+  it now has that ring too. The chat citation, source and
+  attachment controls, the tool call summaries and the questionnaire's
+  Submit and Skip drew the ring and the browser outline at once; they
+  draw the ring only. The resizable handle already hid the outline; its
+  focused rule now leaves Windows High Contrast one. An `outline` rule
+  of your own on `.pc-button` still wins. If you swapped the ring on
+  `<.button>` or `<.icon_button>` for an outline with a width utility
+  such as `focus-visible:outline-2`, add `focus-visible:outline-solid`
+  next to it: the new reset sets Tailwind's outline style to none on
+  focus, and a width utility alone keeps that style.
+- **Pasting a code into `input_otp` keeps every digit.** The input's
+  `maxlength` cut the pasted text before the hook stripped what the
+  pattern rejects, so "123 456", "123-456" or a code with newlines around
+  it lost its last digit, and a code with letters mixed in lost most of
+  them. The `PetalInputOTP` hook now takes the paste itself: it cleans
+  the whole text first and then cuts it to the length. A paste that holds
+  a whole code replaces what is in the field; a shorter one goes in at
+  the selection. It fires one `input` event, so `phx-change` and
+  `petal:otp-complete` fire as for typing, and a paste that leaves the
+  value as it was fires nothing. `maxlength` stays on the input. If your
+  app has its own paste handler on the field or on an element around it,
+  remove it when you upgrade: the event still reaches it, so a handler
+  that writes the paste itself inserts a part code twice. A paste with
+  nothing the pattern accepts (letters into a numeric field) changes
+  nothing, even with digits selected. A paste is now done by script, so
+  the browser's undo step for it is gone. Text that arrives without a
+  paste event, such as an IME commit or the Android keyboard's clipboard
+  chip, is still cut before it is cleaned.
+- **A full `input_otp` still shows focus.** Once every slot was filled,
+  no slot was marked active, so a focused field with a whole code looked
+  the same as one without focus. The last slot now stays active while
+  the field has focus: it gets the ring and, because it is filled, no
+  caret. The class is the same `pc-otp__slot--active`, so if your CSS
+  styled it expecting an empty slot, look at a full field after you
+  upgrade. If you added your own ring for the full case, you can remove
+  it.
+- **`<.empty>` with only `:icon` and `:actions` has no empty footer.**
+  Any open and close call has an inner block, even when it holds only
+  named slots and the space between them, so such a call rendered an
+  empty `<div class="pc-empty__footer">` and its top margin: 8px under
+  the actions at `sm`, 12px at `md` and 16px at `lg`. The footer now
+  renders only when the inner block renders something other than
+  whitespace; `nil`, `""` and a false `:if` count as nothing. A text or
+  a link in the block still gets its footer, and so does a `:for`, even
+  over an empty list. Those empty states get that much shorter, so
+  look at them after you upgrade, and at any CSS of your own on
+  `.pc-empty__footer` (a border, say), which no longer shows on them.
+  If you made up for the gap elsewhere, take that out too.
+- **An `<.alert label="...">` with an `:actions` slot shows its
+  label.** `<.alert color="danger" label="Wrong PIN">` with only
+  `<:actions>` inside rendered the actions and an empty message, and
+  `aria-describedby` pointed at that empty element, so a screen reader
+  heard nothing either. The label now shows whenever the inner block
+  renders only whitespace, as it already did for a self-closing call.
+  Text in the inner block still wins over `label`, and when to render
+  the alert at all is unchanged. No markup or class changes.
+- **An `<.alert_dialog>` with only a `:trigger` has no empty body
+  block.** The call the docs show (a `title`, a `description` and a
+  `<:trigger>`) rendered an empty `<div class="pc-alert-dialog__content">`
+  under the description, adding 12px to the dialog. It now renders only
+  when the inner block renders something other than whitespace, so
+  those dialogs get 12px shorter. A test of your own that expects
+  `.pc-alert-dialog__content` in such a dialog will not find it.
+- **A compact `tool_call` with only `:tool_icon` is a plain row.** A
+  finished compact call whose only content was the `:tool_icon` slot
+  rendered as a `<details>` disclosure with a chevron that opened onto
+  nothing. It is now the plain `<div>` row a call with no panels gets.
+  A widget in the block, panels or `:error_actions` still make it a
+  disclosure, as before. A test or CSS of your own that expects a
+  `<details>` for such a call will find a `<div>`.
+- **A `tab` with a `label` shows its `number` badge.**
+  `<.tab label="Reports" number={4} />` rendered "Reports" and no badge:
+  the label was handed to the link inside the tab, which printed it in
+  place of everything else. The tab now prints the label and the badge
+  itself, for every `link_type` and for a disabled tab. A `label` still
+  wins over the inner block, and a tab with no `label` renders its inner
+  block as before. A tab with a label and a number now has one more
+  `<span class="pc-tab__number">` in it, so a test that counts the
+  badges may see more, and the whitespace around a label changes, which
+  only a test that compares raw HTML will notice.
 - **Plain utilities work on `carousel` and `filters`.** Their rules in
   `default.css`, and the toast's, sat outside `@layer components`.
   Unlayered CSS beats every layer, utilities included, so
@@ -59,6 +265,39 @@
   fails if a `pc-*` rule lands outside the layer again (seven
   reduced-motion and Firefox date-input rules stay outside, and the test
   names each one).
+- **`<.separator>` shows on a dark card.** In dark mode its line was an
+  opaque gray-800, one step from a card's gray-900, so the "or" divider
+  on a sign-in card all but disappeared (about 1.2 to 1). The
+  horizontal line and both flanks of a labelled one now wear the
+  hairline a card's border, table rows and the dropdown and command
+  separators already use, `dark:bg-gray-400/17`, which takes its
+  contrast from the surface under it. Light mode, the vertical
+  separator and `<.hr>` are unchanged. On the bare dark page the line
+  is a touch fainter than before (it matches a table row there), so a
+  dark screenshot test of a separator will see a new colour.
+- **Overlays no longer take their text styles from where they sit.**
+  An overlay is a DOM child of its call site, so an `<.alert_dialog>`
+  in a `text-right whitespace-nowrap uppercase tabular-nums` table cell
+  opened right-aligned and in capitals, with its description on one
+  line running off the panel. Text alignment, wrapping, case, tracking,
+  italics, numeral style and the cursor no longer come from the
+  container on the alert dialog, command dialog, modal, slide over,
+  dropdown menu, popover, context menu, hover card, tooltip and date
+  picker panel. Font weight, size, line height, colour and text
+  selection still inherit, as they did, because an app sets those on
+  `body` and wants them in its overlays. To style an overlay's text, put
+  the class on the element that holds it, and it still wins: `class` on
+  `<.alert_dialog>`, `<.modal>`, `<.slide_over>` and `<.command_dialog>`;
+  `panel_class` on `<.popover>` and `<.date_picker>`;
+  `menu_items_wrapper_class` on `<.dropdown>`; `content_class` on
+  `<.tooltip>`; `card_class` on `<.hover_card>`; `menu_class` on
+  `<.context_menu>`. A text class on the wrapper `class` of a tooltip,
+  popover, dropdown, hover card or date picker no longer reaches the
+  panel (it reached it before only by inheritance): move it to the attr
+  above. If you set tracking or tabular figures on `body` for the whole
+  app, overlays now drop them, so put them on the component too. A
+  wrapper you added only to undo the cell's alignment, such as a
+  `text-start` around a dialog, can go.
 
 ### 4.18.1 - 2026-11-20
 

@@ -9498,7 +9498,7 @@
       "examples": [
         {
           "code": "<.input_otp name=\"otp_code\" />",
-          "description": "One real input under the segmented boxes, so paste, SMS autofill and form posts all just work - the boxes are presentation only. length defaults to 6; pattern=\"alphanumeric\" accepts letter codes too. Needs the PetalInputOTP hook from the bundle.",
+          "description": "One real input under the segmented boxes, so SMS autofill and form posts work as for any input, and the hook cleans a pasted code (spaces, dashes and newlines are dropped before the cut) - the boxes are presentation only. length defaults to 6; pattern=\"alphanumeric\" accepts letter codes too. Needs the PetalInputOTP hook from the bundle.",
           "title": "Six digits"
         },
         {
@@ -14464,7 +14464,7 @@
           "title": "Queue sheet with snap points"
         },
         {
-          "code": "<.button\n  color=\"gray\"\n  variant=\"outline\"\n  phx-click={show_slide_over(\"bottom\", \"showcase-sheet-share\")}\n>\n  <.icon name=\"hero-share\" class=\"w-4 h-4 mr-1\" /> Share\n</.button>\n\n<.slide_over id=\"showcase-sheet-share\" hide origin=\"bottom\" title=\"Share this page\">\n  <div class=\"flex flex-col -mx-2\">\n    <button\n      :for={\n        {icon, label, hint} <- [\n          {\"hero-link\", \"Copy link\", \"petal.build/components\"},\n          {\"hero-envelope\", \"Email a colleague\", \"Opens your mail client\"},\n          {\"hero-chat-bubble-left-right\", \"Post to Slack\", \"#design-system\"},\n          {\"hero-bookmark\", \"Save for later\", \"Adds to your reading list\"}\n        ]\n      }\n      type=\"button\"\n      class=\"flex items-center gap-3 px-2 py-3 text-left transition-colors rounded-lg cursor-pointer hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500/50 dark:hover:bg-white/5\"\n    >\n      <div class=\"flex items-center justify-center flex-none w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10\">\n        <.icon name={icon} class=\"w-4 h-4 text-gray-500 dark:text-gray-400\" />\n      </div>\n      <div class=\"min-w-0\">\n        <p class=\"text-sm font-medium text-gray-900 dark:text-gray-100\">{label}</p>\n        <p class=\"text-xs text-gray-500 truncate dark:text-gray-400\">{hint}</p>\n      </div>\n    </button>\n  </div>\n  <:footer>\n    <.button\n      color=\"gray\"\n      variant=\"outline\"\n      class=\"w-full\"\n      phx-click={hide_slide_over(\"bottom\", \"showcase-sheet-share\")}\n    >\n      Cancel\n    </.button>\n  </:footer>\n</.slide_over>",
+          "code": "<.button\n  color=\"gray\"\n  variant=\"outline\"\n  phx-click={show_slide_over(\"bottom\", \"showcase-sheet-share\")}\n>\n  <.icon name=\"hero-share\" class=\"w-4 h-4 mr-1\" /> Share\n</.button>\n\n<.slide_over id=\"showcase-sheet-share\" hide origin=\"bottom\" title=\"Share this page\">\n  <div class=\"flex flex-col -mx-2\">\n    <button\n      :for={\n        {icon, label, hint} <- [\n          {\"hero-link\", \"Copy link\", \"petal.build/components\"},\n          {\"hero-envelope\", \"Email a colleague\", \"Opens your mail client\"},\n          {\"hero-chat-bubble-left-right\", \"Post to Slack\", \"#design-system\"},\n          {\"hero-bookmark\", \"Save for later\", \"Adds to your reading list\"}\n        ]\n      }\n      type=\"button\"\n      class=\"flex items-center gap-3 px-2 py-3 text-left transition-colors rounded-lg cursor-pointer hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-white/5\"\n    >\n      <div class=\"flex items-center justify-center flex-none w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10\">\n        <.icon name={icon} class=\"w-4 h-4 text-gray-500 dark:text-gray-400\" />\n      </div>\n      <div class=\"min-w-0\">\n        <p class=\"text-sm font-medium text-gray-900 dark:text-gray-100\">{label}</p>\n        <p class=\"text-xs text-gray-500 truncate dark:text-gray-400\">{hint}</p>\n      </div>\n    </button>\n  </div>\n  <:footer>\n    <.button\n      color=\"gray\"\n      variant=\"outline\"\n      class=\"w-full\"\n      phx-click={hide_slide_over(\"bottom\", \"showcase-sheet-share\")}\n    >\n      Cancel\n    </.button>\n  </:footer>\n</.slide_over>",
           "description": "The classic phone pattern: a short list of actions and a cancel row. The sheet is content-height with no snap points, so it sits exactly as tall as it needs to be. Drag works from anywhere on it, not just the pill - the handle is decorative and aria-hidden.",
           "title": "Action sheet"
         }
@@ -18024,6 +18024,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-11-27T13:09:10.038416Z",
+  "generated_at": "2026-11-30T00:41:29.705223Z",
   "version": "4.18.1"
 }

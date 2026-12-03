@@ -60,7 +60,7 @@ defmodule PetalComponents.Check.Rules.FocusRing do
   @doc false
   def house do
     "focus:#{cls(["outline", "hidden"])} focus-visible:#{cls(["ring", "2"])} focus-visible:" <>
-      cls(["ring", "primary", "500/50"])
+      cls(["ring", "primary", "500"])
   end
 
   @impl true
