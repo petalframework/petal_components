@@ -86,22 +86,160 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
-  test "the button rule hides the browser outline under its ring", %{rules: rules} do
-    body = rule_body(rules, ".pc-button")
+  # A ring utility of the app's own on a <.button> or <.icon_button> beats the
+  # library's ring in every state (utilities layer over components), so on
+  # that button the browser's outline is the only focus sign. The library
+  # hides the outline only when no class on the element holds the letters
+  # "ring". In a browser, on an app whose buttons carry `ring-1`: 4.18 shows
+  # the outline on focus, and a rule that hides it on every .pc-button shows
+  # nothing at all.
+  @no_app_ring ~s|:where(:not([class*="ring"]))|
 
-    assert has_utility?(body, "focus:outline-hidden")
-    assert has_utility?(body, "focus-visible:ring-2")
-    assert has_utility?(body, "focus-visible:ring-primary-500")
-    refute body =~ "ring-primary-500/"
+  for {name, root} <- [{"button", ".pc-button"}, {"icon button", ".pc-icon-button"}] do
+    test "the #{name} rings, and hides the browser outline only when the ring is the library's",
+         %{rules: rules} do
+      root = unquote(root)
+      base = rule_body(rules, root)
+
+      assert has_utility?(base, "focus-visible:ring-2")
+      assert has_utility?(base, "focus-visible:ring-primary-500")
+      refute base =~ "ring-primary-500/"
+
+      # Nothing on the plain selector may hide the outline: that is the rule
+      # that left a button with an app ring utility no focus sign.
+      refute base =~ "outline",
+             "#{root} touches the outline with no guard: #{inspect(base)}"
+
+      guarded = rule_body(rules, root <> @no_app_ring)
+      assert has_utility?(guarded, "focus:outline-hidden")
+
+      # The guard is the only place either selector hides the outline, in any
+      # spelling of the selector.
+      hiders =
+        for {selector, text} <- rules,
+            String.starts_with?(selector, root),
+            String.at(selector, String.length(root)) not in ["-", "_"],
+            text =~ ~r/outline-(hidden|none)|outline(-style)?\s*:/,
+            do: selector
+
+      assert hiders == [root <> @no_app_ring], inspect(hiders)
+    end
   end
 
-  test "the icon button carries the house ring", %{rules: rules} do
-    body = rule_body(rules, ".pc-icon-button")
+  describe "the classes the library writes on a button" do
+    import Phoenix.Component, only: [sigil_H: 2]
+    import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
+    import PetalComponents.Button
 
-    assert has_utility?(body, "focus:outline-hidden")
-    assert has_utility?(body, "focus-visible:ring-2")
-    assert has_utility?(body, "focus-visible:ring-primary-500")
-    refute body =~ "ring-primary-500/"
+    # The guard matches the letters "ring" anywhere in the class list. If the
+    # component ever wrote such a class itself, every button would keep the
+    # browser outline beside its ring. The attr values come from the
+    # components' own declarations, so a new colour, variant or size is
+    # covered without touching this test.
+    test "none holds the letters the outline guard looks for" do
+      button_classes =
+        for color <- attr_values(:button, :color),
+            variant <- attr_values(:button, :variant),
+            size <- attr_values(:button, :size) do
+          assigns = %{color: color, variant: variant, size: size}
+
+          root_classes(
+            rendered_to_string(~H"""
+            <.button color={@color} variant={@variant} size={@size} label="Save" />
+            """)
+          )
+        end
+
+      button_extras =
+        for radius <- attr_values(:button, :radius),
+            link_type <- attr_values(:button, :link_type),
+            {loading, disabled, icon} <- [{false, false, nil}, {true, true, "hero-home"}] do
+          assigns = %{
+            radius: radius,
+            link_type: link_type,
+            loading: loading,
+            disabled: disabled,
+            icon: icon
+          }
+
+          root_classes(
+            rendered_to_string(~H"""
+            <.button
+              radius={@radius}
+              link_type={@link_type}
+              to="/"
+              loading={@loading}
+              disabled={@disabled}
+              icon={@icon}
+              label="Save"
+            />
+            """)
+          )
+        end
+
+      icon_button_classes =
+        for color <- attr_values(:icon_button, :color),
+            size <- attr_values(:icon_button, :size),
+            radius <- attr_values(:icon_button, :radius),
+            link_type <- attr_values(:icon_button, :link_type),
+            {loading, disabled, tooltip} <- [{false, false, nil}, {true, true, "Home"}] do
+          assigns = %{
+            color: color,
+            size: size,
+            radius: radius,
+            link_type: link_type,
+            loading: loading,
+            disabled: disabled,
+            tooltip: tooltip
+          }
+
+          root_classes(
+            rendered_to_string(~H"""
+            <.icon_button
+              color={@color}
+              size={@size}
+              radius={@radius}
+              link_type={@link_type}
+              to="/"
+              loading={@loading}
+              disabled={@disabled}
+              tooltip={@tooltip}
+            >
+              <span>x</span>
+            </.icon_button>
+            """)
+          )
+        end
+
+      classes = Enum.uniq(List.flatten([button_classes, button_extras, icon_button_classes]))
+
+      # The lists are not empty by accident: both roots and a known class of
+      # each kind were seen.
+      for known <-
+            ~w(pc-button pc-button--primary pc-button--danger-outline pc-button--xl pc-button--radius-full pc-button--loading pc-button--disabled pc-button--with-icon pc-icon-button pc-icon-button--radius-full) do
+        assert known in classes, "#{known} was never rendered: #{inspect(classes)}"
+      end
+
+      assert Enum.filter(classes, &(&1 =~ "ring")) == []
+    end
+
+    test "an app's ring utility in class reaches the element the guard reads" do
+      assigns = %{}
+
+      for html <- [
+            rendered_to_string(~H"""
+            <.button class="ring-1 ring-white/30" label="Pricing" />
+            """),
+            rendered_to_string(~H"""
+            <.button link_type="a" to="/" class="dark:ring-1" label="Pricing" />
+            """),
+            rendered_to_string(~H"""
+            <.icon_button class="ring-2 ring-inset"><span>x</span></.icon_button>
+            """)
+          ] do
+        assert Enum.any?(root_classes(html), &(&1 =~ "ring")), html
+      end
+    end
   end
 
   test "controls that hid the outline with no ring now ring", %{rules: rules} do
@@ -351,6 +489,23 @@ defmodule PetalComponents.FocusRingCssTest do
       assert "outline-offset: -2px" in inset,
              "#{selector} has no forced-colours outline inside its box: #{inspect(inset)}"
     end
+  end
+
+  defp attr_values(component, attr) do
+    PetalComponents.Button.__components__()[component].attrs
+    |> Enum.find(&(&1.name == attr))
+    |> then(& &1.opts[:values])
+  end
+
+  # The class list of the first .pc-button or .pc-icon-button in the markup.
+  defp root_classes(html) do
+    [class | _] =
+      html
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query(".pc-button, .pc-icon-button")
+      |> LazyHTML.attribute("class")
+
+    String.split(class)
   end
 
   defp has_utility?(body, utility) do

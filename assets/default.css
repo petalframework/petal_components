@@ -148,11 +148,28 @@
 
   /* Buttons (New) */
 
-  /* The outline is hidden because a focused link gets the browser's outline
-     at offset 1px, which paints over the ring. The ring is the indicator. */
+  /* The ring is the focus sign. */
   .pc-button {
-    @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
     border-radius: var(--pc-radius, 0.625rem);
+  }
+
+  /* The browser's own outline is hidden under the ring (a focused link gets
+     it at offset 1px, which paints over the ring), but only while the ring is
+     ours to draw. A ring utility in the button's class (`ring-1`,
+     `ring-inset`, a ring colour, with or without a variant) sits in the
+     utilities layer and beats the rule above in every state, focus included,
+     so the library's ring never shows on that button. The browser's outline
+     is then the only focus sign it has, as it was before 4.19, and hiding it
+     would leave a keyboard user nothing. So the outline is hidden only when
+     no class on the button holds the letters "ring". A class that merely
+     looks like a ring utility keeps the outline, which is the safe side.
+     `:where` keeps the specificity of `.pc-button:focus`, so an outline rule
+     of the app's own wins as before. The icon button below does the same.
+     test/petal/focus_ring_css_test.exs pins both rules, and that no class
+     the two components write themselves holds those letters. */
+  .pc-button:where(:not([class*="ring"])) {
+    @apply focus:outline-hidden;
   }
 
   /* Buttons - sizes */
@@ -431,7 +448,13 @@
   /* Icon Button */
 
   .pc-icon-button {
-    @apply inline-block p-2 transition-colors duration-200 ease-out focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply inline-block p-2 transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-primary-500;
+  }
+
+  /* See the note on .pc-button: the outline stays when the app's own ring
+     utility has replaced the ring. */
+  .pc-icon-button:where(:not([class*="ring"])) {
+    @apply focus:outline-hidden;
   }
 
   .pc-icon-button__inner {
