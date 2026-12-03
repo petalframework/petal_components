@@ -86,18 +86,18 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
-  # A ring utility of the app's own on a <.button> or <.icon_button> beats the
-  # library's ring in every state (utilities layer over components), so on
-  # that button the browser's outline is the only focus sign. The library
-  # hides the outline only when no class on the element holds the letters
-  # "ring". In a browser, on an app whose buttons carry `ring-1`: 4.18 shows
-  # the outline on focus, and a rule that hides it on every .pc-button shows
-  # nothing at all.
-  @no_app_ring ~s|:where(:not([class*="ring"]))|
+  # A button keeps the browser's outline beside the house ring. The ring is
+  # easy for an app to lose on a button without meaning to, and the outline
+  # is then the only focus sign left. Measured in Chrome before 4.19.0 went
+  # out, with the outline hidden on .pc-button: a white button on a
+  # bg-primary-600 band changed no pixel by 3 to 1 on focus (4.18.1: 563),
+  # and on Petal Pro 4.5.2 a button with `ring-1 ring-white/30` in its class
+  # changed no pixel at all (4.18.0: 565).
+  @hides_outline ~r/(^|[\s:])outline-(hidden|none|0)(?=\s|;|$)|outline(-style|-width)?\s*:/
 
   for {name, root} <- [{"button", ".pc-button"}, {"icon button", ".pc-icon-button"}] do
-    test "the #{name} rings, and hides the browser outline only when the ring is the library's",
-         %{rules: rules} do
+    test "the #{name} rings and never hides the browser outline",
+         %{rules: rules, statements: statements} do
       root = unquote(root)
       base = rule_body(rules, root)
 
@@ -105,24 +105,20 @@ defmodule PetalComponents.FocusRingCssTest do
       assert has_utility?(base, "focus-visible:ring-primary-500")
       refute base =~ "ring-primary-500/"
 
-      # Nothing on the plain selector may hide the outline: that is the rule
-      # that left a button with an app ring utility no focus sign.
-      refute base =~ "outline",
-             "#{root} touches the outline with no guard: #{inspect(base)}"
+      # Any rule that names the root or one of its modifiers, anywhere in its
+      # selector and at any nesting level: a colour or size modifier sits on
+      # the same element, so a hide there is the same hide.
+      names_root = ~r/#{Regex.escape(root)}(-bg)?(--[\w-]+)?(?![\w-])/
 
-      guarded = rule_body(rules, root <> @no_app_ring)
-      assert has_utility?(guarded, "focus:outline-hidden")
-
-      # The guard is the only place either selector hides the outline, in any
-      # spelling of the selector.
       hiders =
-        for {selector, text} <- rules,
-            String.starts_with?(selector, root),
-            String.at(selector, String.length(root)) not in ["-", "_"],
-            text =~ ~r/outline-(hidden|none)|outline(-style)?\s*:/,
+        for st <- statements,
+            selector = st |> Css.selectors() |> Enum.join(" ") |> String.replace(~r/\s+/, " "),
+            selector =~ names_root,
+            st.text =~ @hides_outline,
+            uniq: true,
             do: selector
 
-      assert hiders == [root <> @no_app_ring], inspect(hiders)
+      assert hiders == [], "#{root} hides the browser outline: #{inspect(hiders)}"
     end
   end
 
@@ -131,12 +127,11 @@ defmodule PetalComponents.FocusRingCssTest do
     import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
     import PetalComponents.Button
 
-    # The guard matches the letters "ring" anywhere in the class list. If the
-    # component ever wrote such a class itself, every button would keep the
-    # browser outline beside its ring. The attr values come from the
-    # components' own declarations, so a new colour, variant or size is
-    # covered without touching this test.
-    test "none holds the letters the outline guard looks for" do
+    # An outline utility in the component's own class list would land in the
+    # app's utilities layer and hide the outline whatever the stylesheet
+    # says. The attr values come from the components' own declarations, so a
+    # new colour, variant or size is covered without touching this test.
+    test "none is an outline utility" do
       button_classes =
         for color <- attr_values(:button, :color),
             variant <- attr_values(:button, :variant),
@@ -153,13 +148,19 @@ defmodule PetalComponents.FocusRingCssTest do
       button_extras =
         for radius <- attr_values(:button, :radius),
             link_type <- attr_values(:button, :link_type),
-            {loading, disabled, icon} <- [{false, false, nil}, {true, true, "hero-home"}] do
+            icon_placement <- attr_values(:button, :icon_placement),
+            {loading, disabled, icon, with_icon} <- [
+              {false, false, nil, false},
+              {true, true, "hero-home", true}
+            ] do
           assigns = %{
             radius: radius,
             link_type: link_type,
+            icon_placement: icon_placement,
             loading: loading,
             disabled: disabled,
-            icon: icon
+            icon: icon,
+            with_icon: with_icon
           }
 
           root_classes(
@@ -171,6 +172,8 @@ defmodule PetalComponents.FocusRingCssTest do
               loading={@loading}
               disabled={@disabled}
               icon={@icon}
+              icon_placement={@icon_placement}
+              with_icon={@with_icon}
               label="Save"
             />
             """)
@@ -220,25 +223,9 @@ defmodule PetalComponents.FocusRingCssTest do
         assert known in classes, "#{known} was never rendered: #{inspect(classes)}"
       end
 
-      assert Enum.filter(classes, &(&1 =~ "ring")) == []
-    end
-
-    test "an app's ring utility in class reaches the element the guard reads" do
-      assigns = %{}
-
-      for html <- [
-            rendered_to_string(~H"""
-            <.button class="ring-1 ring-white/30" label="Pricing" />
-            """),
-            rendered_to_string(~H"""
-            <.button link_type="a" to="/" class="dark:ring-1" label="Pricing" />
-            """),
-            rendered_to_string(~H"""
-            <.icon_button class="ring-2 ring-inset"><span>x</span></.icon_button>
-            """)
-          ] do
-        assert Enum.any?(root_classes(html), &(&1 =~ "ring")), html
-      end
+      # Not a plain match on "outline": the outline variant's own classes
+      # (pc-button--danger-outline) hold the word.
+      assert Enum.filter(classes, &(&1 =~ ~r/(^|:)outline-(none|hidden|0)$/)) == []
     end
   end
 
@@ -417,9 +404,18 @@ defmodule PetalComponents.FocusRingCssTest do
     {".pc-slider__input:focus-visible::-webkit-slider-thumb", nil}
   ]
 
-  # Focused elements whose :focus-visible rule draws the ring with no outline
-  # reset anywhere: the rule itself carries outline-hidden.
+  # A focused element whose base rule already hid the outline (it did in
+  # 4.18 too): the :focus-visible rule that rings carries outline-hidden, so
+  # forced colours still get an outline.
   @raw_focus_rings [
+    ".pc-resizable__handle:focus-visible:not([data-pc-pointer-focus])"
+  ]
+
+  # Focused elements that ring and keep the browser's outline, as they did in
+  # 4.18. Two of the attachment controls sit inside the user's chat bubble,
+  # which is filled with primary-600: the primary ring cannot be seen there,
+  # and the outline is the focus sign.
+  @rings_beside_the_outline [
     ".pc-chat__citation:focus-visible",
     ".pc-chat__sources-row:focus-visible",
     ".pc-chat__source-link:focus-visible",
@@ -429,9 +425,35 @@ defmodule PetalComponents.FocusRingCssTest do
     ".pc-chat__attachment-row:focus-visible",
     ".pc-chat__tool-panel-summary:focus-visible",
     ".pc-chat__tool-summary:focus-visible",
-    ".pc-questionnaire__submit:focus-visible, .pc-questionnaire__skip:focus-visible",
-    ".pc-resizable__handle:focus-visible:not([data-pc-pointer-focus])"
+    ".pc-questionnaire__submit:focus-visible, .pc-questionnaire__skip:focus-visible"
   ]
+
+  test "focused chat and questionnaire controls ring and keep the browser outline",
+       %{blocks: blocks, statements: statements} do
+    for selector <- @rings_beside_the_outline do
+      bodies = for {^selector, _line, body} <- blocks, body =~ @ring_width, do: body
+      assert bodies != [], "no ring rule for #{selector}"
+      assert Enum.all?(bodies, &has_utility?(&1, "ring-primary-500")), inspect(bodies)
+
+      # Every rule on any of the selector's elements, at any nesting level
+      # and outside forced colours (where the tool summary moves its outline
+      # inside with outline-offset, which hides nothing).
+      for single <- split_selectors(selector) do
+        element = String.replace_suffix(single, ":focus-visible", "")
+        names = ~r/#{Regex.escape(element)}(?![\w-])/
+
+        hiders =
+          for st <- statements,
+              resolved = st |> Css.selectors() |> Enum.join(" ") |> String.replace(~r/\s+/, " "),
+              resolved =~ names,
+              st.text =~ @hides_outline,
+              uniq: true,
+              do: {resolved, st.text}
+
+        assert hiders == [], "#{element} hides the browser outline: #{inspect(hiders)}"
+      end
+    end
+  end
 
   test "rings drawn away from the focused element keep a forced-colours outline",
        %{blocks: blocks} do
