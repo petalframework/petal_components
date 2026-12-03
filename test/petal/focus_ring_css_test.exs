@@ -86,22 +86,152 @@ defmodule PetalComponents.FocusRingCssTest do
     end
   end
 
-  test "the button rule hides the browser outline under its ring", %{rules: rules} do
-    body = rule_body(rules, ".pc-button")
+  # A button keeps the browser's outline beside the house ring. The ring is
+  # easy for an app to lose on a button without meaning to, and the outline
+  # is then the only focus sign left. Measured in Chrome before 4.19.0 went
+  # out, with the outline hidden on .pc-button: a white button on a
+  # bg-primary-600 band changed no pixel by 3 to 1 on focus (4.18.1: 563),
+  # and on Petal Pro 4.5.2 a button with `ring-1 ring-white/30` in its class
+  # changed no pixel at all (4.18.0: 565).
+  @hides_outline ~r/(^|[\s:!])outline-(hidden|none|0)!?(?=\s|;|$)|outline(-style|-width)?\s*:/
 
-    assert has_utility?(body, "focus:outline-hidden")
-    assert has_utility?(body, "focus-visible:ring-2")
-    assert has_utility?(body, "focus-visible:ring-primary-500")
-    refute body =~ "ring-primary-500/"
+  for {name, root} <- [{"button", ".pc-button"}, {"icon button", ".pc-icon-button"}] do
+    test "the #{name} rings and never hides the browser outline",
+         %{rules: rules, statements: statements} do
+      root = unquote(root)
+      base = rule_body(rules, root)
+
+      assert has_utility?(base, "focus-visible:ring-2")
+      assert has_utility?(base, "focus-visible:ring-primary-500")
+      refute base =~ "ring-primary-500/"
+
+      # Any rule that names the root or one of its modifiers, anywhere in its
+      # selector and at any nesting level: a colour or size modifier sits on
+      # the same element, so a hide there is the same hide. The composed
+      # button group styles its children, which are these buttons, through
+      # `.pc-button-group > :where(*)`, so its child rules count too. (The
+      # legacy group's own buttons, .pc-button-group__button, are another
+      # element and hid their outline in 4.18 as well.) A rule that reaches a
+      # button through an ancestor or a bare tag is beyond a scan by name.
+      names_root = ~r/#{Regex.escape(root)}(-bg)?(--[\w-]+)?(?![\w-])|\.pc-button-group\s*>/
+
+      hiders =
+        for st <- statements,
+            selector = st |> Css.selectors() |> Enum.join(" ") |> String.replace(~r/\s+/, " "),
+            selector =~ names_root,
+            st.text =~ @hides_outline,
+            uniq: true,
+            do: selector
+
+      assert hiders == [], "#{root} hides the browser outline: #{inspect(hiders)}"
+    end
   end
 
-  test "the icon button carries the house ring", %{rules: rules} do
-    body = rule_body(rules, ".pc-icon-button")
+  describe "the classes the library writes on a button" do
+    import Phoenix.Component, only: [sigil_H: 2]
+    import Phoenix.LiveViewTest, only: [rendered_to_string: 1]
+    import PetalComponents.Button
 
-    assert has_utility?(body, "focus:outline-hidden")
-    assert has_utility?(body, "focus-visible:ring-2")
-    assert has_utility?(body, "focus-visible:ring-primary-500")
-    refute body =~ "ring-primary-500/"
+    # An outline utility in the component's own class list would land in the
+    # app's utilities layer and hide the outline whatever the stylesheet
+    # says. The attr values come from the components' own declarations, so a
+    # new colour, variant or size is covered without touching this test.
+    test "none is an outline utility" do
+      button_classes =
+        for color <- attr_values(:button, :color),
+            variant <- attr_values(:button, :variant),
+            size <- attr_values(:button, :size) do
+          assigns = %{color: color, variant: variant, size: size}
+
+          root_classes(
+            rendered_to_string(~H"""
+            <.button color={@color} variant={@variant} size={@size} label="Save" />
+            """)
+          )
+        end
+
+      button_extras =
+        for radius <- attr_values(:button, :radius),
+            link_type <- attr_values(:button, :link_type),
+            icon_placement <- attr_values(:button, :icon_placement),
+            {loading, disabled, icon, with_icon} <- [
+              {false, false, nil, false},
+              {true, true, "hero-home", true}
+            ] do
+          assigns = %{
+            radius: radius,
+            link_type: link_type,
+            icon_placement: icon_placement,
+            loading: loading,
+            disabled: disabled,
+            icon: icon,
+            with_icon: with_icon
+          }
+
+          root_classes(
+            rendered_to_string(~H"""
+            <.button
+              radius={@radius}
+              link_type={@link_type}
+              to="/"
+              loading={@loading}
+              disabled={@disabled}
+              icon={@icon}
+              icon_placement={@icon_placement}
+              with_icon={@with_icon}
+              label="Save"
+            />
+            """)
+          )
+        end
+
+      icon_button_classes =
+        for color <- attr_values(:icon_button, :color),
+            size <- attr_values(:icon_button, :size),
+            radius <- attr_values(:icon_button, :radius),
+            link_type <- attr_values(:icon_button, :link_type),
+            {loading, disabled, tooltip} <- [{false, false, nil}, {true, true, "Home"}] do
+          assigns = %{
+            color: color,
+            size: size,
+            radius: radius,
+            link_type: link_type,
+            loading: loading,
+            disabled: disabled,
+            tooltip: tooltip
+          }
+
+          root_classes(
+            rendered_to_string(~H"""
+            <.icon_button
+              color={@color}
+              size={@size}
+              radius={@radius}
+              link_type={@link_type}
+              to="/"
+              loading={@loading}
+              disabled={@disabled}
+              tooltip={@tooltip}
+            >
+              <span>x</span>
+            </.icon_button>
+            """)
+          )
+        end
+
+      classes = Enum.uniq(List.flatten([button_classes, button_extras, icon_button_classes]))
+
+      # The lists are not empty by accident: both roots and a known class of
+      # each kind were seen.
+      for known <-
+            ~w(pc-button pc-button--primary pc-button--danger-outline pc-button--xl pc-button--radius-full pc-button--loading pc-button--disabled pc-button--with-icon pc-icon-button pc-icon-button--radius-full) do
+        assert known in classes, "#{known} was never rendered: #{inspect(classes)}"
+      end
+
+      # Not a plain match on "outline": the outline variant's own classes
+      # (pc-button--danger-outline) hold the word.
+      assert Enum.filter(classes, &(&1 =~ ~r/(^|:)outline-(none|hidden|0)$/)) == []
+    end
   end
 
   test "controls that hid the outline with no ring now ring", %{rules: rules} do
@@ -279,9 +409,19 @@ defmodule PetalComponents.FocusRingCssTest do
     {".pc-slider__input:focus-visible::-webkit-slider-thumb", nil}
   ]
 
-  # Focused elements whose :focus-visible rule draws the ring with no outline
-  # reset anywhere: the rule itself carries outline-hidden.
+  # A focused element whose base rule already hid the outline (it did in
+  # 4.18 too): the :focus-visible rule that rings carries outline-hidden, so
+  # forced colours still get an outline.
   @raw_focus_rings [
+    ".pc-resizable__handle:focus-visible:not([data-pc-pointer-focus])"
+  ]
+
+  # Focused elements (ten rules, eleven controls) that ring and keep the
+  # browser's outline, as they did in 4.18. Two of the attachment controls,
+  # the row and the image, sit inside the user's chat bubble,
+  # which is filled with primary-600: the primary ring cannot be seen there,
+  # and the outline is the focus sign.
+  @rings_beside_the_outline [
     ".pc-chat__citation:focus-visible",
     ".pc-chat__sources-row:focus-visible",
     ".pc-chat__source-link:focus-visible",
@@ -291,9 +431,35 @@ defmodule PetalComponents.FocusRingCssTest do
     ".pc-chat__attachment-row:focus-visible",
     ".pc-chat__tool-panel-summary:focus-visible",
     ".pc-chat__tool-summary:focus-visible",
-    ".pc-questionnaire__submit:focus-visible, .pc-questionnaire__skip:focus-visible",
-    ".pc-resizable__handle:focus-visible:not([data-pc-pointer-focus])"
+    ".pc-questionnaire__submit:focus-visible, .pc-questionnaire__skip:focus-visible"
   ]
+
+  test "focused chat and questionnaire controls ring and keep the browser outline",
+       %{blocks: blocks, statements: statements} do
+    for selector <- @rings_beside_the_outline do
+      bodies = for {^selector, _line, body} <- blocks, body =~ @ring_width, do: body
+      assert bodies != [], "no ring rule for #{selector}"
+      assert Enum.all?(bodies, &has_utility?(&1, "ring-primary-500")), inspect(bodies)
+
+      # Every rule on any of the selector's elements, at any nesting level,
+      # forced colours included (the tool summary's outline-offset there
+      # moves its outline inside and hides nothing, so it does not match).
+      for single <- split_selectors(selector) do
+        element = String.replace_suffix(single, ":focus-visible", "")
+        names = ~r/#{Regex.escape(element)}(?![\w-])/
+
+        hiders =
+          for st <- statements,
+              resolved = st |> Css.selectors() |> Enum.join(" ") |> String.replace(~r/\s+/, " "),
+              resolved =~ names,
+              st.text =~ @hides_outline,
+              uniq: true,
+              do: {resolved, st.text}
+
+        assert hiders == [], "#{element} hides the browser outline: #{inspect(hiders)}"
+      end
+    end
+  end
 
   test "rings drawn away from the focused element keep a forced-colours outline",
        %{blocks: blocks} do
@@ -351,6 +517,23 @@ defmodule PetalComponents.FocusRingCssTest do
       assert "outline-offset: -2px" in inset,
              "#{selector} has no forced-colours outline inside its box: #{inspect(inset)}"
     end
+  end
+
+  defp attr_values(component, attr) do
+    PetalComponents.Button.__components__()[component].attrs
+    |> Enum.find(&(&1.name == attr))
+    |> then(& &1.opts[:values])
+  end
+
+  # The class list of the first .pc-button or .pc-icon-button in the markup.
+  defp root_classes(html) do
+    [class | _] =
+      html
+      |> LazyHTML.from_fragment()
+      |> LazyHTML.query(".pc-button, .pc-icon-button")
+      |> LazyHTML.attribute("class")
+
+    String.split(class)
   end
 
   defp has_utility?(body, utility) do

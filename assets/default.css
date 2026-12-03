@@ -148,10 +148,21 @@
 
   /* Buttons (New) */
 
-  /* The outline is hidden because a focused link gets the browser's outline
-     at offset 1px, which paints over the ring. The ring is the indicator. */
+  /* The ring is the house focus sign, and the browser's own outline stays
+     with it, as it did on a button before 4.19. A button is the control an
+     app puts on its own surfaces and restyles most, and the ring is easy to
+     lose there without meaning to. On a band in the primary colour it blends
+     in: measured in Chrome, a white button on bg-primary-600 had no pixel
+     around it that changed with a contrast of 3 to 1 on focus. A ring width
+     and colour in the button's class (ring-1 ring-gray-300) sit in the
+     utilities layer and replace it in every state, focus included. So does
+     an unlayered box-shadow in the app's own CSS, or one in a style
+     attribute. The outline is what a keyboard user has left then. So no
+     rule hides it on .pc-button or .pc-icon-button, and the price is two
+     lines around a focused button. test/petal/focus_ring_css_test.exs pins
+     the rules that name these elements. */
   .pc-button {
-    @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-all duration-200 ease-out border focus-visible:ring-2 focus-visible:ring-primary-500 active:scale-[0.98];
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -431,7 +442,7 @@
   /* Icon Button */
 
   .pc-icon-button {
-    @apply inline-block p-2 transition-colors duration-200 ease-out focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
+    @apply inline-block p-2 transition-colors duration-200 ease-out focus-visible:ring-2 focus-visible:ring-primary-500;
   }
 
   .pc-icon-button__inner {
@@ -11913,7 +11924,7 @@
   }
 
   .pc-chat__citation:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   /* The chip's own <sup> would double-raise it — the chip is already
@@ -11980,7 +11991,7 @@
   }
 
   .pc-chat__sources-row:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   .pc-chat__sources-favicons {
@@ -12030,7 +12041,7 @@
   }
 
   .pc-chat__source-link:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   .pc-chat__source-favicon {
@@ -12066,7 +12077,7 @@
   }
 
   .pc-chat__sources-more-summary:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -12189,7 +12200,7 @@
   }
 
   .pc-chat__attachment-remove:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   .pc-chat__attachment-remove-icon.pc-chat__attachment-remove-icon {
@@ -12233,7 +12244,7 @@
   }
 
   .pc-chat__attachment-image:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   /* A single image goes large but still has to sit in a bubble, so cap the
@@ -12253,7 +12264,7 @@
   }
 
   .pc-chat__attachment-row:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   /* The user bubble is the inverted surface: page-level grays read
@@ -12715,7 +12726,7 @@
 
   .pc-questionnaire__submit:focus-visible,
   .pc-questionnaire__skip:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   .pc-questionnaire__spinner-wrap {
@@ -12925,7 +12936,7 @@
   }
 
   .pc-chat__tool-panel-summary:focus-visible {
-    @apply ring-2 ring-primary-500 outline-hidden;
+    @apply ring-2 ring-primary-500;
   }
 
   .pc-chat__tool-panel[open] > .pc-chat__tool-panel-summary .pc-chat__tool-chevron {
@@ -12982,10 +12993,11 @@
   }
 
   /* The summary fills its overflow-hidden card, so a ring outside it is cut
-     to the corners and the forced-colours outline outline-hidden leaves (2px
-     out) is clipped away. Both are drawn inside. */
+     to the corners: the ring is drawn inside. The browser's outline is cut
+     the same way, as it always was here; in forced colours, where the ring
+     is dropped and the outline is the only sign, it moves inside too. */
   .pc-chat__tool-summary:focus-visible {
-    @apply ring-2 ring-primary-500 ring-inset outline-hidden;
+    @apply ring-2 ring-primary-500 ring-inset;
   }
 
   @media (forced-colors: active) {
