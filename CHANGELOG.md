@@ -1,14 +1,14 @@
 # Changelog
 
-### 4.19.0 - 2026-12-03
+### 4.19.0 - 2026-12-04
 
 No component's attrs or slots change in this release. These are the
 changes most likely to alter how an app looks, or how its tests run,
 with no code change. Each entry below says what to check:
 
-- The library's focus ring is solid, `<.icon_button>` gets one, and a
-  `<.button>` no longer shows the browser's outline with it (Changed,
-  Fixed).
+- The library's focus ring is solid and `<.icon_button>` gets one.
+  Buttons keep the browser's outline with the ring, as in 4.18
+  (Changed).
 - Plain utilities now apply to `carousel` and `filters`, and the toast's
   icons are pinned (Fixed).
 - Overlays stop taking text alignment, wrapping and case from where they
@@ -61,8 +61,8 @@ with no code change. Each entry below says what to check:
   before: on Tab for buttons and links, and on click too for text fields
   and the wrappers around them. What you will see:
   - Anything filled with the primary colour looks slightly larger when
-    focused, because the ring is close to its fill: a solid primary
-    button, a checked checkbox or radio, a switch that is on.
+    focused, because the ring is close to its fill: a checked checkbox
+    or radio, a switch that is on.
   - A text field, select, textarea or input group with an error rings in
     solid `danger-600` when focused in light mode and `danger-500` in
     dark (`danger-500` measured under 3 to 1 against the light red halo
@@ -84,11 +84,26 @@ with no code change. Each entry below says what to check:
     library's ring.
   - The chat tool call summary fills a clipped card, so its ring is now
     drawn inside it, as the questionnaire's scale step's already was.
-  - `<.icon_button>` gets this ring, and a `<.button>` no longer shows
-    the browser's outline with it (see Fixed).
+    In Windows High Contrast, which drops the ring, its outline moves
+    inside too.
+  - `<.icon_button>` had no ring, only the browser's outline. It now
+    has this ring as well.
+  - `<.button>`, `<.icon_button>`, the chat citation, source and
+    attachment controls, the tool call summaries and the
+    questionnaire's Submit and Skip keep the browser's outline with
+    the ring, as in 4.18. In Chrome a plain button shows two lines,
+    the outline inside and the ring outside it; on a button that is
+    a link the outline sits on the ring. The ring alone is easy to
+    lose: on a surface in the primary colour it can vanish, and a
+    ring width and colour in your class (`ring-1 ring-gray-300`), or
+    a `box-shadow` in a `style` attribute or in CSS of your own
+    outside any layer, replaces it. The outline is then the only
+    focus sign left.
   - Rings that sat next to `outline-none` now sit next to
     `outline-hidden`, which looks the same but leaves Windows High
-    Contrast an outline to show where it drops the ring.
+    Contrast an outline to show where it drops the ring. The resizable
+    handle already hid the outline; its focused rule now leaves Windows
+    High Contrast one too.
 
   After upgrading:
   - If you copied the old recipe into your own markup, search for
@@ -102,8 +117,13 @@ with no code change. Each entry below says what to check:
     `focus-within:ring-danger-600 dark:focus-within:ring-danger-500` on
     a wrapper, as the library's input group does. Swap `outline-none`
     for `outline-hidden` beside a ring.
-  - If you put an outline of your own on a button, see the entry under
-    Fixed on a `<.button>` that is a link.
+  - A focused button looks as it did in 4.18 apart from the stronger
+    ring, so there is nothing to change for it.
+  - If you give a button a ring width and colour of your own, add
+    `focus-visible:ring-2 focus-visible:ring-primary-500` to its class
+    too, so it still gets the ring on focus. It matters most on a solid
+    primary button, where the browser's outline is faint (under 3 to 1
+    in Chrome, as in 4.18).
   - Your agent's instructions still teach the faded ring until you
     refresh them: run `mix usage_rules.sync` again if you use it, and
     update the petal-design skill if you installed it. As a Claude Code
@@ -186,24 +206,6 @@ with no code change. Each entry below says what to check:
   second: test tools click an element's centre, so wait 500ms after the
   dialog opens or click with an offset. `Phoenix.LiveViewTest` runs no
   JavaScript and is not affected. No new attr and no markup change.
-- **A `<.button>` that is a link shows the library's focus ring, not
-  the browser's outline.** With `link_type` `a`, `live_patch` or
-  `live_redirect`, the browser drew its own focus outline on top of the
-  ring, offset by a pixel, and a plain button had a thin outline inside
-  its ring. The button rule now hides the browser outline, so every
-  `link_type` shows the same ring. This waited for the solid ring
-  above: on its own it would have swapped a strong outline for a faint
-  ring. `<.icon_button>` had no ring at all, only the browser's outline;
-  it now has that ring too. The chat citation, source and
-  attachment controls, the tool call summaries and the questionnaire's
-  Submit and Skip drew the ring and the browser outline at once; they
-  draw the ring only. The resizable handle already hid the outline; its
-  focused rule now leaves Windows High Contrast one. An `outline` rule
-  of your own on `.pc-button` still wins. If you swapped the ring on
-  `<.button>` or `<.icon_button>` for an outline with a width utility
-  such as `focus-visible:outline-2`, add `focus-visible:outline-solid`
-  next to it: the new reset sets Tailwind's outline style to none on
-  focus, and a width utility alone keeps that style.
 - **Pasting a code into `input_otp` keeps every digit.** The input's
   `maxlength` cut the pasted text before the hook stripped what the
   pattern rejects, so "123 456", "123-456" or a code with newlines around
