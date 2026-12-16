@@ -5741,16 +5741,21 @@ defmodule Dev.PlaygroundLive do
       (scrollbar hidden) rather than wrapping - wrapping would push the canvas
       below the fold, and the dials are the point of the playground. Only the
       dials scroll: Get code sits outside the scroller, so it stays in view at
-      every width. The share hint shows only where everything fits. --%>
+      every width. The share hint shows only where everything fits. From lg
+      to xl the spacing tightens (groups 12px apart, label to control 6px,
+      Get code 8px plus the scroller's pe-1, a slimmer type trigger), so the
+      type dial shows beside its label at 1024 and in full a little later.
+      Any tighter and a selected swatch's ring would touch its label. Below
+      lg and from xl up the spacing is unchanged. --%>
       <div
         inert={@nav_open}
-        class="flex items-center flex-none h-12 sm:h-11 gap-5 px-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/30"
+        class="flex items-center flex-none h-12 sm:h-11 gap-5 lg:max-xl:gap-2 px-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/30"
       >
         <%!-- self-stretch gives the scroller the strip's full height, so the
         dials' focus rings aren't clipped top and bottom; pe-1 leaves room
         for the last dial's ring when scrolled to the end. --%>
-        <div class="flex items-center self-stretch flex-1 min-w-0 gap-5 pe-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <div class="flex items-center gap-2.5 shrink-0">
+        <div class="flex items-center self-stretch flex-1 min-w-0 gap-5 lg:max-xl:gap-3 pe-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div class="flex items-center gap-2.5 lg:max-xl:gap-1.5 shrink-0">
             <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">primary</span>
             <div class="flex items-center gap-2 sm:gap-1.5">
               <button
@@ -5767,7 +5772,7 @@ defmodule Dev.PlaygroundLive do
               ></button>
             </div>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2.5 lg:max-xl:gap-1.5 shrink-0">
             <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">secondary</span>
             <div class="flex items-center gap-2 sm:gap-1.5">
               <button
@@ -5784,7 +5789,7 @@ defmodule Dev.PlaygroundLive do
               ></button>
             </div>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2.5 lg:max-xl:gap-1.5 shrink-0">
             <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">gray</span>
             <div class="flex items-center gap-2 sm:gap-1.5">
               <button
@@ -5802,7 +5807,7 @@ defmodule Dev.PlaygroundLive do
               ></button>
             </div>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2.5 lg:max-xl:gap-1.5 shrink-0">
             <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">radius</span>
             <%!-- lining-nums is the caller opt-in: toggle_group items are slot
             content, so the component never imposes figure style - but these
@@ -5826,7 +5831,7 @@ defmodule Dev.PlaygroundLive do
               </:item>
             </.toggle_group>
           </div>
-          <div class="flex items-center gap-2.5 shrink-0">
+          <div class="flex items-center gap-2.5 lg:max-xl:gap-1.5 shrink-0">
             <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">type</span>
             <%!-- The three role dials live behind one labelled panel: bare
             selects in the strip couldn't say which face they steered. Top-layer
@@ -5838,7 +5843,7 @@ defmodule Dev.PlaygroundLive do
               top_layer
               placement="bottom-start"
               class="shrink-0"
-              trigger_class="flex items-center gap-1.5 h-7 px-2 text-xs font-medium lining-nums border rounded-md border-gray-300 bg-white text-gray-600 hover:bg-gray-100 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
+              trigger_class="flex items-center gap-1.5 lg:max-xl:gap-1 h-7 px-2 lg:max-xl:px-1.5 text-xs font-medium lining-nums border rounded-md border-gray-300 bg-white text-gray-600 hover:bg-gray-100 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
             >
               <:trigger>
                 <span
