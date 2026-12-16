@@ -74,12 +74,14 @@ jobs:
         run: mix test --only petal_check
 
   # LiveView 1.2.17 changed the tokenizer's finalize from 4 arguments to 5,
-  # and petal.check could not read HEEx on it. The lock stays on an older
-  # 1.2 and the job above pins 1.1, so this job is the one that runs the
-  # check's tests on the newest LiveView, the version a new app gets. It
-  # moves LiveView (and what it needs) to the newest release in its own
-  # checkout only, and fails if that is older than 1.2.17, so it never
-  # quietly tests the old shape twice.
+  # and petal.check could not read HEEx on it. The lock holds whichever
+  # LiveView was newest when it was last moved, and the job above pins 1.1,
+  # so this job is the one that runs the check's tests on the newest
+  # LiveView, the version a new app gets. It moves LiveView (and what it
+  # needs) to the newest release in its own checkout only. When the lock is
+  # already there the update does nothing, and the job starts to matter
+  # again on the day LiveView releases. It fails if the result is older
+  # than 1.2.17, so it never quietly tests the old shape twice.
   check-liveview-newest:
     runs-on: ubuntu-latest
     env:
