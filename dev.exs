@@ -3503,7 +3503,7 @@ defmodule Dev.PlaygroundLive do
         end
 
       [
-        "# fetch once into priv/static/fonts and commit the files. phx.new doesn't\n# create that folder, but static_paths already serves /fonts; mix phx.digest\n# fingerprints them; italics render synthetic\nmkdir -p priv/static/fonts\n" <>
+        "# phx.new does not create priv/static/fonts, so make it first.\n# Fetch the files once and commit them. static_paths already serves /fonts\n# and mix phx.digest fingerprints them. Italics render synthetic.\nmkdir -p priv/static/fonts\n" <>
           curls,
         "/* assets/css/app.css */\n" <> faces,
         theme_block,
