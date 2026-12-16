@@ -5737,184 +5737,195 @@ defmodule Dev.PlaygroundLive do
         </div>
       </header>
 
-      <%!-- Dial strip: on touch widths it scrolls sideways (scrollbar hidden)
-      rather than wrapping - wrapping would push the canvas below the fold,
-      and the dials are the point of the playground. --%>
+      <%!-- Dial strip: when the dials don't fit they scroll sideways
+      (scrollbar hidden) rather than wrapping - wrapping would push the canvas
+      below the fold, and the dials are the point of the playground. Only the
+      dials scroll: Get code sits outside the scroller, so it stays in view at
+      every width. The share hint shows only where everything fits. --%>
       <div
         inert={@nav_open}
-        class="flex items-center flex-none h-12 sm:h-11 gap-5 px-4 overflow-x-auto border-b border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/30 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        class="flex items-center flex-none h-12 sm:h-11 gap-5 px-4 border-b border-gray-200 dark:border-gray-800 bg-gray-50/60 dark:bg-gray-900/30"
       >
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">primary</span>
-          <div class="flex items-center gap-2 sm:gap-1.5">
-            <button
-              :for={{name, css} <- @primaries}
-              phx-click="set_primary"
-              phx-value-primary={name}
-              aria-label={"primary #{name}"}
-              class={[
-                "w-6 h-6 sm:w-4.5 sm:h-4.5 shrink-0 rounded-full transition-transform hover:scale-110",
-                @primary == name &&
-                  "ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-500 ring-offset-gray-50 dark:ring-offset-gray-950"
-              ]}
-              style={"background:#{css}"}
-            ></button>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">secondary</span>
-          <div class="flex items-center gap-2 sm:gap-1.5">
-            <button
-              :for={{name, css} <- @secondaries}
-              phx-click="set_secondary"
-              phx-value-secondary={name}
-              aria-label={"secondary #{name}"}
-              class={[
-                "w-6 h-6 sm:w-4.5 sm:h-4.5 shrink-0 rounded-full transition-transform hover:scale-110",
-                @secondary == name &&
-                  "ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-500 ring-offset-gray-50 dark:ring-offset-gray-950"
-              ]}
-              style={"background:#{css}"}
-            ></button>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">gray</span>
-          <div class="flex items-center gap-2 sm:gap-1.5">
-            <button
-              :for={{name, css} <- @grays}
-              phx-click="set_gray"
-              phx-value-gray={name}
-              aria-label={"gray #{name}"}
-              title={name}
-              class={[
-                "w-6 h-6 sm:w-4.5 sm:h-4.5 shrink-0 rounded-full transition-transform hover:scale-110",
-                @gray == name &&
-                  "ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-500 ring-offset-gray-50 dark:ring-offset-gray-950"
-              ]}
-              style={"background:#{css}"}
-            ></button>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">radius</span>
-          <%!-- lining-nums is the caller opt-in: toggle_group items are slot
-          content, so the component never imposes figure style - but these
-          items ARE digits, and old-style figures would ride low under a
-          display body face. --%>
-          <.toggle_group
-            variant="outline"
-            size="sm"
-            aria_label="Corner radius"
-            value={@radius}
-            on_change="set_radius"
-            class={@rail_class}
-          >
-            <:item
-              :for={{label, _value} <- @radii}
-              value={label}
-              phx-value-radius={label}
-              title={radius_title(label)}
-            >
-              {label}
-            </:item>
-          </.toggle_group>
-        </div>
-        <div class="flex items-center gap-2.5 shrink-0">
-          <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">type</span>
-          <%!-- The three role dials live behind one labelled panel: bare
-          selects in the strip couldn't say which face they steered. Top-layer
-          popover because the strip is overflow-x-auto - an anchored panel
-          would clip (the tooltip lesson). The Aa previews the dialed heading
-          face live; row labels in the panel do the same per role. --%>
-          <.popover
-            id="pg-typeset"
-            top_layer
-            placement="bottom-start"
-            class="shrink-0"
-            trigger_class="flex items-center gap-1.5 h-7 px-2 text-xs font-medium lining-nums border rounded-md border-gray-300 bg-white text-gray-600 hover:bg-gray-100 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
-          >
-            <:trigger>
-              <span
-                class="text-sm leading-none"
-                style="font-family: var(--pc-font-heading, var(--pc-font-body, inherit))"
-                aria-hidden="true"
-              >
-                Aa
-              </span>
-              {typeset_trigger_label(assigns)}
-              <.icon name="hero-chevron-down-mini" class="w-3.5 h-3.5 text-gray-400 dark:text-gray-500" />
-            </:trigger>
-
-            <div class="w-60">
-              <div class="flex items-center justify-between mb-2.5">
-                <div class="text-xs font-semibold text-gray-700 dark:text-gray-200">Typeset</div>
-                <div class="flex items-center gap-1">
-                  <button
-                    phx-click="font_shuffle"
-                    aria-label="Shuffle fonts"
-                    title="Shuffle fonts"
-                    class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
-                  >
-                    <.icon name="hero-arrow-path-mini" class="w-4 h-4" />
-                  </button>
-                  <%!-- Always rendered: unmounting on click dropped keyboard
-                  focus, and disabled-at-system reads as an affordance. --%>
-                  <button
-                    phx-click="font_reset"
-                    aria-label="Reset fonts to system"
-                    title="Reset fonts to system"
-                    disabled={
-                      @font_heading == "system" and @font_body == "system" and @font_mono == "system"
-                    }
-                    class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden disabled:opacity-30 disabled:pointer-events-none"
-                  >
-                    <.icon name="hero-x-mark-mini" class="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-
-              <%!-- Native selects, not toggle groups: fifteen faces, and
-              select options render in the system stack, so opening one
-              fetches nothing (labels in their own faces would pull all
-              ~276 KB). Row labels preview each role's CURRENT face - the
-              answer to "which dropdown affects what", live. --%>
-              <div class="flex flex-col gap-2">
-                <div
-                  :for={
-                    {event, name, value, label, preview} <- [
-                      {"set_font_heading", "heading", @font_heading, "Heading",
-                       "var(--pc-font-heading, var(--pc-font-body, inherit))"},
-                      {"set_font_body", "body", @font_body, "Body", "var(--pc-font-body, inherit)"},
-                      {"set_font_mono", "mono", @font_mono, "Mono",
-                       "var(--pc-font-mono, var(--font-mono, ui-monospace, monospace))"}
-                    ]
-                  }
-                  class="flex items-center justify-between gap-3"
-                >
-                  <label
-                    for={"pg-typeset-" <> name}
-                    class="text-xs text-gray-500 dark:text-gray-400"
-                    style={"font-family: #{preview}"}
-                  >
-                    {label}
-                  </label>
-                  <form phx-change={event}>
-                    <select
-                      id={"pg-typeset-" <> name}
-                      name={name}
-                      class="h-7 w-36 py-0 pl-2 pr-7 text-xs font-medium border rounded-md border-gray-300 bg-white text-gray-600 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:border-primary-500"
-                    >
-                      {Phoenix.HTML.Form.options_for_select(@font_select_options, value)}
-                    </select>
-                  </form>
-                </div>
-              </div>
+        <%!-- self-stretch gives the scroller the strip's full height, so the
+        dials' focus rings aren't clipped top and bottom; pe-1 leaves room
+        for the last dial's ring when scrolled to the end. --%>
+        <div class="flex items-center self-stretch flex-1 min-w-0 gap-5 pe-1 overflow-x-auto overflow-y-hidden [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">primary</span>
+            <div class="flex items-center gap-2 sm:gap-1.5">
+              <button
+                :for={{name, css} <- @primaries}
+                phx-click="set_primary"
+                phx-value-primary={name}
+                aria-label={"primary #{name}"}
+                class={[
+                  "w-6 h-6 sm:w-4.5 sm:h-4.5 shrink-0 rounded-full transition-transform hover:scale-110",
+                  @primary == name &&
+                    "ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-500 ring-offset-gray-50 dark:ring-offset-gray-950"
+                ]}
+                style={"background:#{css}"}
+              ></button>
             </div>
-          </.popover>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">secondary</span>
+            <div class="flex items-center gap-2 sm:gap-1.5">
+              <button
+                :for={{name, css} <- @secondaries}
+                phx-click="set_secondary"
+                phx-value-secondary={name}
+                aria-label={"secondary #{name}"}
+                class={[
+                  "w-6 h-6 sm:w-4.5 sm:h-4.5 shrink-0 rounded-full transition-transform hover:scale-110",
+                  @secondary == name &&
+                    "ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-500 ring-offset-gray-50 dark:ring-offset-gray-950"
+                ]}
+                style={"background:#{css}"}
+              ></button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">gray</span>
+            <div class="flex items-center gap-2 sm:gap-1.5">
+              <button
+                :for={{name, css} <- @grays}
+                phx-click="set_gray"
+                phx-value-gray={name}
+                aria-label={"gray #{name}"}
+                title={name}
+                class={[
+                  "w-6 h-6 sm:w-4.5 sm:h-4.5 shrink-0 rounded-full transition-transform hover:scale-110",
+                  @gray == name &&
+                    "ring-2 ring-offset-2 ring-gray-400 dark:ring-gray-500 ring-offset-gray-50 dark:ring-offset-gray-950"
+                ]}
+                style={"background:#{css}"}
+              ></button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">radius</span>
+            <%!-- lining-nums is the caller opt-in: toggle_group items are slot
+            content, so the component never imposes figure style - but these
+            items ARE digits, and old-style figures would ride low under a
+            display body face. --%>
+            <.toggle_group
+              variant="outline"
+              size="sm"
+              aria_label="Corner radius"
+              value={@radius}
+              on_change="set_radius"
+              class={@rail_class}
+            >
+              <:item
+                :for={{label, _value} <- @radii}
+                value={label}
+                phx-value-radius={label}
+                title={radius_title(label)}
+              >
+                {label}
+              </:item>
+            </.toggle_group>
+          </div>
+          <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[11px] font-medium text-gray-400 dark:text-gray-500">type</span>
+            <%!-- The three role dials live behind one labelled panel: bare
+            selects in the strip couldn't say which face they steered. Top-layer
+            popover because the strip is overflow-x-auto - an anchored panel
+            would clip (the tooltip lesson). The Aa previews the dialed heading
+            face live; row labels in the panel do the same per role. --%>
+            <.popover
+              id="pg-typeset"
+              top_layer
+              placement="bottom-start"
+              class="shrink-0"
+              trigger_class="flex items-center gap-1.5 h-7 px-2 text-xs font-medium lining-nums border rounded-md border-gray-300 bg-white text-gray-600 hover:bg-gray-100 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
+            >
+              <:trigger>
+                <span
+                  class="text-sm leading-none"
+                  style="font-family: var(--pc-font-heading, var(--pc-font-body, inherit))"
+                  aria-hidden="true"
+                >
+                  Aa
+                </span>
+                {typeset_trigger_label(assigns)}
+                <.icon
+                  name="hero-chevron-down-mini"
+                  class="w-3.5 h-3.5 text-gray-400 dark:text-gray-500"
+                />
+              </:trigger>
+
+              <div class="w-60">
+                <div class="flex items-center justify-between mb-2.5">
+                  <div class="text-xs font-semibold text-gray-700 dark:text-gray-200">Typeset</div>
+                  <div class="flex items-center gap-1">
+                    <button
+                      phx-click="font_shuffle"
+                      aria-label="Shuffle fonts"
+                      title="Shuffle fonts"
+                      class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden"
+                    >
+                      <.icon name="hero-arrow-path-mini" class="w-4 h-4" />
+                    </button>
+                    <%!-- Always rendered: unmounting on click dropped keyboard
+                    focus, and disabled-at-system reads as an affordance. --%>
+                    <button
+                      phx-click="font_reset"
+                      aria-label="Reset fonts to system"
+                      title="Reset fonts to system"
+                      disabled={
+                        @font_heading == "system" and @font_body == "system" and
+                          @font_mono == "system"
+                      }
+                      class="flex items-center justify-center rounded-md w-6 h-6 text-gray-400 hover:text-gray-600 hover:bg-gray-100 dark:text-gray-500 dark:hover:text-gray-300 dark:hover:bg-gray-800 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:outline-hidden disabled:opacity-30 disabled:pointer-events-none"
+                    >
+                      <.icon name="hero-x-mark-mini" class="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
+
+                <%!-- Native selects, not toggle groups: fifteen faces, and
+                select options render in the system stack, so opening one
+                fetches nothing (labels in their own faces would pull all
+                ~276 KB). Row labels preview each role's CURRENT face - the
+                answer to "which dropdown affects what", live. --%>
+                <div class="flex flex-col gap-2">
+                  <div
+                    :for={
+                      {event, name, value, label, preview} <- [
+                        {"set_font_heading", "heading", @font_heading, "Heading",
+                         "var(--pc-font-heading, var(--pc-font-body, inherit))"},
+                        {"set_font_body", "body", @font_body, "Body", "var(--pc-font-body, inherit)"},
+                        {"set_font_mono", "mono", @font_mono, "Mono",
+                         "var(--pc-font-mono, var(--font-mono, ui-monospace, monospace))"}
+                      ]
+                    }
+                    class="flex items-center justify-between gap-3"
+                  >
+                    <label
+                      for={"pg-typeset-" <> name}
+                      class="text-xs text-gray-500 dark:text-gray-400"
+                      style={"font-family: #{preview}"}
+                    >
+                      {label}
+                    </label>
+                    <form phx-change={event}>
+                      <select
+                        id={"pg-typeset-" <> name}
+                        name={name}
+                        class="h-7 w-36 py-0 pl-2 pr-7 text-xs font-medium border rounded-md border-gray-300 bg-white text-gray-600 dark:border-gray-400/25 dark:bg-gray-900 dark:text-gray-300 focus:ring-0 focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:border-primary-500"
+                      >
+                        {Phoenix.HTML.Form.options_for_select(@font_select_options, value)}
+                      </select>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </.popover>
+          </div>
         </div>
         <div class="flex items-center gap-3 ml-auto shrink-0">
-          <span class="hidden text-[11px] text-gray-400 dark:text-gray-600 sm:block">
+          <span class="hidden text-[11px] text-gray-400 dark:text-gray-600 min-[90rem]:block">
             theme is in the URL, share the look
           </span>
           <.button size="xs" color="gray" variant="outline" phx-click={show_modal("pg-get-code")}>
