@@ -73,6 +73,39 @@ jobs:
       - name: Run the petal.check tests on LiveView 1.1
         run: mix test --only petal_check
 
+  # LiveView 1.2.17 changed the tokenizer's finalize from 4 arguments to 5,
+  # and petal.check could not read HEEx on it. The lock stays on an older
+  # 1.2 and the job above pins 1.1, so this job is the one that runs the
+  # check's tests on the newest LiveView, the version a new app gets. It
+  # moves LiveView (and what it needs) to the newest release in its own
+  # checkout only, and fails if that is older than 1.2.17, so it never
+  # quietly tests the old shape twice.
+  check-liveview-newest:
+    runs-on: ubuntu-latest
+    env:
+      MIX_ENV: test
+    steps:
+      - uses: actions/checkout@v3
+      - uses: erlef/setup-beam@v1
+        with:
+          version-type: strict
+          version-file: .tool-versions
+      - name: Move LiveView to its newest release in this checkout only
+        run: mix deps.update phoenix_live_view
+      # deps.update fetches only LiveView and what it needs. deps.get fetches
+      # the rest and keeps the updated lock.
+      - name: Install deps
+        run: mix deps.get
+      - name: Confirm the lock is on LiveView 1.2.17 or later
+        run: |
+          v=$(grep -o '"phoenix_live_view": {:hex, :phoenix_live_view, "[^"]*"' mix.lock | sed -E 's/.*"([^"]+)"$/\1/')
+          echo "phoenix_live_view $v"
+          [ "$(printf '%s\n' 1.2.17 "$v" | sort -V | head -1)" = 1.2.17 ]
+      - name: Compile without warnings on the newest LiveView
+        run: mix compile --warnings-as-errors
+      - name: Run the petal.check tests on the newest LiveView
+        run: mix test --only petal_check
+
   # The hooks in assets/js ship inside the Hex package but never went through
   # Elixir's test suite - LazyHTML asserts on server-rendered markup, and the
   # hooks build their DOM in the browser. This job covers the behaviour that
