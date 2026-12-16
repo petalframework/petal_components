@@ -3323,10 +3323,11 @@ defmodule Dev.PlaygroundLive do
       %{
         name: "app.js",
         code: """
-        // assets/js/app.js - spread the bundled hooks into your LiveSocket
+        // assets/js/app.js - merge the bundled hooks into your LiveSocket's
+        // hooks (Phoenix 1.8 already passes {...colocatedHooks}; keep them)
         import PetalComponents from "../../deps/petal_components/assets/js/petal_components"
 
-        hooks: { ...PetalComponents }\
+        hooks: {...colocatedHooks, ...PetalComponents}\
         """
       }
     ]
@@ -3340,15 +3341,29 @@ defmodule Dev.PlaygroundLive do
     if blocks != [], do: Enum.join(blocks, "\n\n")
   end
 
+  # The checkbox tick with a dark fill: the same image dev/colors.css sets on
+  # --pc-checkbox-check for the playground (var() can't reach into a data URI).
+  @dark_checkbox_tick "data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%2318181b' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e"
+
   # Stock is blue. Neutral is the playground's monochrome accent: near-black
   # action colour in light, near-white in dark, derived from the gray ramp -
-  # light-dark() needs color-scheme wired to the dark class to resolve.
+  # light-dark() needs color-scheme wired to the app's dark mode to resolve.
+  # Both conventions: a .dark class, or Phoenix 1.8's data-theme="dark". The
+  # color-scheme rules sit in @layer base, so an app's own color-scheme (an
+  # unlayered rule, or daisyUI's dark theme) is never overridden by them.
+  # The dark tick and thumb mirror the playground's own patch in
+  # dev/colors.css ("Neutral accent, dark mode"), which pasted code lacks.
   defp primary_code("blue"), do: nil
 
   defp primary_code("neutral") do
     """
-    :root { color-scheme: light; }
-    .dark { color-scheme: dark; }
+    /* light-dark() below follows color-scheme: wire it to your dark mode
+       (a .dark class or Phoenix 1.8's data-theme="dark"). In a layer, so
+       your app's own color-scheme rules still win. */
+    @layer base {
+      :root { color-scheme: light; }
+      .dark, [data-theme="dark"] { color-scheme: dark; }
+    }
 
     @theme inline {
     #{neutral_ramp_lines()}
@@ -3356,6 +3371,16 @@ defmodule Dev.PlaygroundLive do
 
     :root {
       --pc-button-solid-fg: light-dark(#ffffff, var(--color-gray-900));
+    }
+
+    /* dark mode: checked fills are near-white, so the checkbox tick and
+       the switch thumb go dark (the radio dot follows the button fg) */
+    :is(.dark, [data-theme="dark"]) {
+      --pc-checkbox-check: url("#{@dark_checkbox_tick}");
+    }
+
+    :is(.dark, [data-theme="dark"]) .pc-switch input:checked ~ .pc-switch__fake-input-bg {
+      background-color: var(--color-gray-900);
     }\
     """
   end
@@ -3478,7 +3503,8 @@ defmodule Dev.PlaygroundLive do
         end
 
       [
-        "# fetch once, commit the files (Phoenix static_paths already serves /fonts;\n# mix phx.digest fingerprints them; italics render synthetic)\n" <> curls,
+        "# fetch once into priv/static/fonts and commit the files. phx.new doesn't\n# create that folder, but static_paths already serves /fonts; mix phx.digest\n# fingerprints them; italics render synthetic\nmkdir -p priv/static/fonts\n" <>
+          curls,
         "/* assets/css/app.css */\n" <> faces,
         theme_block,
         heading_block,
