@@ -92,6 +92,10 @@ jobs:
           version-file: .tool-versions
       - name: Move LiveView to its newest release in this checkout only
         run: mix deps.update phoenix_live_view
+      # deps.update fetches only LiveView and what it needs. deps.get fetches
+      # the rest and keeps the updated lock.
+      - name: Install deps
+        run: mix deps.get
       - name: Confirm the lock is on LiveView 1.2.17 or later
         run: |
           v=$(grep -o '"phoenix_live_view": {:hex, :phoenix_live_view, "[^"]*"' mix.lock | sed -E 's/.*"([^"]+)"$/\1/')
