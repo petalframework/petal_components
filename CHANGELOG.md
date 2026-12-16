@@ -1,5 +1,21 @@
 # Changelog
 
+### Unreleased
+
+#### Fixed
+
+- **`mix petal.check` reads HEEx again on phoenix_live_view 1.2.17 and
+  later.** On those versions it checked no template at all: every file
+  with HEEx was reported as `unchecked [tokenizer] ... no longer has the
+  functions this check calls`, and `--strict` exited 4. LiveView 1.2.17
+  added an argument to its tokenizer's `finalize` function. The check
+  now reads both forms, so LiveView 1.1, 1.2 before 1.2.17, and 1.2.17
+  on give the same findings on the same templates. If a future LiveView
+  breaks it again, the message no longer tells you to pin LiveView
+  below its minor version: it says to update petal_components when
+  `mix hex.outdated petal_components` shows a newer one, and to report
+  it otherwise.
+
 ### 4.19.0 - 2026-12-04
 
 No component's attrs or slots change in this release. These are the
