@@ -27,7 +27,7 @@ Write utilities only against these seven ramp names. `bg-primary-600`, `text-gra
 `gray` is the semantic neutral, not a literal palette. The library ships zinc under the gray name, which also redefines what the app's own `text-gray-*` utilities render as. Consequences:
 
 - Never write literal palette names (`slate-*`, `zinc-*`, `stone-*`, `neutral-*`) in chrome. Use the `gray` ramp; the dial does the rest.
-- An app remaps gray per stop in `@theme inline`: `--color-gray-500: var(--color-slate-500);` (repeat for all 11 stops). petal_pro and petal_marketing dial gray to slate this way.
+- An app remaps gray per stop: `--color-gray-500: var(--color-slate-500);` (repeat for all 11 stops). petal_pro dials gray to slate this way, in a plain `@theme` block. `@theme inline` works as well.
 - To restore stock Tailwind gray instead, import `tailwind-gray.css` from the package assets AFTER `default.css`. That file is a hard `@theme` (not `default`) of literal stock-gray OKLCH values - importing it IS the override, and literals are required there because once `--color-gray-*` holds zinc there is no variable left to reference.
 
 ## 2. The radius knob: `--pc-radius`
@@ -143,7 +143,7 @@ Worked example - purple brand, slate neutral, sharper corners:
 }
 
 :root {
-  --pc-radius: 0.375rem; /* one knob, whole library follows; 0 = square, 9999px = pill */
+  --pc-radius: 0.375rem; /* one knob, whole library follows; 0px = square, 9999px = pill */
 }
 ```
 

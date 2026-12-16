@@ -29,7 +29,7 @@ Write utilities only against these seven ramp names. `bg-primary-600`, `text-gra
 `gray` is the semantic neutral, not a literal palette. The library ships zinc under the gray name, which also redefines what your own `text-gray-*` utilities render as. Three consequences:
 
 - Never write literal palette names (`slate-*`, `zinc-*`, `stone-*`, `neutral-*`) in chrome. Use the `gray` ramp; the dial does the rest.
-- An app remaps gray per stop in `@theme inline`: `--color-gray-500: var(--color-slate-500);` and so on for all eleven stops. petal_pro and petal_marketing dial gray to slate this way.
+- An app remaps gray per stop: `--color-gray-500: var(--color-slate-500);` and so on for all eleven stops. petal_pro dials gray to slate this way, in a plain `@theme` block. `@theme inline` works as well.
 - To get stock Tailwind gray back instead, import `tailwind-gray.css` from the package assets after `default.css`. That file is a hard `@theme` (not `default`) of literal stock-gray OKLCH values. Importing it is the override, and the literals are required there: once `--color-gray-*` holds zinc there is no variable left to reference.
 
 ## 2. Radius: the `--pc-radius` knob
@@ -172,7 +172,7 @@ A worked example: purple brand, slate neutral, sharper corners.
 }
 
 :root {
-  --pc-radius: 0.375rem; /* one knob, whole library follows; 0 = square, 9999px = pill */
+  --pc-radius: 0.375rem; /* one knob, whole library follows; 0px = square, 9999px = pill */
 }
 ```
 
@@ -182,7 +182,7 @@ The rules:
 - Use `@theme inline` for `var()` references to Tailwind ramps; plain `@theme` works for literals.
 - If the brand primary is light, also set `--pc-button-solid-fg` to a dark value so solid-button text stays readable.
 - Dark mode needs no separate theming pass. The ghost material and the text tiers derive from the same ramps.
-- Fonts are the three type knobs from section 3. Set `--pc-font-body` alone and headings follow, since `--pc-font-heading` falls back through it.
+- Fonts: a whole-app face goes on Tailwind's `--font-sans` in your `@theme`, which preflight applies at `html`. The three type knobs from section 3 are narrower: `--pc-font-body` reaches only typography, `.prose`, chat and kbd chips, and `--pc-font-heading` falls back through it, so set those for a heading or reading face that differs from the app's.
 
 ## 10. Composition patterns
 
