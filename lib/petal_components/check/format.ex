@@ -90,7 +90,8 @@ defmodule PetalComponents.Check.Format do
   def tokenizer_fix(%Report{live_view: lv}) do
     "this petal_components cannot read HEEx with phoenix_live_view #{lv || "(unknown version)"}; " <>
       "if mix hex.outdated petal_components shows a newer petal_components, run mix deps.update petal_components, " <>
-      "otherwise report it at https://github.com/petalframework/petal_components/issues"
+      "otherwise pin phoenix_live_view to the last version that worked and report it at " <>
+      "https://github.com/petalframework/petal_components/issues"
   end
 
   defp note_lines(shown) do

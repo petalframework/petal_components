@@ -200,9 +200,12 @@ defmodule PetalComponents.Check.HeexTest do
 
     assert text =~
              "if mix hex.outdated petal_components shows a newer petal_components, run mix deps.update petal_components, " <>
-               "otherwise report it at https://github.com/petalframework/petal_components/issues"
+               "otherwise pin phoenix_live_view to the last version that worked and report it at " <>
+               "https://github.com/petalframework/petal_components/issues"
 
-    refute text =~ "pin phoenix_live_view"
+    # The old advice named the minor ("below 1.2"), which would have sent a
+    # 1.2 app back to 1.1 for a break that one patch release caused.
+    refute text =~ "pin phoenix_live_view below"
 
     assert text =~
              "petal.check --strict failed: HEEx could not be read with this phoenix_live_view"
