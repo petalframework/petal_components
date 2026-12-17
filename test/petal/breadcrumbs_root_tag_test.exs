@@ -49,7 +49,7 @@ defmodule PetalComponents.BreadcrumbsRootTagTest do
     |> Phoenix.LiveViewTest.rendered_to_string()
   end
 
-  describe "with root_tag_attribute set, link crumbs render what 4.19.0 rendered" do
+  describe "with root_tag_attribute set" do
     # Each string is what origin/main's breadcrumbs.ex (4.19.0) rendered
     # for the same call when compiled the same way (phx-r on for the
     # breadcrumbs module only, Link and Icon as this library compiles

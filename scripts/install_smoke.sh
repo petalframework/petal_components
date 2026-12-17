@@ -334,7 +334,7 @@ HOOK_ICONS=$(grep -oE '(^|[^A-Za-z0-9_-])hero-[a-z0-9]+(-[a-z0-9]+)*' "$HOOKS" |
   fail "could not read any hero-* class from $HOOKS"
 MISSING=""
 for icon in $HOOK_ICONS; do
-  grep -qE "\.${icon}([^a-z0-9-]|\$)" "$CSS" || MISSING="$MISSING $icon"
+  grep -qE '\.'"$icon"'([^a-z0-9\\-]|$)' "$CSS" || MISSING="$MISSING $icon"
 done
 [ -z "$MISSING" ] ||
   fail "built $CSS has no rule for:$MISSING. $HOOKS uses each of these, and in a fresh Phoenix 1.8 app each one shows as an empty box. Write the full class name as one literal string in the .ex file of the component the hook belongs to, as @kind_icons in lib/petal_components/toast.ex does"

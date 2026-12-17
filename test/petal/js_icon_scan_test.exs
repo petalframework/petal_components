@@ -16,14 +16,16 @@ defmodule PetalComponents.JsIconScanTest do
   @js Path.join(@app_root, "assets/js/petal_components.js")
   @hero ~r/(?<![A-Za-z0-9_-])hero-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_-])/
 
-  # In a scanned file a name only counts as a whole class token with no
-  # variant in front: from md:hero-x, Tailwind makes the md: rule only, and
-  # the hook's bare hero-x still has none.
-  @hero_bare ~r/(?<![A-Za-z0-9_:-])hero-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_-])/
+  # In a scanned file a name only counts as a whole, plain class token:
+  # from md:hero-x, !hero-x, hero-x!, hero-x/50 or hero-x[...] Tailwind
+  # makes a rule for that form only, and the hook's bare hero-x still has
+  # none.
+  @hero_bare ~r/(?<![A-Za-z0-9_:!-])hero-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_\-\/!\[])/
 
-  # A name the JS puts together at run time: a string literal that ends in
-  # "hero-" or "hero-<part>-" followed by +, or hero-${ in a template literal.
-  @built_name ~r/["'`]hero-(?:[a-z0-9]+-)*["'`]\s*\+|hero-(?:[a-z0-9]+-)*\$\{/
+  # A name the JS puts together at run time: a string that ends in hero-
+  # or in a hero- name and is followed by + (whatever comes before it in
+  # the string), or hero-${ in a template literal.
+  @built_name ~r/(?<![A-Za-z0-9_:-])hero-[a-z0-9-]*["'`]\s*\+|hero-(?:[a-z0-9]+-)*\$\{/
 
   # Every .ex, .heex, .eex and .leex file in the paths the Hex package
   # ships, outside the showcase folder the install leaves out of the scan.

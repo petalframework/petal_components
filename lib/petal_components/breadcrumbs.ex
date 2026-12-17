@@ -77,6 +77,8 @@ defmodule PetalComponents.Breadcrumbs do
   # phx-no-format keeps the formatter from adding whitespace around the
   # slot, so a link crumb renders the same bytes as before crumbs could
   # leave out to.
+  # The icon and label are therefore written twice in breadcrumbs/1, once
+  # in each wrapper: change both together.
   defp crumb(assigns) do
     case crumb_kind(assigns.link) do
       :link -> link_crumb(assigns)
@@ -120,15 +122,22 @@ defmodule PetalComponents.Breadcrumbs do
   # Only crumbs that could never render raise here. A map with a :to is a
   # link, whatever else it holds, as it always was. A map with :label or
   # :icon, or with to: nil, is text. Anything else (a string, a keyword
-  # list, a map with string keys) used to fail with a KeyError or a
-  # FunctionClauseError that did not say what a crumb is.
+  # list, a map with string keys) used to fail with a KeyError, a
+  # FunctionClauseError or an UndefinedFunctionError that did not say
+  # which keys a crumb takes.
   defp crumb_kind(%{to: to}) when not is_nil(to), do: :link
   defp crumb_kind(%{to: nil}), do: :text
 
-  defp crumb_kind(link) when is_map_key(link, :label) or is_map_key(link, :icon),
-    do: :text
+  # No :to key. A string key beside :label or :icon (%{:label => "Home",
+  # "to" => "/"}) means the map was built with mixed keys, and rendering it
+  # as text would drop its link without a word, so that raises too.
+  defp crumb_kind(link) when is_map_key(link, :label) or is_map_key(link, :icon) do
+    if Enum.all?(Map.keys(link), &is_atom/1), do: :text, else: bad_crumb(link)
+  end
 
-  defp crumb_kind(link) do
+  defp crumb_kind(link), do: bad_crumb(link)
+
+  defp bad_crumb(link) do
     raise ArgumentError, """
     <.breadcrumbs> cannot render the crumb #{inspect(link)}.
 

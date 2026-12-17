@@ -328,8 +328,9 @@ defmodule PetalComponents.BreadcrumbsTest do
   end
 
   describe "a crumb that is not a map with atom keys" do
-    # These raised on 4.19.0 too, with a KeyError or a FunctionClauseError
-    # that did not say what a crumb is. Now the message does.
+    # These raised on 4.19.0 too, with a KeyError, a FunctionClauseError or
+    # an UndefinedFunctionError that did not say which keys a crumb takes.
+    # Now the message does.
 
     test "a string raises ArgumentError saying what a crumb is" do
       assigns = %{}
@@ -342,7 +343,7 @@ defmodule PetalComponents.BreadcrumbsTest do
         end
 
       assert error.message =~ "<.breadcrumbs>"
-      assert error.message =~ ~s("Settings")
+      assert error.message =~ ~s(cannot render the crumb "Settings")
       assert error.message =~ "a map with atom keys"
       assert error.message =~ ":label and/or :icon"
       assert error.message =~ ":to, :link_type and :icon_class"
@@ -384,6 +385,34 @@ defmodule PetalComponents.BreadcrumbsTest do
         <.breadcrumbs links={[%{}]} />
         """)
       end
+    end
+
+    test "a label with a string-keyed to raises instead of dropping the link" do
+      assigns = %{}
+
+      error =
+        assert_raise ArgumentError, fn ->
+          rendered_to_string(~H"""
+          <.breadcrumbs links={[%{:label => "Home", "to" => "/"}]} />
+          """)
+        end
+
+      assert error.message =~ ~s(cannot render the crumb %{:label => "Home", "to" => "/"})
+      assert error.message =~ "a map with atom keys"
+    end
+
+    test "a struct that is not a crumb raises ArgumentError" do
+      assigns = %{}
+
+      error =
+        assert_raise ArgumentError, fn ->
+          rendered_to_string(~H"""
+          <.breadcrumbs links={[URI.parse("/projects")]} />
+          """)
+        end
+
+      assert error.message =~ "cannot render the crumb %URI{"
+      assert error.message =~ "a map with atom keys"
     end
   end
 

@@ -35,10 +35,11 @@
   with `to: nil` used to render a link to `#` (or a button with
   `link_type: "button"`), and is now plain text, so a test that looked
   for that link or button will not find it. A crumb that is not a map
-  with atom keys, or a map with none of `label`, `icon` and `to`, now
-  raises an `ArgumentError` that shows the crumb and says which keys a
-  crumb takes, where it used to raise a `KeyError` or a
-  `FunctionClauseError` that did not.
+  with atom keys, a map with none of `label`, `icon` and `to`, or one
+  that has a string key and no `to`, now raises an `ArgumentError` that
+  shows the crumb and says which keys a crumb takes, where it used to
+  raise a `KeyError`, a `FunctionClauseError` or an
+  `UndefinedFunctionError` that did not say which keys a crumb takes.
 - **Toast icons show in a new Phoenix 1.8 app.** The toast hook builds
   its kind icon in JavaScript, with one of four `hero-*` classes
   (`hero-information-circle-solid`, `hero-check-circle-solid`,
