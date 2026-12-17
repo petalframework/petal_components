@@ -20,6 +20,23 @@
   same HTML as before, byte for byte. One case does change: a crumb
   with `to: nil` used to render a link to `#`, and is now plain text,
   so a test that looked for that link will not find it.
+- **Toast icons show in a new Phoenix 1.8 app.** The toast hook builds
+  its kind icon in JavaScript, with one of four `hero-*` classes
+  (`hero-information-circle-solid`, `hero-check-circle-solid`,
+  `hero-exclamation-triangle-solid` and
+  `hero-exclamation-circle-solid`). A Phoenix 1.8 `app.css` starts with
+  `@import "tailwindcss" source(none)`, and the documented install
+  points Tailwind at this library's `.ex` and `.heex` files only, so it
+  never saw those names, the heroicons plugin never made their rules,
+  and every info, success, warning and danger toast showed an empty
+  20px box where its icon should be. Apps whose Tailwind scans
+  everything, such as Petal Pro and petal.build, were not affected.
+  `toast.ex` now names the four classes, so the documented scan finds
+  them. Update the package and rebuild your CSS: there is nothing to
+  add to `app.css`. A new test fails when a `hero-*` class in the JS
+  hooks appears in no file that scan reads, and
+  `scripts/install_smoke.sh` now fails unless a fresh Phoenix 1.8 app's
+  built CSS has a rule for each of the four.
 
 ### 4.19.0 - 2026-12-04
 

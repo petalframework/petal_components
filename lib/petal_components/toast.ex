@@ -46,6 +46,25 @@ defmodule PetalComponents.Toast do
 
   @kinds ~w(info success warning danger error loading neutral)a
 
+  # The toast hook builds its kind icon in JavaScript (iconFor in
+  # assets/js/petal_components.js), so these four names appear in no
+  # template. A Phoenix 1.8 app's Tailwind reads only this library's
+  # Elixir and HEEx files (`source(none)` plus the documented `@source`),
+  # so without this list the heroicons plugin never generates their rules
+  # and the icon is an empty box. Keep it in step with iconFor:
+  # test/petal/js_icon_scan_test.exs fails when the two drift.
+  @kind_icons [
+    "hero-information-circle-solid",
+    "hero-check-circle-solid",
+    "hero-exclamation-triangle-solid",
+    "hero-exclamation-circle-solid"
+  ]
+
+  # The leading underscores keep it out of `use PetalComponents`, which
+  # imports this module into every template.
+  @doc false
+  def __kind_icons__, do: @kind_icons
+
   @doc """
   Pushes a toast to the client. Returns the socket.
 

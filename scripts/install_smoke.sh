@@ -24,7 +24,9 @@
 #      plus the throwaway install-check LiveView step 7 of usage-rules.md shows
 #   7. `mix compile --warnings-as-errors`, then a LiveViewTest that asserts
 #      the library's markup rendered (with --warnings-as-errors)
-#   8. builds the assets and greps the CSS and JS for the library's output
+#   8. builds the assets and greps the CSS and JS for the library's output,
+#      including a rule for each of the toast's kind icons (the hook builds
+#      them in JS, which the app's Tailwind never reads)
 #   9. runs `mix petal.check --strict` (clean), then on a probe file with one
 #      violation per rule family (exit 1, every rule id reported, nothing
 #      compiled)
@@ -319,7 +321,19 @@ for selector in .pc-button .pc-card__header .pc-text-input; do
   grep -qF -- "$selector" "$CSS" || fail "built $CSS has no $selector"
 done
 grep -qF PetalComboBox "$JS" || fail "built $JS has no petal_components hooks"
-echo "built CSS: $(grep -oF .pc-button "$CSS" | wc -l | tr -d ' ') .pc-button, $(grep -oF .pc-card__header "$CSS" | wc -l | tr -d ' ') .pc-card__header"
+# The toast hook builds its kind icon in JS, and app.css (source(none) plus
+# the documented @source) reads only the library's Elixir and HEEx files.
+# toast.ex names the four classes so the heroicons plugin still makes them.
+# The marker keeps any compile output mix prints out of the list.
+TOAST_ICONS=$(mix run --no-start -e 'IO.puts("toast icons: " <> Enum.join(PetalComponents.Toast.__kind_icons__(), " "))' |
+  sed -n 's/^toast icons: //p') ||
+  fail "could not read the toast's kind icons from PetalComponents.Toast"
+[ -n "$TOAST_ICONS" ] || fail "PetalComponents.Toast lists no kind icons"
+for icon in $TOAST_ICONS; do
+  grep -qE "\.${icon}([^a-z0-9-]|\$)" "$CSS" ||
+    fail "built $CSS has no .$icon rule, so a toast with that icon shows an empty box in a fresh Phoenix 1.8 app. The class must appear in a .ex or .heex file the documented @source reads (see @kind_icons in lib/petal_components/toast.ex)"
+done
+echo "built CSS: $(grep -oF .pc-button "$CSS" | wc -l | tr -d ' ') .pc-button, $(grep -oF .pc-card__header "$CSS" | wc -l | tr -d ' ') .pc-card__header, toast icons: $TOAST_ICONS"
 
 step "mix petal.check --strict on the fresh app (must be clean)"
 mix petal.check --strict
