@@ -16,6 +16,15 @@ defmodule PetalComponents.JsIconScanTest do
   @js Path.join(@app_root, "assets/js/petal_components.js")
   @hero ~r/(?<![A-Za-z0-9_-])hero-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_-])/
 
+  # In a scanned file a name only counts as a whole class token with no
+  # variant in front: from md:hero-x, Tailwind makes the md: rule only, and
+  # the hook's bare hero-x still has none.
+  @hero_bare ~r/(?<![A-Za-z0-9_:-])hero-[a-z0-9]+(?:-[a-z0-9]+)*(?![A-Za-z0-9_-])/
+
+  # A name the JS puts together at run time: a string literal that ends in
+  # "hero-" or "hero-<part>-" followed by +, or hero-${ in a template literal.
+  @built_name ~r/["'`]hero-(?:[a-z0-9]+-)*["'`]\s*\+|hero-(?:[a-z0-9]+-)*\$\{/
+
   # Every .ex, .heex, .eex and .leex file in the paths the Hex package
   # ships, outside the showcase folder the install leaves out of the scan.
   defp scanned_files do
@@ -31,7 +40,8 @@ defmodule PetalComponents.JsIconScanTest do
         do: file
   end
 
-  defp hero_names(text), do: @hero |> Regex.scan(text) |> List.flatten() |> Enum.uniq()
+  defp hero_names(text, regex \\ @hero),
+    do: regex |> Regex.scan(text) |> List.flatten() |> Enum.uniq()
 
   test "every hero-* class the JS hooks use is in a file an app's Tailwind scan reads" do
     in_js = @js |> File.read!() |> hero_names()
@@ -41,17 +51,35 @@ defmodule PetalComponents.JsIconScanTest do
     assert Enum.any?(files, &String.ends_with?(&1, "lib/petal_components/toast.ex"))
     refute Enum.any?(files, &String.contains?(&1, "/showcase/"))
 
-    scanned = files |> Enum.flat_map(&(&1 |> File.read!() |> hero_names())) |> MapSet.new()
+    scanned =
+      files
+      |> Enum.flat_map(&(&1 |> File.read!() |> hero_names(@hero_bare)))
+      |> MapSet.new()
+
     missing = Enum.reject(in_js, &MapSet.member?(scanned, &1))
 
     assert missing == [],
            """
            assets/js/petal_components.js uses #{Enum.join(missing, ", ")}, \
            but no .ex or .heex file the package ships (outside lib/petal_components/showcase/) \
-           names it. In a Phoenix 1.8 app, whose Tailwind reads only those files, the icon \
-           renders as an empty box. Write the full class name, as one literal string, in the \
-           component's .ex file next to the hook it belongs to (see @kind_icons in \
-           lib/petal_components/toast.ex), and add it to the check in scripts/install_smoke.sh.
+           names it as a whole class with no variant in front. In a Phoenix 1.8 app, whose \
+           Tailwind reads only those files, the icon renders as an empty box. Write the full \
+           class name as one literal string in the .ex file of the component the hook belongs \
+           to, as @kind_icons in lib/petal_components/toast.ex does.
+           """
+  end
+
+  test "the JS hooks build no hero-* class name at run time" do
+    built = Regex.scan(@built_name, File.read!(@js)) |> List.flatten()
+
+    assert built == [],
+           """
+           assets/js/petal_components.js builds a hero-* class name at run time: \
+           #{Enum.map_join(built, ", ", &inspect/1)}. Tailwind only makes a rule for a name it \
+           finds written out whole, and the test above only checks whole names, so a built \
+           name gets no rule, its icon is an empty box, and the scan test cannot notice. \
+           Write each full name as one literal string in the JS (as iconFor does), and again \
+           in the .ex file of the component the hook belongs to.
            """
   end
 

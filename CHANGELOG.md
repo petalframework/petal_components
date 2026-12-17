@@ -48,14 +48,15 @@
   points Tailwind at this library's `.ex` and `.heex` files only, so it
   never saw those names, the heroicons plugin never made their rules,
   and every info, success, warning and danger toast showed an empty
-  20px box where its icon should be. Apps whose Tailwind scans
-  everything, such as Petal Pro and petal.build, were not affected.
+  20px box where its icon should be. Apps whose `app.css` has no
+  `source(none)`, such as Petal Pro and petal.build, were not affected.
   `toast.ex` now names the four classes, so the documented scan finds
   them. Update the package and rebuild your CSS: there is nothing to
   add to `app.css`. A new test fails when a `hero-*` class in the JS
   hooks appears in no file that scan reads, and
   `scripts/install_smoke.sh` now fails unless a fresh Phoenix 1.8 app's
-  built CSS has a rule for each of the four.
+  built CSS has a rule for every `hero-*` class in the installed hook
+  file, and names each one that has none.
 
 ### 4.19.0 - 2026-12-04
 
