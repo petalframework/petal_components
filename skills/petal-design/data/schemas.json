@@ -1544,7 +1544,7 @@
         },
         {
           "default": "[]",
-          "doc": "List of your links",
+          "doc": "The crumbs, in order. Each is a map with atom keys: label and/or icon (plus icon_class), and optionally to and link_type (a / live_patch / live_redirect / button). to is optional: a crumb with no to (or to: nil) renders as plain text, not a link, so leave it out for the current page. The last crumb is marked as the current page either way.",
           "name": "links",
           "required": false,
           "type": ":list",
@@ -1583,6 +1583,11 @@
           "code": "<.breadcrumbs links={[\n  %{icon: \"hero-home\", to: \"#\", link_type: \"button\"},\n  %{label: \"Projects\", to: \"#\", link_type: \"button\"},\n  %{label: \"petal_components\", to: \"#\", link_type: \"button\"}\n]} />",
           "description": "links take label and/or icon (the first crumb here is a home icon), to, and link_type (a / live_patch / live_redirect / button). The last crumb renders as the current page - strong text plus aria-current - and the nav carries an aria_label. separator=\"chevron\" swaps the slashes.",
           "title": "Links from a plain list"
+        },
+        {
+          "code": "<.breadcrumbs\n  separator=\"chevron\"\n  links={[\n    %{label: \"Projects\", to: \"#\", link_type: \"button\"},\n    %{label: \"petal_components\", to: \"#\", link_type: \"button\"},\n    %{label: \"Settings\"}\n  ]}\n/>",
+          "description": "Leave out a crumb's to and it renders as plain text, not a link. Do that for the page you are on: the last crumb here has only a label, so it is a span with aria-current=\"page\" in the current-page style, and nothing on it looks clickable.",
+          "title": "The current page as plain text"
         }
       ],
       "kind": "def",
@@ -18008,6 +18013,6 @@
       "slots": []
     }
   ],
-  "generated_at": "2026-12-02T20:59:31.968402Z",
+  "generated_at": "2026-12-17T09:12:24.839813Z",
   "version": "4.19.0"
 }

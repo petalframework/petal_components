@@ -24,7 +24,10 @@
 #      plus the throwaway install-check LiveView step 7 of usage-rules.md shows
 #   7. `mix compile --warnings-as-errors`, then a LiveViewTest that asserts
 #      the library's markup rendered (with --warnings-as-errors)
-#   8. builds the assets and greps the CSS and JS for the library's output
+#   8. builds the assets and greps the CSS and JS for the library's output,
+#      including a rule for every hero-* class in the installed hook file
+#      (the hooks build those icons in JS, which the app's Tailwind never
+#      reads, so each must also be written out in a file it does read)
 #   9. runs `mix petal.check --strict` (clean), then on a probe file with one
 #      violation per rule family (exit 1, every rule id reported, nothing
 #      compiled)
@@ -319,7 +322,23 @@ for selector in .pc-button .pc-card__header .pc-text-input; do
   grep -qF -- "$selector" "$CSS" || fail "built $CSS has no $selector"
 done
 grep -qF PetalComboBox "$JS" || fail "built $JS has no petal_components hooks"
-echo "built CSS: $(grep -oF .pc-button "$CSS" | wc -l | tr -d ' ') .pc-button, $(grep -oF .pc-card__header "$CSS" | wc -l | tr -d ' ') .pc-card__header"
+# The hooks build some icons in JS (the toast's kind icons, the combo box's
+# check and chip icons), and app.css (source(none) plus the documented
+# @source) reads only the library's Elixir and HEEx files. So every hero-*
+# class in the installed hook file must also be written out in a file that
+# scan reads, or the heroicons plugin makes no rule for it and the icon is
+# an empty box.
+HOOKS=deps/petal_components/assets/js/petal_components.js
+HOOK_ICONS=$(grep -oE '(^|[^A-Za-z0-9_-])hero-[a-z0-9]+(-[a-z0-9]+)*' "$HOOKS" |
+  sed -E 's/^[^A-Za-z0-9_-]//' | sort -u) ||
+  fail "could not read any hero-* class from $HOOKS"
+MISSING=""
+for icon in $HOOK_ICONS; do
+  grep -qE '\.'"$icon"'([^a-z0-9\\-]|$)' "$CSS" || MISSING="$MISSING $icon"
+done
+[ -z "$MISSING" ] ||
+  fail "built $CSS has no rule for:$MISSING. $HOOKS uses each of these, and in a fresh Phoenix 1.8 app each one shows as an empty box. Write the full class name as one literal string in the .ex file of the component the hook belongs to, as @kind_icons in lib/petal_components/toast.ex does"
+echo "built CSS: $(grep -oF .pc-button "$CSS" | wc -l | tr -d ' ') .pc-button, $(grep -oF .pc-card__header "$CSS" | wc -l | tr -d ' ') .pc-card__header, hook icons:" $HOOK_ICONS
 
 step "mix petal.check --strict on the fresh app (must be clean)"
 mix petal.check --strict

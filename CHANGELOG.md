@@ -18,6 +18,46 @@
   version: it says to update petal_components when
   `mix hex.outdated petal_components` shows a newer one, and otherwise
   to pin LiveView to the last version that worked and report it.
+- **A breadcrumb with no `to` renders as plain text instead of
+  crashing the page.** `<.breadcrumbs>` read `link.to` on every crumb,
+  so a crumb such as `%{label: "Settings"}`, which is how your agent
+  often writes the current page, compiled with no warning and raised
+  `KeyError` when the page loaded. A crumb with no `to` key, or with
+  `to: nil`, now renders as a `<span>` with the same icon and label
+  inside, and any `link_type` on it is ignored. It carries a new
+  `pc-breadcrumb--text` class, which keeps the resting colour on hover
+  so it does not look clickable, then `pc-breadcrumb--current` and
+  `aria-current="page"` when it is the last crumb, then your
+  `link_class`. The `links` attr doc, the example in the module and a
+  new registry example say which keys a crumb takes and that `to` is
+  optional. Nothing changes for a crumb that has a `to`: it renders the
+  same HTML as before, byte for byte. One case does change: a crumb
+  with `to: nil` used to render a link to `#` (or a button with
+  `link_type: "button"`), and is now plain text, so a test that looked
+  for that link or button will not find it. A crumb that is not a map
+  (a string, a keyword list), a map with none of the atom keys `label`,
+  `icon` and `to`, or a map with a string key and no `to`, now raises an
+  `ArgumentError` that shows the crumb and says which keys a crumb
+  takes, where it used to raise a `KeyError`, a `FunctionClauseError` or
+  an `UndefinedFunctionError` that did not say which keys a crumb takes.
+- **Toast icons show in a new Phoenix 1.8 app.** The toast hook builds
+  its kind icon in JavaScript, with one of four `hero-*` classes
+  (`hero-information-circle-solid`, `hero-check-circle-solid`,
+  `hero-exclamation-triangle-solid` and
+  `hero-exclamation-circle-solid`). A Phoenix 1.8 `app.css` starts with
+  `@import "tailwindcss" source(none)`, and the documented install
+  points Tailwind at this library's `.ex` and `.heex` files only, so it
+  never saw those names, the heroicons plugin never made their rules,
+  and every info, success, warning and danger toast showed an empty
+  20px box where its icon should be. Apps whose `app.css` has no
+  `source(none)`, such as Petal Pro and petal.build, were not affected.
+  `toast.ex` now names the four classes, so the documented scan finds
+  them. Update the package and rebuild your CSS: there is nothing to
+  add to `app.css`. A new test fails when a `hero-*` class in the JS
+  hooks appears in no file that scan reads, and
+  `scripts/install_smoke.sh` now fails unless a fresh Phoenix 1.8 app's
+  built CSS has a rule for every `hero-*` class in the installed hook
+  file, and names each one that has none.
 
 ### 4.19.0 - 2026-12-04
 

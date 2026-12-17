@@ -13,4 +13,19 @@ defmodule PetalComponents.Showcase.Breadcrumbs do
     ]} />
     """
   end
+
+  example :current_page, "The current page as plain text",
+    description:
+      "Leave out a crumb's to and it renders as plain text, not a link. Do that for the page you are on: the last crumb here has only a label, so it is a span with aria-current=\"page\" in the current-page style, and nothing on it looks clickable." do
+    ~H"""
+    <.breadcrumbs
+      separator="chevron"
+      links={[
+        %{label: "Projects", to: "#", link_type: "button"},
+        %{label: "petal_components", to: "#", link_type: "button"},
+        %{label: "Settings"}
+      ]}
+    />
+    """
+  end
 end

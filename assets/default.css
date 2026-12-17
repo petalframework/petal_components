@@ -3041,6 +3041,12 @@
   .pc-breadcrumb {
     @apply flex text-sm text-gray-500 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100;
   }
+  /* A crumb with no `to` is plain text, not a link: keep the resting
+     colour on hover so it does not look clickable. --current comes after
+     it, so the last crumb still wears the current-page colours. */
+  .pc-breadcrumb--text {
+    @apply hover:text-gray-500 dark:hover:text-gray-400;
+  }
   .pc-breadcrumb--current {
     @apply font-medium text-gray-900 hover:text-gray-900 dark:text-gray-100 dark:hover:text-gray-100;
   }
