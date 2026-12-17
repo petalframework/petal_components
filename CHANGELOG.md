@@ -21,7 +21,7 @@
 - **A breadcrumb with no `to` renders as plain text instead of
   crashing the page.** `<.breadcrumbs>` read `link.to` on every crumb,
   so a crumb such as `%{label: "Settings"}`, which is how your agent
-  usually writes the current page, compiled with no warning and raised
+  often writes the current page, compiled with no warning and raised
   `KeyError` when the page loaded. A crumb with no `to` key, or with
   `to: nil`, now renders as a `<span>` with the same icon and label
   inside, and any `link_type` on it is ignored. It carries a new
@@ -32,8 +32,13 @@
   new registry example say which keys a crumb takes and that `to` is
   optional. Nothing changes for a crumb that has a `to`: it renders the
   same HTML as before, byte for byte. One case does change: a crumb
-  with `to: nil` used to render a link to `#`, and is now plain text,
-  so a test that looked for that link will not find it.
+  with `to: nil` used to render a link to `#` (or a button with
+  `link_type: "button"`), and is now plain text, so a test that looked
+  for that link or button will not find it. A crumb that is not a map
+  with atom keys, or a map with none of `label`, `icon` and `to`, now
+  raises an `ArgumentError` that shows the crumb and says which keys a
+  crumb takes, where it used to raise a `KeyError` or a
+  `FunctionClauseError` that did not.
 - **Toast icons show in a new Phoenix 1.8 app.** The toast hook builds
   its kind icon in JavaScript, with one of four `hero-*` classes
   (`hero-information-circle-solid`, `hero-check-circle-solid`,

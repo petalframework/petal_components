@@ -16,7 +16,7 @@ defmodule PetalComponents.Showcase.Breadcrumbs do
 
   example :current_page, "The current page as plain text",
     description:
-      "Leave to out of a crumb and it renders as plain text, not a link. Do that for the page you are on: the last crumb here has only a label, so it is a span with aria-current=\"page\" in the current-page style, and nothing on it looks clickable." do
+      "Leave out a crumb's to and it renders as plain text, not a link. Do that for the page you are on: the last crumb here has only a label, so it is a span with aria-current=\"page\" in the current-page style, and nothing on it looks clickable." do
     ~H"""
     <.breadcrumbs
       separator="chevron"
