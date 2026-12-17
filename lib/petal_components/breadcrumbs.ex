@@ -46,14 +46,21 @@ defmodule PetalComponents.Breadcrumbs do
           current={counter == length(@links) - 1}
           class={@link_class}
         >
-          <.dynamic_tag tag_name={wrapper} class="flex items-center gap-2">
+          <div :if={wrapper == "div"} class="flex items-center gap-2">
             <%= if link[:icon] do %>
               <.icon name={link[:icon]} class={["pc-breadcrumb-icon", link[:icon_class]]} />
             <% end %>
             <%= if link[:label] do %>
               {link.label}
             <% end %>
-          </.dynamic_tag>
+          </div><span :if={wrapper == "span"} class="flex items-center gap-2">
+            <%= if link[:icon] do %>
+              <.icon name={link[:icon]} class={["pc-breadcrumb-icon", link[:icon_class]]} />
+            <% end %>
+            <%= if link[:label] do %>
+              {link.label}
+            <% end %>
+          </span>
         </.crumb>
       <% end %>
     </nav>
@@ -64,6 +71,9 @@ defmodule PetalComponents.Breadcrumbs do
   # is plain text: a span, so it never looks or acts clickable. The slot
   # gets the tag for the inner wrapper: a div inside the link, as before,
   # and a span inside the span, because a span may not hold a div.
+  # The parent writes both wrappers as literal tags, not a dynamic_tag:
+  # an app that sets root_tag_attribute (Phoenix 1.8 sets phx-r) gets it
+  # on a literal root tag only, and the link crumb's div had it before.
   # phx-no-format keeps the formatter from adding whitespace around the
   # slot, so a link crumb renders the same bytes as before crumbs could
   # leave out to.
