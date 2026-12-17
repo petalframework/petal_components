@@ -1,5 +1,26 @@
 # Changelog
 
+### Unreleased
+
+#### Fixed
+
+- **A breadcrumb with no `to` renders as plain text instead of
+  crashing the page.** `<.breadcrumbs>` read `link.to` on every crumb,
+  so a crumb such as `%{label: "Settings"}`, which is how your agent
+  usually writes the current page, compiled with no warning and raised
+  `KeyError` when the page loaded. A crumb with no `to` key, or with
+  `to: nil`, now renders as a `<span>` with the same icon and label
+  inside, and any `link_type` on it is ignored. It carries a new
+  `pc-breadcrumb--text` class, which keeps the resting colour on hover
+  so it does not look clickable, then `pc-breadcrumb--current` and
+  `aria-current="page"` when it is the last crumb, then your
+  `link_class`. The `links` attr doc, the example in the module and a
+  new registry example say which keys a crumb takes and that `to` is
+  optional. Nothing changes for a crumb that has a `to`: it renders the
+  same HTML as before, byte for byte. One case does change: a crumb
+  with `to: nil` used to render a link to `#`, and is now plain text,
+  so a test that looked for that link will not find it.
+
 ### 4.19.0 - 2026-12-04
 
 No component's attrs or slots change in this release. These are the
