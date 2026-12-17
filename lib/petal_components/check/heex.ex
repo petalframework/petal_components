@@ -32,20 +32,27 @@ defmodule PetalComponents.Check.Heex do
   `{:ok, module}` or `{:error, reason}`. The module is called through a
   variable, never by name, so this file compiles without warnings on
   LiveView 1.1 (Phoenix.LiveView.Tokenizer) and 1.2 (TagEngine.Tokenizer).
+
+  Two shapes are known, told apart by what the module exports:
+  `finalize/4` (1.1, and 1.2 up to 1.2.16) and `finalize/5` (1.2.17 on,
+  which also takes the function that trims leading whitespace). Both take
+  `{:text, :enabled}` as the first `cont`, and this code only hands `cont`
+  back, so `finalize` is the one call that differs.
   """
-  def tokenizer do
-    mod =
-      Enum.find(
-        [Phoenix.LiveView.TagEngine.Tokenizer, Phoenix.LiveView.Tokenizer],
-        &Code.ensure_loaded?/1
-      )
+  def tokenizer,
+    do: tokenizer([Phoenix.LiveView.TagEngine.Tokenizer, Phoenix.LiveView.Tokenizer])
+
+  @doc false
+  def tokenizer(candidates) do
+    mod = Enum.find(candidates, &Code.ensure_loaded?/1)
 
     cond do
       is_nil(mod) ->
         {:error, "no HEEx tokenizer module found"}
 
       not (function_exported?(mod, :init, 4) and function_exported?(mod, :tokenize, 5) and
-             function_exported?(mod, :finalize, 4) and Code.ensure_loaded?(engine())) ->
+             (function_exported?(mod, :finalize, 5) or function_exported?(mod, :finalize, 4)) and
+               Code.ensure_loaded?(engine())) ->
         {:error, "#{inspect(mod)} no longer has the functions this check calls"}
 
       true ->
@@ -200,7 +207,7 @@ defmodule PetalComponents.Check.Heex do
                 acc
             end)
 
-          {:ok, tok.finalize(toks, "nofile", cont, content), Enum.reverse(extras)}
+          {:ok, finalize(tok, toks, cont, content), Enum.reverse(extras)}
         rescue
           e -> {:error, error_pos(e), error_text(e)}
         end
@@ -208,6 +215,14 @@ defmodule PetalComponents.Check.Heex do
       {:error, msg, meta} ->
         {:error, {meta[:line] || 1, meta[:column] || 1}, first_line(to_string(msg))}
     end
+  end
+
+  # The trim function is the one the HEEx engine passes by default
+  # (TagEngine.Parser), which is what finalize/4 used inside.
+  defp finalize(tok, toks, cont, content) do
+    if function_exported?(tok, :finalize, 5),
+      do: tok.finalize(toks, "nofile", cont, content, &String.trim_leading/1),
+      else: tok.finalize(toks, "nofile", cont, content)
   end
 
   defp error_pos(e) do
