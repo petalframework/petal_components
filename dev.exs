@@ -9972,7 +9972,7 @@ defmodule Dev.PlaygroundLive do
         <.code_block id="pg-hero-breadcrumbs-code" code={breadcrumbs_snippet(@crumbs)} attached />
       </div>
       <div
-        :for={ex <- examples_for(PetalComponents.Showcase.Breadcrumbs, ~w(basic)a)}
+        :for={ex <- examples_for(PetalComponents.Showcase.Breadcrumbs, ~w(basic current_page)a)}
         class="mt-10"
       >
         <h2 class="mb-1 text-lg font-semibold">{ex.title}</h2>
