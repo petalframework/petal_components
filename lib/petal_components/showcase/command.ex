@@ -81,7 +81,7 @@ defmodule PetalComponents.Showcase.Command do
         variant="outline"
         phx-click={PetalComponents.Command.open_command("showcase-cmdk")}
       >
-        <.icon name="hero-magnifying-glass" class="w-4 h-4 mr-1" /> Open command palette
+        <.icon name="hero-magnifying-glass" class="w-4 h-4 me-1" /> Open command palette
       </.button>
 
       <.command_dialog id="showcase-cmdk" shortcut="">

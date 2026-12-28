@@ -233,10 +233,10 @@ defmodule PetalComponents.TabsTest do
       rendered_to_string(~H"""
       <.tabs underline>
         <.tab underline is_active to="/">
-          <.icon name="hero-home" class="w-5 h-5 mr-2" /> Home
+          <.icon name="hero-home" class="w-5 h-5 me-2" /> Home
         </.tab>
         <.tab underline link_type="a" to="/" phx-click="click_event">
-          <.icon name="hero-building-office" class="w-5 h-5 mr-2" /> Company
+          <.icon name="hero-building-office" class="w-5 h-5 me-2" /> Company
         </.tab>
       </.tabs>
       """)
@@ -255,10 +255,10 @@ defmodule PetalComponents.TabsTest do
       rendered_to_string(~H"""
       <.tabs underline>
         <.tab underline is_active to="/">
-          <.icon name="hero-home" class="w-5 h-5 mr-2" /> Home
+          <.icon name="hero-home" class="w-5 h-5 me-2" /> Home
         </.tab>
         <.tab underline link_type="a" to="/" phx-click="click_event">
-          <.icon name="hero-building-office" class="w-5 h-5 mr-2" /> Company
+          <.icon name="hero-building-office" class="w-5 h-5 me-2" /> Company
         </.tab>
       </.tabs>
       """)
@@ -278,10 +278,10 @@ defmodule PetalComponents.TabsTest do
       rendered_to_string(~H"""
       <.tabs custom-attrs="1" underline>
         <.tab custom-attrs="2" underline is_active to="/">
-          <.icon name="hero-home" class="w-5 h-5 mr-2" /> Home
+          <.icon name="hero-home" class="w-5 h-5 me-2" /> Home
         </.tab>
         <.tab custom-attrs="3" underline link_type="a" to="/" phx-click="click_event">
-          <.icon name="hero-building-office" class="w-5 h-5 mr-2" /> Company
+          <.icon name="hero-building-office" class="w-5 h-5 me-2" /> Company
         </.tab>
       </.tabs>
       """)

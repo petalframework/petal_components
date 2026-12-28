@@ -152,7 +152,7 @@ defmodule PetalComponents.Showcase.Calendar do
         height (the calendar alone sets it) and then stretches to exactly that
         height, scrolling the excess - so the two columns always end together,
         whatever the month's row count. Stacked mobile keeps a plain cap. --%>
-        <div class="flex flex-col gap-2 pr-1 overflow-y-auto max-h-56 sm:h-0 sm:max-h-none sm:min-h-full sm:w-24">
+        <div class="flex flex-col gap-2 pe-1 overflow-y-auto max-h-56 sm:h-0 sm:max-h-none sm:min-h-full sm:w-24">
           <.button color="gray" variant="outline" size="sm" label="09:00" />
           <.button color="gray" variant="outline" size="sm" label="09:30" />
           <.button color="gray" variant="outline" size="sm" label="10:00" />

@@ -88,13 +88,13 @@ defmodule PetalComponents.Showcase.Resizable do
               </div>
               <ul class="space-y-0.5 text-gray-600 dark:text-gray-300">
                 <li class="px-1 py-0.5 text-gray-500 dark:text-gray-400">lib/</li>
-                <li class="px-1 py-0.5 pl-3 text-gray-500 dark:text-gray-400">petal_components/</li>
-                <li class="flex items-center gap-1.5 rounded px-1 py-0.5 pl-6 font-medium text-gray-900 bg-gray-200/70 dark:bg-gray-400/17 dark:text-white">
-                  resizable.ex <span class="ml-auto h-1.5 w-1.5 rounded-full bg-warning-500"></span>
+                <li class="px-1 py-0.5 ps-3 text-gray-500 dark:text-gray-400">petal_components/</li>
+                <li class="flex items-center gap-1.5 rounded px-1 py-0.5 ps-6 font-medium text-gray-900 bg-gray-200/70 dark:bg-gray-400/17 dark:text-white">
+                  resizable.ex <span class="ms-auto h-1.5 w-1.5 rounded-full bg-warning-500"></span>
                 </li>
-                <li class="px-1 py-0.5 pl-6">showcase.ex</li>
+                <li class="px-1 py-0.5 ps-6">showcase.ex</li>
                 <li class="px-1 py-0.5 text-gray-500 dark:text-gray-400">assets/</li>
-                <li class="px-1 py-0.5 pl-3">default.css</li>
+                <li class="px-1 py-0.5 ps-3">default.css</li>
                 <li class="px-1 py-0.5 text-gray-500 dark:text-gray-400">test/</li>
               </ul>
             </div>
@@ -118,7 +118,7 @@ defmodule PetalComponents.Showcase.Resizable do
               HEEx formatter decides to wrap the spans. --%>
               <div class="flex-1 p-3 overflow-auto font-mono text-xs leading-5 text-gray-700 dark:text-gray-200">
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     1
                   </span>
                   <span>
@@ -128,55 +128,55 @@ defmodule PetalComponents.Showcase.Resizable do
                   </span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     2
                   </span>
-                  <span class="pl-3">
+                  <span class="ps-3">
                     <span class="text-danger-500 dark:text-danger-400">use</span>
                     <span class="text-info-600 dark:text-info-400">MyAppWeb</span>
                     <span class="text-warning-600 dark:text-warning-400">:live_view</span>
                   </span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     3
                   </span>
                   <span>&nbsp;</span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     4
                   </span>
-                  <span class="pl-3 text-gray-400 dark:text-gray-500">
+                  <span class="ps-3 text-gray-400 dark:text-gray-500">
                     # every group owns its own hook
                   </span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     5
                   </span>
-                  <span class="pl-3">
+                  <span class="ps-3">
                     <span class="text-danger-500 dark:text-danger-400">def</span>
                     <span class="text-info-600 dark:text-info-400">render</span><span class="text-gray-500 dark:text-gray-400">(assigns)</span>
                     <span class="text-danger-500 dark:text-danger-400">do</span>
                   </span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     6
                   </span>
-                  <span class="pl-6 text-success-600 dark:text-success-400">
+                  <span class="ps-6 text-success-600 dark:text-success-400">
                     ~H"&lt;.resizable_group /&gt;"
                   </span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     7
                   </span>
-                  <span class="pl-3 text-danger-500 dark:text-danger-400">end</span>
+                  <span class="ps-3 text-danger-500 dark:text-danger-400">end</span>
                 </div>
                 <div class="flex">
-                  <span class="w-4 mr-3 text-right text-gray-300 select-none shrink-0 dark:text-gray-600">
+                  <span class="w-4 me-3 text-end text-gray-300 select-none shrink-0 dark:text-gray-600">
                     8
                   </span>
                   <span class="text-danger-500 dark:text-danger-400">end</span>
@@ -262,18 +262,18 @@ defmodule PetalComponents.Showcase.Resizable do
             <span class="text-warning-600 dark:text-warning-400">orientation</span><span class="text-gray-400 dark:text-gray-500">=</span><span class="text-success-600 dark:text-success-400">"vertical"</span>
             <span class="text-warning-600 dark:text-warning-400">on_resize</span><span class="text-gray-400 dark:text-gray-500">=</span><span class="text-success-600 dark:text-success-400">"split"</span><span class="text-gray-400 dark:text-gray-500">&gt;</span>
           </div>
-          <div class="pl-3">
+          <div class="ps-3">
             <span class="text-gray-400 dark:text-gray-500">&lt;</span><span class="text-danger-500 dark:text-danger-400">.resizable_panel</span>
             <span class="text-warning-600 dark:text-warning-400">id</span><span class="text-gray-400 dark:text-gray-500">=</span><span class="text-success-600 dark:text-success-400">"code"</span>
             <span class="text-warning-600 dark:text-warning-400">default_size</span><span class="text-gray-400 dark:text-gray-500">=</span><span class="text-info-600 dark:text-info-400">&lbrace;65&rbrace;</span>
             <span class="text-gray-400 dark:text-gray-500">/&gt;</span>
           </div>
-          <div class="pl-3">
+          <div class="ps-3">
             <span class="text-gray-400 dark:text-gray-500">&lt;</span><span class="text-danger-500 dark:text-danger-400">.resizable_handle</span>
             <span class="text-warning-600 dark:text-warning-400">orientation</span><span class="text-gray-400 dark:text-gray-500">=</span><span class="text-success-600 dark:text-success-400">"vertical"</span>
             <span class="text-gray-400 dark:text-gray-500">/&gt;</span>
           </div>
-          <div class="pl-3">
+          <div class="ps-3">
             <span class="text-gray-400 dark:text-gray-500">&lt;</span><span class="text-danger-500 dark:text-danger-400">.resizable_panel</span>
             <span class="text-warning-600 dark:text-warning-400">default_size</span><span class="text-gray-400 dark:text-gray-500">=</span><span class="text-info-600 dark:text-info-400">&lbrace;35&rbrace;</span>
             <span class="text-gray-400 dark:text-gray-500">/&gt;</span>
@@ -287,7 +287,7 @@ defmodule PetalComponents.Showcase.Resizable do
             <span class="text-info-600 dark:text-info-400">handle_event</span><span class="text-gray-500 dark:text-gray-400">(</span><span class="text-success-600 dark:text-success-400">"split"</span><span class="text-gray-500 dark:text-gray-400">, params, socket)</span><span class="text-gray-400 dark:text-gray-500">,</span>
             <span class="text-danger-500 dark:text-danger-400">do:</span>
           </div>
-          <div class="pl-3">
+          <div class="ps-3">
             <span class="text-info-600 dark:text-info-400">assign</span><span class="text-gray-500 dark:text-gray-400">(socket,</span>
             <span class="text-warning-600 dark:text-warning-400">:sizes</span><span class="text-gray-500 dark:text-gray-400">, params[</span><span class="text-success-600 dark:text-success-400">"sizes"</span><span class="text-gray-500 dark:text-gray-400">])</span>
           </div>

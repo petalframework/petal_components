@@ -19,14 +19,14 @@ defmodule PetalComponents.Showcase.Dropdown do
       <.dropdown_menu_label>My account</.dropdown_menu_label>
       <.dropdown_menu_item link_type="button">
         <.icon name="hero-user" class="w-4 h-4" /> Profile
-        <kbd class="pc-kbd ml-auto"><span>⇧</span><span>⌘</span>P</kbd>
+        <kbd class="pc-kbd ms-auto"><span>⇧</span><span>⌘</span>P</kbd>
       </.dropdown_menu_item>
       <.dropdown_menu_item link_type="button">
         <.icon name="hero-credit-card" class="w-4 h-4" /> Billing
       </.dropdown_menu_item>
       <.dropdown_menu_item link_type="button">
         <.icon name="hero-cog-6-tooth" class="w-4 h-4" /> Settings
-        <kbd class="pc-kbd ml-auto"><span>⌘</span>,</kbd>
+        <kbd class="pc-kbd ms-auto"><span>⌘</span>,</kbd>
       </.dropdown_menu_item>
       <.dropdown_menu_separator />
       <.dropdown_menu_label>Team</.dropdown_menu_label>
@@ -39,7 +39,7 @@ defmodule PetalComponents.Showcase.Dropdown do
       <.dropdown_menu_separator />
       <.dropdown_menu_item link_type="button" class="text-danger-600 dark:text-danger-400">
         <.icon name="hero-arrow-right-start-on-rectangle" class="w-4 h-4" /> Sign out
-        <kbd class="pc-kbd ml-auto"><span>⇧</span><span>⌘</span>Q</kbd>
+        <kbd class="pc-kbd ms-auto"><span>⇧</span><span>⌘</span>Q</kbd>
       </.dropdown_menu_item>
     </.dropdown>
     """
@@ -53,11 +53,11 @@ defmodule PetalComponents.Showcase.Dropdown do
       <.dropdown>
         <.dropdown_menu_item link_type="button">
           <.icon name="hero-pencil-square" class="w-4 h-4" /> Edit
-          <kbd class="pc-kbd ml-auto"><span>⌘</span>E</kbd>
+          <kbd class="pc-kbd ms-auto"><span>⌘</span>E</kbd>
         </.dropdown_menu_item>
         <.dropdown_menu_item link_type="button">
           <.icon name="hero-document-duplicate" class="w-4 h-4" /> Duplicate
-          <kbd class="pc-kbd ml-auto"><span>⌘</span>D</kbd>
+          <kbd class="pc-kbd ms-auto"><span>⌘</span>D</kbd>
         </.dropdown_menu_item>
         <.dropdown_menu_item link_type="button">
           <.icon name="hero-archive-box" class="w-4 h-4" /> Archive
@@ -65,12 +65,12 @@ defmodule PetalComponents.Showcase.Dropdown do
         <.dropdown_menu_separator />
         <.dropdown_menu_item link_type="button" class="text-danger-600 dark:text-danger-400">
           <.icon name="hero-trash" class="w-4 h-4" /> Delete
-          <kbd class="pc-kbd ml-auto"><span>⌘</span>⌫</kbd>
+          <kbd class="pc-kbd ms-auto"><span>⌘</span>⌫</kbd>
         </.dropdown_menu_item>
       </.dropdown>
       <.dropdown align="start" trigger_class="pc-button pc-button--primary pc-button--md">
         <:trigger_element>
-          Move to project <.icon name="hero-chevron-down" class="w-4 h-4 ml-1" />
+          Move to project <.icon name="hero-chevron-down" class="w-4 h-4 ms-1" />
         </:trigger_element>
         <.dropdown_menu_label>Recent</.dropdown_menu_label>
         <.dropdown_menu_item link_type="button">petal_components</.dropdown_menu_item>

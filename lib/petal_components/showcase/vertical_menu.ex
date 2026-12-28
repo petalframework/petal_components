@@ -27,7 +27,7 @@ defmodule PetalComponents.Showcase.VerticalMenu do
                   <div class="flex items-center justify-center w-8 h-8 text-sm font-semibold rounded-lg shrink-0 bg-primary-600 text-(--pc-button-solid-fg)">
                     N
                   </div>
-                  <div class="flex-1 min-w-0 text-left">
+                  <div class="flex-1 min-w-0 text-start">
                     <div class="text-sm font-semibold text-gray-900 truncate dark:text-gray-100">
                       Northwind
                     </div>

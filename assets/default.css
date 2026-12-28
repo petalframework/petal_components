@@ -614,11 +614,11 @@
      to a single line (solid buttons have transparent borders - use the
      separator there) */
   .pc-button-group:not(.pc-button-group--legacy, .pc-button-group--vertical) > :not(:first-child) {
-    @apply rounded-l-none border-l-0;
+    @apply rounded-s-none border-s-0;
   }
 
   .pc-button-group:not(.pc-button-group--legacy, .pc-button-group--vertical) > :not(:last-child) {
-    @apply rounded-r-none;
+    @apply rounded-e-none;
   }
 
   .pc-button-group--vertical > :not(:first-child) {
@@ -736,11 +736,11 @@
   }
 
   .pc-button-group__button--rounded-r-none {
-    @apply rounded-r-none rounded-l-md;
+    @apply rounded-e-none rounded-s-md;
   }
 
   .pc-button-group__button--rounded-l-none {
-    @apply rounded-l-none rounded-r-md;
+    @apply rounded-s-none rounded-e-md;
   }
 
   .pc-button-group__button--rounded-none {
@@ -797,7 +797,7 @@
     @apply mb-6 text-xl leading-relaxed text-gray-500 dark:text-gray-400;
   }
   .pc-blockquote {
-    @apply my-6 border-l-2 border-gray-300 pl-6 italic text-gray-700 dark:border-gray-400/25 dark:text-gray-100;
+    @apply my-6 border-s-2 border-gray-300 ps-6 italic text-gray-700 dark:border-gray-400/25 dark:text-gray-100;
   }
   .pc-inline-code {
     @apply bg-gray-100 px-[0.4rem] py-[0.2rem] text-sm font-semibold text-gray-700 dark:bg-gray-400/17 dark:text-gray-100;
@@ -1206,27 +1206,27 @@
   .pc-alert--success-callout,
   .pc-alert--warning-callout,
   .pc-alert--danger-callout {
-    @apply bg-white text-gray-600 border-gray-200 border-l-[3px] dark:bg-gray-900 dark:text-gray-300 dark:border-gray-400/17;
+    @apply bg-white text-gray-600 border-gray-200 border-s-[3px] dark:bg-gray-900 dark:text-gray-300 dark:border-gray-400/17;
   }
 
   .pc-alert--gray-callout {
-    @apply border-l-gray-400 dark:border-l-gray-500;
+    @apply border-s-gray-400 dark:border-s-gray-500;
   }
 
   .pc-alert--info-callout {
-    @apply border-l-info-500 dark:border-l-info-500;
+    @apply border-s-info-500 dark:border-s-info-500;
   }
 
   .pc-alert--success-callout {
-    @apply border-l-success-500 dark:border-l-success-500;
+    @apply border-s-success-500 dark:border-s-success-500;
   }
 
   .pc-alert--warning-callout {
-    @apply border-l-warning-500 dark:border-l-warning-500;
+    @apply border-s-warning-500 dark:border-s-warning-500;
   }
 
   .pc-alert--danger-callout {
-    @apply border-l-danger-500 dark:border-l-danger-500;
+    @apply border-s-danger-500 dark:border-s-danger-500;
   }
 
   [class*="-callout"] > .pc-alert__icon-container {
@@ -1655,7 +1655,7 @@
   }
 
   .pc-password-field-input {
-    @apply pr-10;
+    @apply pe-10;
   }
 
   /* ACTION chip - viewable / copyable / clearable are one button, three
@@ -1663,7 +1663,7 @@
   .pc-password-field-toggle-button,
   .pc-copyable-field-button,
   .pc-clearable-field-button {
-    @apply absolute top-1/2 right-2 inline-flex h-6 w-6 shrink-0 -translate-y-1/2 items-center justify-center rounded-md border-none bg-transparent text-gray-400 cursor-pointer transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
+    @apply absolute top-1/2 end-2 inline-flex h-6 w-6 shrink-0 -translate-y-1/2 items-center justify-center rounded-md border-none bg-transparent text-gray-400 cursor-pointer transition-colors hover:bg-gray-100 hover:text-gray-700 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
   }
 
   /* The chip stays 24x24; the tap target reaches field height through the
@@ -1692,7 +1692,7 @@
   }
 
   .pc-copyable-field-input {
-    @apply pr-10 cursor-text;
+    @apply pe-10 cursor-text;
   }
 
   .pc-copyable-field-icon-container {
@@ -1715,7 +1715,7 @@
   }
 
   .pc-clearable-field-input {
-    @apply pr-10;
+    @apply pe-10;
   }
 
   .pc-clearable-field-icon-container {
@@ -1740,7 +1740,7 @@
      out of the pointer's way. Same 24x24 box as the action chip so the two
      sit on one rail; the missing wash is the entire difference. */
   .pc-date-input-icon {
-    @apply absolute top-1/2 right-2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center pointer-events-none text-gray-400 dark:text-gray-500;
+    @apply absolute top-1/2 end-2 inline-flex h-6 w-6 -translate-y-1/2 items-center justify-center pointer-events-none text-gray-400 dark:text-gray-500;
   }
 
   /* Doubled selector + !important: icon sizing contract (see pagination chevrons). */
@@ -1752,7 +1752,7 @@
     @apply [&::-webkit-calendar-picker-indicator]:opacity-0;
     @apply [&::-webkit-calendar-picker-indicator]:absolute;
     @apply [&::-webkit-calendar-picker-indicator]:inset-y-0;
-    @apply [&::-webkit-calendar-picker-indicator]:right-0;
+    @apply [&::-webkit-calendar-picker-indicator]:end-0;
     @apply [&::-webkit-calendar-picker-indicator]:w-10;
     @apply [&::-webkit-calendar-picker-indicator]:h-full;
     @apply [&::-webkit-calendar-picker-indicator]:cursor-pointer;
@@ -1782,7 +1782,7 @@
   }
 
   .pc-file-input {
-    @apply text-sm cursor-pointer text-gray-500 dark:text-gray-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 file:mr-3 file:px-4 file:py-2 file:font-medium file:border file:border-solid file:border-gray-300 file:bg-transparent file:text-gray-700 file:shadow-xs hover:file:bg-gray-100 dark:file:border-gray-400/25 dark:file:bg-gray-400/8 dark:file:text-gray-200 dark:hover:file:bg-gray-400/17 file:transition-colors file:duration-200;
+    @apply text-sm cursor-pointer text-gray-500 dark:text-gray-400 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 file:me-3 file:px-4 file:py-2 file:font-medium file:border file:border-solid file:border-gray-300 file:bg-transparent file:text-gray-700 file:shadow-xs hover:file:bg-gray-100 dark:file:border-gray-400/25 dark:file:bg-gray-400/8 dark:file:text-gray-200 dark:hover:file:bg-gray-400/17 file:transition-colors file:duration-200;
     border-radius: var(--pc-radius, 0.625rem);
   }
   .pc-file-input::file-selector-button {
@@ -1817,16 +1817,16 @@
     @apply flex items-center gap-1.5 text-sm text-gray-500 select-none whitespace-nowrap dark:text-gray-400;
   }
   .pc-input-group__addon--leading {
-    @apply pl-3;
+    @apply ps-3;
   }
   .pc-input-group__addon--trailing {
-    @apply pr-3;
+    @apply pe-3;
   }
   .pc-input-group__addon--leading + :is(input, select, textarea) {
-    @apply pl-2;
+    @apply ps-2;
   }
   .pc-input-group__row :is(input, select, textarea):has(+ .pc-input-group__addon--trailing) {
-    @apply pr-2;
+    @apply pe-2;
   }
   /* Buttons nest as an inset chip: an even 2px frame on every side (the
      group's height is input-driven, so 2px is the natural vertical gap) and
@@ -1845,10 +1845,10 @@
     background-position: right 0.375rem center;
   }
   .pc-input-group__addon--leading:has(> select) {
-    @apply pl-1.5;
+    @apply ps-1.5;
   }
   .pc-input-group__addon--trailing:has(> select) {
-    @apply pr-1.5;
+    @apply pe-1.5;
   }
   .pc-input-group__addon [class*="hero-"]:not([class*="w-"]) {
     @apply w-4 h-4;
@@ -1906,7 +1906,7 @@
     @apply relative flex items-center justify-center w-10 h-12 text-lg font-medium lining-nums bg-transparent border border-gray-300 text-gray-900 shadow-xs transition-[color,box-shadow] duration-200 ease-out dark:bg-gray-400/8 dark:border-gray-400/25 dark:text-gray-100;
   }
   .pc-otp__group .pc-otp__slot + .pc-otp__slot {
-    @apply -ml-px;
+    @apply -ms-px;
   }
   .pc-otp__group .pc-otp__slot:first-child {
     border-start-start-radius: var(--pc-radius, 0.625rem);
@@ -2100,7 +2100,7 @@
   }
 
   .pc-dual-range__bound--end {
-    @apply text-right;
+    @apply text-end;
   }
 
   .pc-dual-range__display {
@@ -2190,7 +2190,7 @@
 
   .pc-radio-card {
     @apply relative transition-all cursor-pointer select-none;
-    @apply flex items-center justify-center text-left text-gray-900 dark:text-white;
+    @apply flex items-center justify-center text-start text-gray-900 dark:text-white;
   }
 
   /* Radio Card Size Styles */
@@ -2375,7 +2375,7 @@
   /* Dropdown */
 
   .pc-dropdown {
-    @apply relative inline-block text-left;
+    @apply relative inline-block text-start;
   }
   .pc-dropdown__menu-items-wrapper {
     /* Content-driven width: menus hug their items (min-w floor keeps tiny
@@ -2386,10 +2386,10 @@
     border-radius: min(var(--pc-radius, 0.625rem), 1rem);
   }
   .pc-dropdown__menu-items-wrapper-placement--left {
-    @apply right-0 origin-top-right;
+    @apply end-0 origin-top-right;
   }
   .pc-dropdown__menu-items-wrapper-placement--right {
-    @apply left-0 origin-top-left;
+    @apply start-0 origin-top-left;
   }
   /* Flipped: PetalDropdown measured no room below the trigger and more room
      above, so the panel hangs off the top edge instead (the user menu at the
@@ -2451,7 +2451,7 @@
     @apply w-5 h-5 shrink-0 pointer-events-none text-gray-400 dark:text-gray-500;
   }
   .pc-dropdown__menu-item {
-    @apply flex items-center self-start justify-start w-full gap-2 px-3 py-2 text-sm text-left text-gray-700 transition-colors duration-150 ease-out hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-400/17;
+    @apply flex items-center self-start justify-start w-full gap-2 px-3 py-2 text-sm text-start text-gray-700 transition-colors duration-150 ease-out hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-400/17;
     border-radius: max(calc(min(var(--pc-radius, 0.625rem), 1rem) - 0.25rem), 0px);
   }
   .pc-dropdown__trigger-button--no-label {
@@ -2500,9 +2500,9 @@
      trigger_class), so every bit of button chrome lives here: the house
      hover wash (gray-100 light, gray-400 alpha dark, same pair the dropdown
      items and the ghost button use), the day-to-day radius, the focus ring.
-     text-left because a button centres its text and this one is a row. */
+     text-start because a button centres its text and this one is a row. */
   .pc-user-menu__row {
-    @apply flex items-center w-full gap-2 px-2 py-1.5 text-left bg-transparent transition-colors duration-200 ease-out hover:bg-gray-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-gray-400/17;
+    @apply flex items-center w-full gap-2 px-2 py-1.5 text-start bg-transparent transition-colors duration-200 ease-out hover:bg-gray-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-gray-400/17;
     border-radius: var(--pc-radius, 0.625rem);
   }
   /* min-w-0 is what lets the two lines truncate: a flex item's floor is its
@@ -2527,7 +2527,7 @@
      pill needs none: whitespace-nowrap makes its min-content the full
      label, so a flex row cannot crush it.) */
   .pc-command-trigger {
-    @apply inline-flex items-center gap-2 text-sm text-gray-400 bg-white border border-gray-200 pl-3 pr-2 py-1.5 shadow-xs whitespace-nowrap cursor-pointer transition-colors duration-150 hover:border-gray-300 hover:text-gray-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:text-gray-400;
+    @apply inline-flex items-center gap-2 text-sm text-gray-400 bg-white border border-gray-200 ps-3 pe-2 py-1.5 shadow-xs whitespace-nowrap cursor-pointer transition-colors duration-150 hover:border-gray-300 hover:text-gray-500 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-500 dark:bg-gray-800 dark:border-gray-700 dark:hover:border-gray-600 dark:hover:text-gray-400;
     border-radius: var(--pc-radius, 0.625rem);
   }
 
@@ -2536,11 +2536,11 @@
   }
 
   .pc-command-trigger__label {
-    @apply pr-4;
+    @apply pe-4;
   }
 
   .pc-command-trigger__kbd {
-    @apply ml-auto;
+    @apply ms-auto;
   }
 
   .pc-command-trigger--icon {
@@ -2583,7 +2583,7 @@
     @apply px-2 py-1.5 text-xs font-medium text-gray-500 select-none dark:text-gray-400;
   }
   .pc-command__item {
-    @apply relative flex w-full cursor-default items-center gap-2 px-2 py-1.5 text-left text-sm text-gray-700 outline-none select-none dark:text-gray-200;
+    @apply relative flex w-full cursor-default items-center gap-2 px-2 py-1.5 text-start text-sm text-gray-700 outline-none select-none dark:text-gray-200;
     /* Derived from the clamped panel like dropdown items - raw-token rounding
        pills items inside a clamped panel at large tokens. */
     border-radius: max(calc(min(var(--pc-radius, 0.625rem), 1rem) - 0.25rem), 0px);
@@ -2604,7 +2604,7 @@
     @apply -mx-1 my-1 h-px bg-gray-200 dark:bg-gray-400/17;
   }
   .pc-command__shortcut {
-    @apply ml-auto text-xs tracking-widest text-gray-400 dark:text-gray-500;
+    @apply ms-auto text-xs tracking-widest text-gray-400 dark:text-gray-500;
   }
   .pc-command__empty {
     @apply py-6 text-center text-sm text-gray-500 dark:text-gray-400;
@@ -2652,7 +2652,7 @@
     @apply sr-only;
   }
   .pc-combo-box__control {
-    @apply flex items-center gap-1.5 w-full pr-3 bg-white border border-gray-300 shadow-xs touch-manipulation transition-[color,box-shadow] duration-200 ease-out focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500 focus-within:outline-hidden dark:bg-gray-400/8 dark:border-gray-400/25;
+    @apply flex items-center gap-1.5 w-full pe-3 bg-white border border-gray-300 shadow-xs touch-manipulation transition-[color,box-shadow] duration-200 ease-out focus-within:border-primary-500 focus-within:ring-2 focus-within:ring-primary-500 focus-within:outline-hidden dark:bg-gray-400/8 dark:border-gray-400/25;
     border-radius: var(--pc-radius, 0.625rem);
   }
   .pc-combo-box__control:has(.pc-combo-box__input:disabled) {
@@ -2699,7 +2699,7 @@
   /* trigger variant: a select-like button; the search input lives in the
      panel (command-palette grammar) */
   .pc-combo-box__trigger {
-    @apply flex w-full items-center justify-between gap-2 bg-white border border-gray-300 px-3 py-2 text-left text-sm text-gray-900 shadow-xs transition-[color,box-shadow] duration-200 ease-out focus-visible:outline-hidden focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-400/8 dark:border-gray-400/25 dark:text-gray-100;
+    @apply flex w-full items-center justify-between gap-2 bg-white border border-gray-300 px-3 py-2 text-start text-sm text-gray-900 shadow-xs transition-[color,box-shadow] duration-200 ease-out focus-visible:outline-hidden focus-visible:border-primary-500 focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:bg-gray-400/8 dark:border-gray-400/25 dark:text-gray-100;
     border-radius: var(--pc-radius, 0.625rem);
   }
   .pc-combo-box__trigger[data-placeholder] .pc-combo-box__trigger-label {
@@ -2723,7 +2723,7 @@
   }
 
   .pc-combo-box__panel {
-    @apply absolute left-0 top-full z-30 mt-1 w-full bg-white shadow-lg border border-gray-200 dark:bg-gray-900 dark:border-gray-400/17;
+    @apply absolute start-0 top-full z-30 mt-1 w-full bg-white shadow-lg border border-gray-200 dark:bg-gray-900 dark:border-gray-400/17;
     border-radius: min(var(--pc-radius, 0.625rem), 1rem);
   }
   /* flipped: no room below the control and more room above - the hook
@@ -2741,7 +2741,7 @@
     /* touch-manipulation kills the double-tap-zoom gesture wait on options,
        so a tap selects immediately instead of iOS holding it to see if a
        second tap follows */
-    @apply relative flex w-full cursor-default items-center gap-2 px-2 py-1.5 text-left text-sm text-gray-700 outline-none select-none touch-manipulation dark:text-gray-200;
+    @apply relative flex w-full cursor-default items-center gap-2 px-2 py-1.5 text-start text-sm text-gray-700 outline-none select-none touch-manipulation dark:text-gray-200;
     /* Derived from the clamped panel like dropdown/command items - raw-token
        rounding pills options inside a clamped panel at large tokens. */
     border-radius: max(calc(min(var(--pc-radius, 0.625rem), 1rem) - 0.25rem), 0px);
@@ -2781,7 +2781,7 @@
   }
   /* the create row: an option-shaped, keyboard-reachable panel action */
   .pc-combo-box__create {
-    @apply relative flex w-full cursor-default items-center gap-2 border-t border-gray-200 px-2 py-1.5 text-left text-sm text-primary-600 outline-none select-none touch-manipulation dark:border-gray-400/25 dark:text-primary-400;
+    @apply relative flex w-full cursor-default items-center gap-2 border-t border-gray-200 px-2 py-1.5 text-start text-sm text-primary-600 outline-none select-none touch-manipulation dark:border-gray-400/25 dark:text-primary-400;
   }
   .pc-combo-box__create[data-highlighted] {
     @apply bg-gray-100 dark:bg-gray-400/15;
@@ -2816,13 +2816,13 @@
     @apply w-auto flex-1 min-w-24 py-1;
   }
   .pc-combo-box__chips {
-    @apply flex flex-wrap items-center gap-1 pl-1.5 max-w-full;
+    @apply flex flex-wrap items-center gap-1 ps-1.5 max-w-full;
   }
   .pc-combo-box__chips:empty {
     @apply hidden;
   }
   .pc-combo-box__chip {
-    @apply inline-flex max-w-full items-center gap-0.5 bg-gray-100 py-0.5 pl-1.5 pr-0.5 text-xs font-medium text-gray-700 dark:bg-gray-400/17 dark:text-gray-200;
+    @apply inline-flex max-w-full items-center gap-0.5 bg-gray-100 py-0.5 ps-1.5 pe-0.5 text-xs font-medium text-gray-700 dark:bg-gray-400/17 dark:text-gray-200;
     /* derived from the CONTROL's radius (not the panel clamp) so chips pill
        inside a pilled control at radius=full - the segmented-family curve */
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.375rem), 0px);
@@ -2854,13 +2854,13 @@
        flex row: trigger border + px-3 rail + the 20px chevron + 6px.
        The 1.25rem term IS the chevron's width - if the chevron resizes,
        this moves with it. */
-    right: calc(1px + 0.75rem + 1.25rem + 0.375rem);
+    inset-inline-end: calc(1px + 0.75rem + 1.25rem + 0.375rem);
   }
   .pc-combo-box[data-has-value] .pc-combo-box__trigger-clear {
     @apply inline-flex;
   }
   .pc-combo-box[data-has-value] .pc-combo-box__trigger--clearable .pc-combo-box__trigger-label {
-    @apply pr-6;
+    @apply pe-6;
   }
   /* Doubled selector + !important: icon sizing contract (see pagination previous chevron). */
   .pc-combo-box__clear-icon.pc-combo-box__clear-icon {
@@ -3066,7 +3066,7 @@
     @apply relative inline-flex shrink-0;
   }
   .pc-avatar__status {
-    @apply absolute right-0 bottom-0 block rounded-full ring-2 ring-white dark:ring-gray-950;
+    @apply absolute end-0 bottom-0 block rounded-full ring-2 ring-white dark:ring-gray-950;
   }
   .pc-avatar__status--online {
     @apply bg-success-500;
@@ -3189,17 +3189,17 @@
     @apply relative;
   }
   .pc-data-table__search-icon {
-    @apply pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500;
+    @apply pointer-events-none absolute start-2.5 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500;
   }
   /* Doubled selector + !important: icon sizing contract (see pagination chevrons). */
   .pc-data-table__search-icon.pc-data-table__search-icon {
     @apply w-4! h-4!;
   }
   .pc-data-table__search-input.pc-data-table__search-input {
-    @apply h-9 w-56 max-w-full py-0 pl-8 text-sm;
+    @apply h-9 w-56 max-w-full py-0 ps-8 text-sm;
   }
   .pc-data-table__reset {
-    @apply ml-auto;
+    @apply ms-auto;
   }
   .pc-data-table__page-size {
     @apply flex items-center gap-2;
@@ -3293,7 +3293,7 @@
     @apply w-4! h-4!;
   }
   .pc-data-table__select-col {
-    @apply w-px pr-0;
+    @apply w-px pe-0;
   }
   /* iOS Safari zooms the viewport when a focused field's text is under
      16px, which on a popover editor scrolls the field out of view. The
@@ -3571,7 +3571,7 @@
     @apply text-gray-600 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-400/17 dark:hover:text-gray-200;
   }
   .pc-pagination__item__previous {
-    @apply mr-1 inline-flex h-9 min-w-9 items-center justify-center px-2 text-gray-600 enabled:hover:bg-gray-100 enabled:hover:text-gray-900 disabled:opacity-40 dark:text-gray-400 enabled:dark:hover:bg-gray-400/17 enabled:dark:hover:text-gray-200 transition-colors duration-150;
+    @apply me-1 inline-flex h-9 min-w-9 items-center justify-center px-2 text-gray-600 enabled:hover:bg-gray-100 enabled:hover:text-gray-900 disabled:opacity-40 dark:text-gray-400 enabled:dark:hover:bg-gray-400/17 enabled:dark:hover:text-gray-200 transition-colors duration-150;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.125rem), 0px);
   }
   .pc-pagination__item__previous__chevron {
@@ -3594,7 +3594,7 @@
     @apply w-5! h-5!;
   }
   .pc-pagination__item__next {
-    @apply ml-1 inline-flex h-9 min-w-9 items-center justify-center px-2 text-gray-600 enabled:hover:bg-gray-100 enabled:hover:text-gray-900 disabled:opacity-40 dark:text-gray-400 enabled:dark:hover:bg-gray-400/17 enabled:dark:hover:text-gray-200 transition-colors duration-150;
+    @apply ms-1 inline-flex h-9 min-w-9 items-center justify-center px-2 text-gray-600 enabled:hover:bg-gray-100 enabled:hover:text-gray-900 disabled:opacity-40 dark:text-gray-400 enabled:dark:hover:bg-gray-400/17 enabled:dark:hover:text-gray-200 transition-colors duration-150;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.125rem), 0px);
   }
   .pc-pagination__item__next__chevron {
@@ -3710,7 +3710,7 @@
        - varying height by design, so 5 and 7 hang below 8 and 9 - for
        their uniform UI numerals instead (a no-op where unavailable).
        h-5 preserves the exact height the old line box + py-0.5 made. */
-    @apply whitespace-nowrap ml-2 h-5 px-2 inline-flex items-center justify-center leading-none lining-nums rounded-full text-xs font-normal;
+    @apply whitespace-nowrap ms-2 h-5 px-2 inline-flex items-center justify-center leading-none lining-nums rounded-full text-xs font-normal;
   }
 
   /* Tabs - Pill with number */
@@ -3822,7 +3822,7 @@
     @apply min-w-full overflow-clip table-auto;
   }
   .pc-table__th {
-    @apply px-6 py-3 text-sm font-semibold text-left text-gray-900 bg-gray-50 dark:bg-gray-400/8 dark:text-white;
+    @apply px-6 py-3 text-sm font-semibold text-start text-gray-900 bg-gray-50 dark:bg-gray-400/8 dark:text-white;
   }
   .pc-table__tfoot {
     @apply border-t border-gray-200 bg-gray-50 font-medium text-gray-900 dark:border-gray-400/17 dark:bg-gray-400/8 dark:text-gray-100;
@@ -3900,7 +3900,7 @@
   /* Accordion */
 
   .pc-accordion-item {
-    @apply flex w-full items-center justify-between border border-gray-200 bg-white p-4 text-left text-gray-900 transition-colors duration-200 hover:bg-gray-50 dark:border-gray-400/17 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-400/8;
+    @apply flex w-full items-center justify-between border border-gray-200 bg-white p-4 text-start text-gray-900 transition-colors duration-200 hover:bg-gray-50 dark:border-gray-400/17 dark:bg-gray-900 dark:text-gray-100 dark:hover:bg-gray-400/8;
   }
   .pc-accordion-item--first {
     border-start-start-radius: min(calc(var(--pc-radius, 0.625rem) * 1.2), 1.25rem);
@@ -3916,7 +3916,7 @@
     @apply h-4 w-4 translate-y-0.5 text-gray-400 dark:text-gray-500;
   }
   .pc-accordion-item__chevron {
-    @apply shrink-0 w-6 h-6 ml-3 text-gray-400 duration-300 fill-current dark:group-hover:text-gray-300 group-hover:text-gray-500;
+    @apply shrink-0 w-6 h-6 ms-3 text-gray-400 duration-300 fill-current dark:group-hover:text-gray-300 group-hover:text-gray-500;
   }
   .pc-accordion-item__content-container {
     @apply border border-gray-200 bg-white px-4 py-3.5 text-sm leading-relaxed text-gray-500 dark:border-gray-400/17 dark:bg-gray-900 dark:text-gray-400;
@@ -3929,7 +3929,7 @@
     @apply border-b border-gray-200 last:border-b-0 dark:border-gray-400/17;
   }
   .pc-accordion-item--row {
-    @apply flex w-full items-start justify-between gap-4 py-4 text-left text-sm font-medium text-gray-900 transition-all hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-100;
+    @apply flex w-full items-start justify-between gap-4 py-4 text-start text-sm font-medium text-gray-900 transition-all hover:underline focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-100;
   }
   .pc-accordion-item__content--row {
     @apply pb-4 text-sm leading-relaxed text-gray-500 dark:text-gray-400;
@@ -3976,7 +3976,7 @@
   }
 
   .pc-accordion-item__button--ghost {
-    @apply flex w-full items-start justify-between py-4 text-left text-gray-900 dark:text-gray-100;
+    @apply flex w-full items-start justify-between py-4 text-start text-gray-900 dark:text-gray-100;
   }
 
   .pc-accordion-item__minus,
@@ -3994,11 +3994,11 @@
   }
 
   .pc-accordion-item__icon-container--ghost {
-    @apply relative flex items-center ml-6 h-7;
+    @apply relative flex items-center ms-6 h-7;
   }
 
   .pc-accordion-item__content--ghost {
-    @apply pb-4 pr-12 text-sm leading-relaxed text-gray-500 dark:text-gray-400;
+    @apply pb-4 pe-12 text-sm leading-relaxed text-gray-500 dark:text-gray-400;
   }
 
   /* Marquee Container */
@@ -4349,7 +4349,7 @@
   /* Image Skeleton */
   .pc-skeleton--image {
     @apply animate-pulse;
-    @apply space-y-8 md:space-y-0 md:space-x-8 rtl:space-x-reverse md:flex md:items-center;
+    @apply space-y-8 md:space-y-0 md:space-x-8 md:flex md:items-center;
   }
 
   .pc-skeleton--image__image-placeholder {
@@ -4982,7 +4982,7 @@
 
   /* Content */
   .pc-stepper__content {
-    @apply flex flex-col w-full gap-1 text-left grow;
+    @apply flex flex-col w-full gap-1 text-start grow;
   }
 
   /* Title. Same weight and colour pair as a timeline entry's title. This rule
@@ -5074,26 +5074,26 @@
      inset is the circle's radius plus 6px of air. xs: 24/2 - 1, 12 + 6. */
   .pc-stepper--labels-bottom.pc-stepper--xs .pc-stepper__item:not(:first-child)::before {
     top: 11px;
-    left: calc(-50% + 18px);
-    right: calc(50% + 18px);
+    inset-inline-start: calc(-50% + 18px);
+    inset-inline-end: calc(50% + 18px);
   }
 
   .pc-stepper--labels-bottom.pc-stepper--sm .pc-stepper__item:not(:first-child)::before {
     top: 13px;
-    left: calc(-50% + 20px);
-    right: calc(50% + 20px);
+    inset-inline-start: calc(-50% + 20px);
+    inset-inline-end: calc(50% + 20px);
   }
 
   .pc-stepper--labels-bottom.pc-stepper--md .pc-stepper__item:not(:first-child)::before {
     top: 15px;
-    left: calc(-50% + 22px);
-    right: calc(50% + 22px);
+    inset-inline-start: calc(-50% + 22px);
+    inset-inline-end: calc(50% + 22px);
   }
 
   .pc-stepper--labels-bottom.pc-stepper--lg .pc-stepper__item:not(:first-child)::before {
     top: 19px;
-    left: calc(-50% + 26px);
-    right: calc(50% + 26px);
+    inset-inline-start: calc(-50% + 26px);
+    inset-inline-end: calc(50% + 26px);
   }
 
   /* Connector Wrapper */
@@ -5367,10 +5367,10 @@
     @apply absolute inset-y-0 z-10 w-1/2 cursor-pointer;
   }
   .pc-rating__half--start {
-    left: 0;
+    inset-inline-start: 0;
   }
   .pc-rating__half--end {
-    right: 0;
+    inset-inline-end: 0;
   }
   .pc-rating--star .pc-rating__fill .pc-rating__icon {
     fill: var(--pc-rating-active-color);
@@ -5457,7 +5457,7 @@
   }
 
   .pc-vertical-menu__menu-group__title {
-    @apply pl-3 mb-3 text-xs font-semibold leading-6 text-gray-400 uppercase;
+    @apply ps-3 mb-3 text-xs font-semibold leading-6 text-gray-400 uppercase;
   }
 
   .pc-vertical-menu-item__label {
@@ -5465,11 +5465,11 @@
   }
 
   .pc-vertical-menu-item__toggle-label {
-    @apply flex-1 text-left;
+    @apply flex-1 text-start;
   }
 
   .pc-vertical-menu-item__toggle-chevron__icon {
-    @apply ml-2 transition duration-200 transform;
+    @apply ms-2 transition duration-200 transform;
   }
   /* Doubled selector + !important: icon sizing contract (see pagination chevrons). */
   .pc-vertical-menu-item__toggle-chevron__icon.pc-vertical-menu-item__toggle-chevron__icon {
@@ -5481,7 +5481,7 @@
   }
 
   .pc-vertical-menu-item__submenu-wrapper {
-    @apply mt-1 ml-3 space-y-1;
+    @apply mt-1 ms-3 space-y-1;
   }
 
   .pc-vertical-menu-item__icon--active {
@@ -5616,7 +5616,7 @@
     @apply max-w-full flex-1;
   }
   .pc-chat__stream {
-    @apply block text-left;
+    @apply block text-start;
   }
   .pc-chat__stream-text {
     @apply inline whitespace-pre-wrap;
@@ -5646,7 +5646,7 @@
     animation-delay: 0.3s;
   }
   .pc-chat__caret {
-    @apply ml-0.5 inline-block h-4 w-1.5 align-middle;
+    @apply ms-0.5 inline-block h-4 w-1.5 align-middle;
     background-color: currentColor;
     opacity: 0.6;
     animation: pc-chat-blink 1s steps(2, start) infinite;
@@ -5700,10 +5700,10 @@
     @apply relative my-2 overflow-x-auto rounded-lg p-3 text-xs leading-relaxed;
   }
   .pc-chat__code-copy {
-    @apply absolute right-2 top-2 rounded bg-gray-100/10 px-2 py-0.5 text-[11px] text-white/80 hover:bg-white/20;
+    @apply absolute end-2 top-2 rounded bg-gray-100/10 px-2 py-0.5 text-[11px] text-white/80 hover:bg-white/20;
   }
   .pc-chat__markdown table {
-    @apply my-2 w-full border-collapse text-left;
+    @apply my-2 w-full border-collapse text-start;
   }
   .pc-chat__markdown th,
   .pc-chat__markdown td {
@@ -6066,7 +6066,7 @@
      width is clamped to the viewport and the panel scrolls if it is taller than
      the screen, so it is never clipped off the bottom on a phone. */
   .pc-nav-menu__panel {
-    @apply absolute left-0 top-full z-20 mt-3 max-h-[85vh] max-w-[calc(100vw-1rem)] overflow-x-hidden overflow-y-auto border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-400/17 dark:bg-gray-900 sm:max-h-none sm:overflow-hidden;
+    @apply absolute start-0 top-full z-20 mt-3 max-h-[85vh] max-w-[calc(100vw-1rem)] overflow-x-hidden overflow-y-auto border border-gray-200 bg-white p-4 shadow-lg dark:border-gray-400/17 dark:bg-gray-900 sm:max-h-none sm:overflow-hidden;
     border-radius: min(var(--pc-radius, 0.625rem), 1rem);
   }
 
@@ -6091,7 +6091,7 @@
   /* Anchor the panel to the trigger's end edge (opens leftward). Use for
      triggers near the right of the nav so the panel stays on screen. */
   .pc-nav-menu__panel--end {
-    @apply left-auto right-0;
+    @apply start-auto end-0;
   }
 
   /* Mega menu: spans the nearest positioned ancestor (give your header `relative`). */
@@ -6995,7 +6995,7 @@
 
   /* Typing Effect */
   .pc-typing-effect__cursor {
-    @apply ml-0.5 inline-block h-[1em] w-[2px] translate-y-[0.15em] bg-current;
+    @apply ms-0.5 inline-block h-[1em] w-[2px] translate-y-[0.15em] bg-current;
     animation: pc-cursor-blink 1s step-end infinite;
   }
 
@@ -7105,7 +7105,7 @@
 
   .pc-scheme-dropdown__menu {
     /* refines .pc-dropdown__menu-items-wrapper (w-56) and its placement
-       (left-0): same specificity, later in file - source order wins, no
+       (start-0): same specificity, later in file - source order wins, no
        bangs needed */
     @apply w-auto min-w-0 left-1/2 right-auto -translate-x-1/2;
   }
@@ -7131,7 +7131,7 @@
   }
 
   .pc-scheme-dropdown__item-label {
-    @apply pr-1;
+    @apply pe-1;
   }
 
   /* Social button + brand icon - the provider sign-in family. The button
@@ -7222,6 +7222,17 @@
     @apply text-xl leading-none;
   }
 
+  /* The dropdown's --left / --right classes are its end / start alignment and
+     follow the reading direction. This component only speaks placement, which
+     is physical, so its panel stays on the side the caller named. */
+  .pc-language-select .pc-dropdown__menu-items-wrapper-placement--left {
+    @apply left-auto right-0;
+  }
+
+  .pc-language-select .pc-dropdown__menu-items-wrapper-placement--right {
+    @apply left-0 right-auto;
+  }
+
   .pc-language-select__globe {
     @apply w-5 h-5 text-gray-500 dark:text-gray-400;
   }
@@ -7239,15 +7250,15 @@
   }
 
   .pc-language-select__item-flag {
-    @apply mr-2 text-lg leading-none;
+    @apply me-2 text-lg leading-none;
   }
 
   .pc-language-select__item-label {
-    @apply flex-1 text-left;
+    @apply flex-1 text-start;
   }
 
   .pc-language-select__check {
-    @apply w-4 h-4 ml-3 shrink-0 text-primary-600 dark:text-primary-400;
+    @apply w-4 h-4 ms-3 shrink-0 text-primary-600 dark:text-primary-400;
   }
 
   /* Toggle group - the scheme-segmented family generalised. Single select is
@@ -7908,7 +7919,7 @@
      can never show its own tooltip. It overlaps only the inert preview corner,
      so it steals no interaction. cursor-help signals there is more to read. */
   .pc-showcase__static {
-    @apply absolute inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium tracking-wide text-gray-500 uppercase border border-gray-200 rounded-md cursor-help top-2 right-2 bg-gray-50 dark:text-gray-400 dark:bg-gray-800/70 dark:border-gray-400/17;
+    @apply absolute inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-medium tracking-wide text-gray-500 uppercase border border-gray-200 rounded-md cursor-help top-2 end-2 bg-gray-50 dark:text-gray-400 dark:bg-gray-800/70 dark:border-gray-400/17;
   }
 
   /* Code block - the one code surface (Frame.code_block/1). Example panels,
@@ -7984,7 +7995,7 @@
   /* no header: the button sits in the corner, on the code's own surface so a
      long first line slides under it instead of through it */
   .pc-code__copy--floating {
-    @apply absolute top-2.5 right-2.5 z-[2];
+    @apply absolute top-2.5 end-2.5 z-[2];
     background-color: var(--pc-code-bg);
   }
 
@@ -8010,7 +8021,7 @@
   }
   /* wrapped lines would run under a corner copy button; keep them clear */
   .pc-code--wrap:has(.pc-code__copy--floating) .pc-code__pane pre {
-    @apply pr-12;
+    @apply pe-12;
   }
 
   /* Several files: one pane and one copy button per file, the checked tab
@@ -8139,7 +8150,7 @@
   }
 
   .pc-showcase-props__table {
-    @apply w-full text-sm text-left border-collapse;
+    @apply w-full text-sm text-start border-collapse;
   }
 
   .pc-showcase-props__table th {
@@ -8170,11 +8181,11 @@
   }
 
   .pc-showcase-props__req {
-    @apply ml-0.5 font-semibold text-red-500;
+    @apply ms-0.5 font-semibold text-red-500;
   }
 
   .pc-showcase-props__slot {
-    @apply ml-1 text-[10px] font-semibold tracking-wide uppercase text-gray-400;
+    @apply ms-1 text-[10px] font-semibold tracking-wide uppercase text-gray-400;
   }
 
   .pc-showcase-props__values {
@@ -8230,11 +8241,11 @@
   }
 
   .pc-carousel__button--overlay.pc-carousel__button--prev {
-    @apply left-2 md:left-4;
+    @apply start-2 md:start-4;
   }
 
   .pc-carousel__button--overlay.pc-carousel__button--next {
-    @apply right-2 md:right-4;
+    @apply end-2 md:end-4;
   }
 
   /* Below button styles - smaller, minimal */
@@ -8276,7 +8287,7 @@
   }
 
   .pc-carousel__slide {
-    @apply absolute top-0 left-0 w-full h-full transition-opacity duration-500 ease-in-out;
+    @apply absolute top-0 start-0 w-full h-full transition-opacity duration-500 ease-in-out;
     will-change: transform, opacity;
   }
 
@@ -8315,7 +8326,7 @@
   .pc-carousel[data-transition-type="slide"] .pc-carousel__slide {
     position: relative;
     top: auto;
-    left: auto;
+    inset-inline-start: auto;
     flex: 0 0 100%;
     scroll-snap-align: center;
     min-width: 100%;
@@ -8452,7 +8463,7 @@
   }
 
   .pc-carousel__link-indicator {
-    @apply absolute z-30 flex items-center justify-center w-10 h-10 top-4 right-4;
+    @apply absolute z-30 flex items-center justify-center w-10 h-10 top-4 end-4;
     @apply rounded-full shadow-lg bg-white/85 backdrop-blur-md ring-1 ring-black/10;
     @apply text-gray-800;
     @apply transition-all duration-300;
@@ -8501,7 +8512,7 @@
   }
 
   .pc-carousel-gradient-overlay-top {
-    @apply absolute top-0 left-0 right-0 pointer-events-none h-1/3 bg-gradient-to-b from-white to-white/0 dark:from-gray-950 dark:to-gray-950/0;
+    @apply absolute top-0 inset-x-0 pointer-events-none h-1/3 bg-gradient-to-b from-white to-white/0 dark:from-gray-950 dark:to-gray-950/0;
     z-index: 20;
   }
 
@@ -8562,7 +8573,7 @@
   }
 
   .pc-carousel-gradient-overlay-bottom {
-    @apply absolute bottom-0 left-0 right-0 pointer-events-none h-1/3 bg-gradient-to-t from-white to-white/0 dark:from-gray-950 dark:to-gray-950/0;
+    @apply absolute bottom-0 inset-x-0 pointer-events-none h-1/3 bg-gradient-to-t from-white to-white/0 dark:from-gray-950 dark:to-gray-950/0;
     z-index: 20;
   }
 
@@ -8723,7 +8734,7 @@
   }
 
   .pc-toast__progress {
-    @apply absolute bottom-0 left-0 right-0 h-0.5 origin-left bg-gray-300 dark:bg-gray-400/30;
+    @apply absolute bottom-0 inset-x-0 h-0.5 origin-left bg-gray-300 dark:bg-gray-400/30;
     animation: pc-toast-progress linear forwards;
   }
 
@@ -8908,7 +8919,7 @@
      it can never be half-faded and still clickable. On the way in it flips
      visible immediately after the delay, so the fade is seen. */
   .pc-hover-card__panel {
-    @apply absolute z-40 invisible w-max max-w-[min(24rem,calc(100vw-1rem))] bg-white p-4 text-left opacity-0 border border-gray-200 shadow-lg dark:bg-gray-900 dark:border-gray-400/17 group-hover/pc-hover-card:visible group-hover/pc-hover-card:opacity-100 group-focus-within/pc-hover-card:visible group-focus-within/pc-hover-card:opacity-100;
+    @apply absolute z-40 invisible w-max max-w-[min(24rem,calc(100vw-1rem))] bg-white p-4 text-start opacity-0 border border-gray-200 shadow-lg dark:bg-gray-900 dark:border-gray-400/17 group-hover/pc-hover-card:visible group-hover/pc-hover-card:opacity-100 group-focus-within/pc-hover-card:visible group-focus-within/pc-hover-card:opacity-100;
     border-radius: min(var(--pc-radius, 0.625rem), 1rem);
     transition-property: opacity, visibility;
     transition-duration: 150ms;
@@ -9091,7 +9102,7 @@
   }
 
   .pc-collapsible__trigger {
-    @apply flex w-full items-center justify-between gap-4 py-2 text-left text-sm font-medium text-gray-900 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-100;
+    @apply flex w-full items-center justify-between gap-4 py-2 text-start text-sm font-medium text-gray-900 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 disabled:cursor-not-allowed disabled:opacity-50 dark:text-gray-100;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.3125rem), 0.125rem);
   }
 
@@ -9371,7 +9382,7 @@
      5px connector sitting between 23px neighbours. min-height keeps a real
      segment under even the shortest entry the layout can produce. */
   .pc-timeline--vertical .pc-timeline__connector {
-    @apply w-0 min-h-3 flex-1 border-l-2 border-gray-200 dark:border-gray-400/25;
+    @apply w-0 min-h-3 flex-1 border-s-2 border-gray-200 dark:border-gray-400/25;
   }
 
   /* A dot is small, so it drops 6px to sit on the first line of text. Left
@@ -9460,11 +9471,11 @@
   }
 
   .pc-timeline--alternating .pc-timeline__item--start .pc-timeline__content {
-    @apply md:col-start-3 md:row-start-1 md:pl-4;
+    @apply md:col-start-3 md:row-start-1 md:ps-4;
   }
 
   .pc-timeline--alternating .pc-timeline__item--end .pc-timeline__content {
-    @apply md:col-start-1 md:row-start-1 md:pr-4 md:text-right;
+    @apply md:col-start-1 md:row-start-1 md:pe-4 md:text-end;
   }
 
   /* Compact: activity-feed density. Marker sizes hold so avatars stay
@@ -9522,7 +9533,7 @@
      in the other. Baseline alignment needs a group, so the content opts in
      too. */
   .pc-timeline--time-start .pc-timeline__item > .pc-timeline__time {
-    @apply col-start-2 row-start-1 sm:col-start-1 sm:self-baseline sm:text-right;
+    @apply col-start-2 row-start-1 sm:col-start-1 sm:self-baseline sm:text-end;
   }
 
   .pc-timeline--time-start .pc-timeline__item > .pc-timeline__content {
@@ -9611,10 +9622,10 @@
     @apply gap-1 p-0.5;
   }
   .pc-number-field .pc-input-group__addon--leading:has(.pc-number-field__button) {
-    @apply pl-0.5;
+    @apply ps-0.5;
   }
   .pc-number-field .pc-input-group__addon--trailing:has(.pc-number-field__button) {
-    @apply pr-0.5;
+    @apply pe-0.5;
   }
 
   .pc-number-field__button {
@@ -9840,7 +9851,7 @@
   /* The rail the bar slides along. Only the bar variant draws it - with
      indicator="none" the active state is carried by the link alone. */
   .pc-scrollspy--bar .pc-scrollspy__list {
-    @apply border-l border-gray-200 dark:border-gray-800;
+    @apply border-s border-gray-200 dark:border-gray-800;
   }
 
   .pc-scrollspy__sublist {
@@ -9848,13 +9859,13 @@
   }
 
   .pc-scrollspy-link {
-    @apply block py-1.5 pl-4 pr-2 text-gray-500 transition-colors dark:text-gray-400;
+    @apply block py-1.5 ps-4 pe-2 text-gray-500 transition-colors dark:text-gray-400;
     @apply hover:text-gray-900 dark:hover:text-white;
     @apply focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 focus-visible:rounded-sm;
   }
 
   .pc-scrollspy-link--nested {
-    @apply pl-8 text-[0.8125rem];
+    @apply ps-8 text-[0.8125rem];
   }
 
   .pc-scrollspy-link--active {
@@ -9868,7 +9879,7 @@
   /* Positioned by the hook (transform + height); the glide is CSS so the
      hook never owns timing. Hidden until it has a link to sit against. */
   .pc-scrollspy__indicator {
-    @apply absolute left-0 top-0 w-0.5 bg-primary-600 dark:bg-primary-300;
+    @apply absolute start-0 top-0 w-0.5 bg-primary-600 dark:bg-primary-300;
     transition:
       transform 200ms ease,
       height 200ms ease;
@@ -9960,7 +9971,7 @@
      doing the highlighting: roving tabindex means the focused item IS
      the active item, so hover and focus-visible share one surface. */
   .pc-context-menu__item {
-    @apply flex items-center self-start justify-start w-full gap-2 px-3 py-2 text-sm text-left text-gray-700 cursor-default transition-colors duration-150 ease-out hover:bg-gray-100 focus:outline-hidden focus-visible:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-400/17 dark:focus-visible:bg-gray-400/17;
+    @apply flex items-center self-start justify-start w-full gap-2 px-3 py-2 text-sm text-start text-gray-700 cursor-default transition-colors duration-150 ease-out hover:bg-gray-100 focus:outline-hidden focus-visible:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-400/17 dark:focus-visible:bg-gray-400/17;
     border-radius: max(calc(min(var(--pc-radius, 0.625rem), 1rem) - 0.25rem), 0px);
   }
 
@@ -9978,9 +9989,9 @@
     @apply text-danger-700/40 hover:bg-transparent hover:text-danger-700/40 dark:text-danger-300/40 dark:hover:bg-transparent;
   }
 
-  /* ml-auto is what right-aligns the hint; the item's gap does the rest */
+  /* ms-auto is what puts the hint at the end of the row; the item's gap does the rest */
   .pc-context-menu__kbd {
-    @apply ml-auto pl-3 text-xs tracking-widest text-gray-400 tabular-nums dark:text-gray-500;
+    @apply ms-auto ps-3 text-xs tracking-widest text-gray-400 tabular-nums dark:text-gray-500;
   }
 
   .pc-context-menu__label {
@@ -10495,6 +10506,11 @@
     --pc-slider-anchor: calc(
       var(--pc-slider-at, 0) * (100% - var(--pc-slider-thumb)) + var(--pc-slider-thumb) / 2
     );
+    /* Pulls a layer that starts at the anchor back by half its own width.
+       translateX is physical and the anchor is not, so the sign turns round
+       with the reading direction. */
+    --pc-slider-centre: -50%;
+    @apply rtl:[--pc-slider-centre:50%];
   }
 
   /* Single fills from the start to the thumb; dual spans between the thumbs. */
@@ -10502,8 +10518,8 @@
     @apply absolute rounded-full bg-primary-500;
     --pc-slider-at: var(--pc-slider-frac, 0);
     height: var(--pc-slider-track);
-    left: 0;
-    right: calc(100% - var(--pc-slider-anchor));
+    inset-inline-start: 0;
+    inset-inline-end: calc(100% - var(--pc-slider-anchor));
   }
 
   /* Two anchors on one element, so this pair is spelled out rather than routed
@@ -10515,8 +10531,8 @@
     --pc-slider-anchor-max: calc(
       var(--pc-slider-frac-max, 1) * (100% - var(--pc-slider-thumb)) + var(--pc-slider-thumb) / 2
     );
-    left: var(--pc-slider-anchor-min);
-    right: calc(100% - var(--pc-slider-anchor-max));
+    inset-inline-start: var(--pc-slider-anchor-min);
+    inset-inline-end: calc(100% - var(--pc-slider-anchor-max));
   }
 
   /* Ticks sit above the fill so a mark inside the filled span can invert. */
@@ -10527,10 +10543,10 @@
 
   .pc-slider__mark {
     @apply absolute top-1/2 rounded-full;
-    left: var(--pc-slider-anchor);
+    inset-inline-start: var(--pc-slider-anchor);
     width: 0.25rem;
     height: 0.25rem;
-    transform: translate(-50%, -50%);
+    transform: translate(var(--pc-slider-centre), -50%);
     background-color: color-mix(in oklab, var(--color-gray-500) 55%, transparent);
   }
 
@@ -10554,8 +10570,8 @@
 
   .pc-slider__mark-label {
     @apply absolute text-xs text-gray-500 whitespace-nowrap dark:text-gray-400 tabular-nums;
-    left: var(--pc-slider-anchor);
-    transform: translateX(-50%);
+    inset-inline-start: var(--pc-slider-anchor);
+    transform: translateX(var(--pc-slider-centre));
   }
 
   /* The native input: its own track and thumb are painted out, everything
@@ -10656,8 +10672,8 @@
      element itself. */
   .pc-slider__tooltip {
     @apply absolute bottom-full z-10 mb-2 px-1.5 py-0.5 text-xs font-medium text-white pointer-events-none opacity-0 bg-gray-900 tabular-nums whitespace-nowrap transition-opacity duration-150 ease-out dark:bg-gray-700;
-    left: var(--pc-slider-anchor);
-    transform: translateX(-50%);
+    inset-inline-start: var(--pc-slider-anchor);
+    transform: translateX(var(--pc-slider-centre));
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.375rem), 0.125rem);
   }
 
@@ -10723,7 +10739,6 @@
   }
 
   .pc-slider--vertical .pc-slider__fill {
-    @apply right-auto;
     bottom: 0;
     top: calc(100% - var(--pc-slider-anchor));
   }
@@ -10739,16 +10754,16 @@
   }
 
   .pc-slider--vertical .pc-slider__mark {
-    @apply top-auto left-1/2;
+    @apply top-auto right-auto left-1/2;
     bottom: var(--pc-slider-anchor);
     transform: translate(-50%, 50%);
   }
 
   /* Vertical mark labels run beside the track rather than under it. Still
      inside the track wrapper, so inset-y-0 is exactly the track's travel and
-     left-full is its edge - no reaching past the header row for a centre. */
+     start-full is its edge - no reaching past the header row for a centre. */
   .pc-slider--vertical .pc-slider__mark-labels {
-    @apply inset-x-auto inset-y-0 left-full h-auto mt-0 ml-2;
+    @apply inset-x-auto inset-y-0 start-full h-auto mt-0 ms-2;
   }
 
   .pc-slider--vertical.pc-slider--mark-labels .pc-slider__track-wrapper {
@@ -10756,13 +10771,13 @@
   }
 
   .pc-slider--vertical .pc-slider__mark-label {
-    @apply left-0;
+    @apply start-0;
     bottom: var(--pc-slider-anchor);
     transform: translateY(50%);
   }
 
   .pc-slider--vertical .pc-slider__tooltip {
-    @apply bottom-auto left-full mb-0 ml-2;
+    @apply bottom-auto start-full mb-0 ms-2;
     top: calc(100% - var(--pc-slider-anchor));
     transform: translateY(-50%);
   }
@@ -10792,8 +10807,8 @@
      the sheet is anchored to the bottom edge, so its bottom corners sit
      off-screen and rounding them would just expose a sliver of overlay. */
   .pc-slideover__box--drawer {
-    border-top-left-radius: min(calc(var(--pc-radius, 0.625rem) * 1.2), 20px);
-    border-top-right-radius: min(calc(var(--pc-radius, 0.625rem) * 1.2), 20px);
+    border-start-start-radius: min(calc(var(--pc-radius, 0.625rem) * 1.2), 20px);
+    border-start-end-radius: min(calc(var(--pc-radius, 0.625rem) * 1.2), 20px);
     max-height: 92dvh;
     /* the sheet is the drag surface and its body is the scroller; letting the
        sheet itself scroll would put a second scroller under the finger */
@@ -11170,7 +11185,7 @@
   }
 
   .pc-file-upload--gallery .pc-file-upload__cancel {
-    @apply absolute w-6 h-6 text-white top-1 right-1 bg-gray-900/70;
+    @apply absolute w-6 h-6 text-white top-1 end-1 bg-gray-900/70;
     @apply hover:text-white hover:bg-gray-900/90 dark:text-white dark:hover:text-white;
   }
 
@@ -11207,7 +11222,7 @@
     border-radius: min(var(--pc-radius, 0.625rem), 1rem);
   }
   .pc-filters__chip-body {
-    @apply flex min-w-0 items-center gap-1.5 py-1 pl-2.5 pr-1 text-left transition-colors duration-150 hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-gray-400/10;
+    @apply flex min-w-0 items-center gap-1.5 py-1 ps-2.5 pe-1 text-start transition-colors duration-150 hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-gray-400/10;
     border-start-start-radius: inherit;
     border-end-start-radius: inherit;
   }
@@ -11222,14 +11237,14 @@
     max-width: 12rem;
   }
   .pc-filters__chip-remove {
-    @apply mr-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-gray-400/10 dark:hover:text-gray-300;
+    @apply me-1 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-gray-400 transition-colors duration-150 hover:bg-gray-100 hover:text-gray-600 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-gray-400/10 dark:hover:text-gray-300;
   }
   /* Doubled selector + !important: icon sizing contract (see pagination chevrons). */
   .pc-filters__chip-remove-icon.pc-filters__chip-remove-icon {
     @apply w-4! h-4!;
   }
   .pc-filters__add-icon.pc-filters__add-icon {
-    @apply w-4! h-4! -ml-0.5;
+    @apply w-4! h-4! -ms-0.5;
   }
   .pc-filters__panel,
   .pc-filters__editor {
@@ -11245,7 +11260,7 @@
     @apply hidden;
   }
   .pc-filters__field {
-    @apply flex w-full items-center rounded-md px-2 py-1.5 text-left text-sm text-gray-700 transition-colors duration-150 hover:bg-gray-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-200 dark:hover:bg-gray-400/10;
+    @apply flex w-full items-center rounded-md px-2 py-1.5 text-start text-sm text-gray-700 transition-colors duration-150 hover:bg-gray-100 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:text-gray-200 dark:hover:bg-gray-400/10;
   }
   .pc-filters__none {
     @apply px-2 py-1.5 text-sm text-gray-500 dark:text-gray-400;
@@ -11526,7 +11541,7 @@
   }
 
   .pc-sortable__handle {
-    @apply flex shrink-0 items-center justify-center -ml-1 p-1 cursor-grab text-gray-400 transition-colors;
+    @apply flex shrink-0 items-center justify-center -ms-1 p-1 cursor-grab text-gray-400 transition-colors;
     @apply hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300;
     @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     /* the grip is the one surface that trades page scroll for dragging */
@@ -11797,7 +11812,7 @@
   }
 
   .pc-date-picker__input {
-    @apply pr-10;
+    @apply pe-10;
   }
 
   /* Trailing adornment contract - an input carrying a clear PLUS a second
@@ -11834,16 +11849,16 @@
   /* the toggle is the primary target, so its strip runs out to the field's
      right edge too - the 8px inset would otherwise be dead pixels */
   .pc-date-picker__toggle::before {
-    @apply -right-2;
+    @apply -end-2;
   }
 
   .pc-date-picker__toggle {
-    @apply right-2;
+    @apply end-2;
   }
 
   /* 8px inset + the toggle's 24px box + the 6px gap */
   .pc-date-picker__clear {
-    @apply right-9.5;
+    @apply end-9.5;
   }
 
   /* the hook drives the clear's visibility from the field's actual state
@@ -11858,7 +11873,7 @@
      scoped to a VISIBLE clear, or an empty field pads for a button that
      is not there */
   .pc-date-picker__control:has(.pc-date-picker__clear:not([hidden])) .pc-date-picker__input {
-    @apply pr-16;
+    @apply pe-16;
   }
 
   /* Doubled selector + !important: icon sizing contract (see pagination
@@ -11870,9 +11885,9 @@
 
   /* Clamped to the viewport the way pc-popover__panel is, just wider: two month
      panes side by side are about 34rem, and an unclamped w-max panel anchored
-     at left-0 walks straight off a phone. */
+     at start-0 walks straight off a phone. */
   .pc-date-picker__panel {
-    @apply absolute left-0 z-40 mt-2 p-3 bg-white border border-gray-200 shadow-lg w-max origin-top-left;
+    @apply absolute start-0 z-40 mt-2 p-3 bg-white border border-gray-200 shadow-lg w-max origin-top-left;
     @apply max-w-[min(38rem,calc(100vw-1rem))] overflow-x-auto;
     @apply dark:bg-gray-900 dark:border-gray-400/17;
     border-radius: min(var(--pc-radius, 0.625rem), 1rem);
@@ -12002,7 +12017,7 @@
      the surface tone so the overlap reads as a stack instead of a smear.
      mt-0 undoes the row-alignment nudge the favicon carries in source rows. */
   .pc-chat__sources-favicons > * + * {
-    @apply -ml-1.5;
+    @apply -ms-1.5;
   }
 
   /* Opaque fills here, unlike the favicon's usual dark alpha wash: stacked
@@ -12196,7 +12211,7 @@
   }
 
   .pc-chat__attachment-remove {
-    @apply absolute -right-1.5 -top-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100;
+    @apply absolute -end-1.5 -top-1.5 z-10 flex h-5 w-5 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-500 shadow-sm transition-colors hover:bg-gray-100 hover:text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100;
   }
 
   .pc-chat__attachment-remove:focus-visible {
@@ -12389,7 +12404,7 @@
   }
 
   .pc-sidebar-group__toggle {
-    @apply flex items-center w-full gap-1 text-left cursor-pointer;
+    @apply flex items-center w-full gap-1 text-start cursor-pointer;
     @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
     border-radius: max(calc(var(--pc-radius, 0.625rem) - 0.25rem), 0.25rem);
   }
@@ -12399,7 +12414,7 @@
   }
 
   .pc-sidebar-group__chevron {
-    @apply flex-none w-3.5 h-3.5 mr-2 text-gray-400;
+    @apply flex-none w-3.5 h-3.5 me-2 text-gray-400;
     transition: rotate 150ms ease;
   }
 
@@ -12422,7 +12437,7 @@
   }
 
   .pc-sidebar-item {
-    @apply flex items-center w-full gap-2.5 px-2 py-2 text-sm font-medium text-left cursor-pointer;
+    @apply flex items-center w-full gap-2.5 px-2 py-2 text-sm font-medium text-start cursor-pointer;
     @apply text-gray-700 hover:bg-gray-200/70 hover:text-gray-900;
     @apply dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-50;
     @apply focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500;
@@ -12461,7 +12476,7 @@
   }
 
   .pc-sidebar-item__sub {
-    @apply flex flex-col gap-0.5 pl-4 ml-4 border-l border-gray-200 dark:border-gray-800;
+    @apply flex flex-col gap-0.5 ps-4 ms-4 border-s border-gray-200 dark:border-gray-800;
   }
 
   .pc-sidebar-item__sub[data-open="false"] {

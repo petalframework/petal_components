@@ -69,7 +69,7 @@ defmodule PetalComponents.Showcase.Kbd do
 
   example :menu_item, "Trailing shortcut on a menu item",
     description:
-      "The shortcut sits at the end of the row on ml-auto. This is the pattern the dropdown examples already use by hand; the component gives you the symbol map for free." do
+      "The shortcut sits at the end of the row on ms-auto. This is the pattern the dropdown examples already use by hand; the component gives you the symbol map for free." do
     ~H"""
     <div class="max-w-xs rounded-xl border border-gray-200 p-1.5 dark:border-gray-800">
       <button
@@ -77,21 +77,21 @@ defmodule PetalComponents.Showcase.Kbd do
         class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
       >
         <.icon name="hero-pencil-square" class="h-4 w-4 text-gray-400" /> Rename
-        <.kbd keys={["cmd", "E"]} size="sm" class="ml-auto" />
+        <.kbd keys={["cmd", "E"]} size="sm" class="ms-auto" />
       </button>
       <button
         type="button"
         class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-gray-800"
       >
         <.icon name="hero-document-duplicate" class="h-4 w-4 text-gray-400" /> Duplicate
-        <.kbd keys={["cmd", "D"]} size="sm" class="ml-auto" />
+        <.kbd keys={["cmd", "D"]} size="sm" class="ms-auto" />
       </button>
       <button
         type="button"
         class="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-danger-600 hover:bg-danger-50 dark:text-danger-400 dark:hover:bg-danger-500/10"
       >
         <.icon name="hero-trash" class="h-4 w-4" /> Delete
-        <.kbd keys={["cmd", "backspace"]} size="sm" class="ml-auto" />
+        <.kbd keys={["cmd", "backspace"]} size="sm" class="ms-auto" />
       </button>
     </div>
     """

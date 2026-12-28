@@ -18,7 +18,7 @@ defmodule PetalComponents.Showcase.AlertDialog do
     >
       <:trigger>
         <.button color="gray" variant="outline">
-          <.icon name="hero-arrow-left" class="w-4 h-4 mr-1" /> Back to posts
+          <.icon name="hero-arrow-left" class="w-4 h-4 me-1" /> Back to posts
         </.button>
       </:trigger>
     </.alert_dialog>
@@ -76,10 +76,10 @@ defmodule PetalComponents.Showcase.AlertDialog do
     >
       <:trigger>
         <.button color="danger" variant="outline">
-          <.icon name="hero-trash" class="w-4 h-4 mr-1" /> Delete selected
+          <.icon name="hero-trash" class="w-4 h-4 me-1" /> Delete selected
         </.button>
       </:trigger>
-      <ul class="pl-4 mt-1 space-y-1 list-disc marker:text-gray-400">
+      <ul class="ps-4 mt-1 space-y-1 list-disc marker:text-gray-400">
         <li>INV-2041 through INV-2054</li>
         <li>3 are already marked paid</li>
         <li>Total value $18,420.00</li>

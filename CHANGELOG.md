@@ -1,5 +1,32 @@
 # Changelog
 
+### Unreleased
+
+No change on a left-to-right page.
+
+#### Changed
+
+- **Components mirror on a `dir="rtl"` page.** Margins, padding, borders,
+  corner radii, offsets and text alignment in `default.css`, the component
+  modules and the showcase examples are logical now (`ms-*`, `pe-*`,
+  `start-*`, `text-start`, `border-s`), so they follow the page's reading
+  direction. `align="start"` and `"end"` on `dropdown` and
+  `navigation_menu` mean the reading start and end. Attrs whose values name
+  a side keep it: `placement` on `tooltip`, `popover`, `hover_card` and
+  `language_select`, `side` on `dropdown` and `sidebar`, `origin` on
+  `slide_over`, `position` on `toast` and `align` on `data_table` columns.
+  Still to come: the switch thumb, directional icons, slide-over motion and
+  the hooks' arrow keys and drag. (#710)
+
+#### Fixed
+
+- **The slider's fill, marks and value bubble sit with the thumb on a
+  `dir="rtl"` page.** The browser runs a range from the right there, and
+  they were measured from the left. (#710)
+- **The image skeleton keeps its gap between the image and the lines on a
+  `dir="rtl"` page.** `rtl:space-x-reverse` moved it to the outer edge.
+  (#710)
+
 ### 4.19.0 - 2026-12-04
 
 No component's attrs or slots change in this release. These are the
