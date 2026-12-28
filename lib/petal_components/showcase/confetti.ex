@@ -11,7 +11,7 @@ defmodule PetalComponents.Showcase.Confetti do
     <div class="flex flex-col items-center gap-4">
       <.confetti id="showcase-confetti" />
       <.button phx-click={JS.dispatch("pc:confetti", to: "#showcase-confetti")}>
-        <.icon name="hero-sparkles" class="w-4 h-4 mr-1.5" /> Celebrate
+        <.icon name="hero-sparkles" class="w-4 h-4 me-1.5" /> Celebrate
       </.button>
     </div>
     """

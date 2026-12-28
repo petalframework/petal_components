@@ -446,8 +446,8 @@ defmodule PetalComponents.Carousel do
   defp slide_content(assigns) do
     content_position_class =
       case Map.get(assigns, :slide)[:content_position] do
-        "start" -> "items-start justify-start text-left"
-        "end" -> "items-end justify-end text-right"
+        "start" -> "items-start justify-start text-start"
+        "end" -> "items-end justify-end text-end"
         "center" -> "items-center justify-center text-center"
         # Default to center
         _ -> "items-center justify-center text-center"

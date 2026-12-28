@@ -10,8 +10,9 @@ defmodule PetalComponents.Dropdown do
   it belongs to - the account panel a sidebar pushes out into the content area.
   `align` is how the panel lines up along the other axis: `"start"` puts the
   leading edges flush, `"end"` the trailing ones. Above or below that reads
-  horizontally (start grows the panel rightward, end grows it leftward); beside,
-  it reads vertically (start aligns the tops, end aligns the bottoms).
+  horizontally (start grows the panel rightward, end grows it leftward, and the
+  other way round on a `dir="rtl"` page); beside, it reads vertically (start
+  aligns the tops, end aligns the bottoms).
 
   Leave `side` out and the panel opens downward and measures on every open,
   flipping upward when the viewport leaves no room below it. Name a side and
@@ -218,7 +219,7 @@ defmodule PetalComponents.Dropdown do
 
       <.dropdown_menu_row>
         <span>Theme</span>
-        <.color_scheme_switch id="menu-scheme" variant="segmented" class="ml-auto" />
+        <.color_scheme_switch id="menu-scheme" variant="segmented" class="ms-auto" />
       </.dropdown_menu_row>
 
   ## The ARIA call

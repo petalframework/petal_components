@@ -26,7 +26,7 @@ defmodule PetalComponents.Showcase.ButtonGroup do
       <.dropdown
         placement="left"
         menu_items_wrapper_class="w-72"
-        trigger_class="pc-button pc-button--gray-outline pc-button--icon rounded-l-none border-l-0"
+        trigger_class="pc-button pc-button--gray-outline pc-button--icon rounded-s-none border-s-0"
       >
         <:trigger_element>
           <.icon name="hero-chevron-down" class="w-4 h-4" />

@@ -18,7 +18,7 @@ defmodule PetalComponents.Showcase.Sidebar do
           <:header>
             <.icon name="hero-cube" class="w-5 h-5 shrink-0 text-primary-500" />
             <span class="pc-sidebar__brand">Acme Inc</span>
-            <.sidebar_trigger for="sb-shell" class="ml-auto" />
+            <.sidebar_trigger for="sb-shell" class="ms-auto" />
           </:header>
 
           <.sidebar_group label="Workspace">
@@ -137,7 +137,7 @@ defmodule PetalComponents.Showcase.Sidebar do
         <.sidebar_nav id="sb-inspector" label="Inspector" side="right" collapsible="offcanvas">
           <:header>
             <span class="pc-sidebar__brand">Properties</span>
-            <.sidebar_trigger for="sb-inspector" class="ml-auto" label="Hide inspector" />
+            <.sidebar_trigger for="sb-inspector" class="ms-auto" label="Hide inspector" />
           </:header>
 
           <.sidebar_group label="Layer">

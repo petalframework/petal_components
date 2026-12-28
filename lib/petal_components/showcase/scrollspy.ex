@@ -18,7 +18,7 @@ defmodule PetalComponents.Showcase.Scrollspy do
           %{label: "Upgrading", target: "ss-upgrading"}
         ]}
       />
-      <div class="flex-1 h-64 pr-2 overflow-y-auto">
+      <div class="flex-1 h-64 pe-2 overflow-y-auto">
         <section id="ss-install" class="pb-24">
           <h2 class="text-base font-semibold">Install</h2>
           <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
@@ -73,7 +73,7 @@ defmodule PetalComponents.Showcase.Scrollspy do
           %{label: "Deploying", target: "ssn-deploy"}
         ]}
       />
-      <div class="flex-1 h-64 pr-2 overflow-y-auto">
+      <div class="flex-1 h-64 pe-2 overflow-y-auto">
         <section id="ssn-start" class="pb-24">
           <h2 class="text-base font-semibold">Getting started</h2>
           <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">
@@ -143,7 +143,7 @@ defmodule PetalComponents.Showcase.Scrollspy do
           Third
         </a>
       </nav>
-      <div class="flex-1 h-56 pr-2 overflow-y-auto">
+      <div class="flex-1 h-56 pe-2 overflow-y-auto">
         <section id="ssb-one" class="pb-24">
           <h2 class="text-base font-semibold">First</h2>
           <p class="mt-2 text-sm text-gray-500 dark:text-gray-400">

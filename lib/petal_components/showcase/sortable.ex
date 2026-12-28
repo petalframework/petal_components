@@ -28,7 +28,7 @@ defmodule PetalComponents.Showcase.Sortable do
       </:item>
       <:item id="invoices" label="Send the invoices" disabled>
         <span>Send the invoices</span>
-        <span class="ml-auto text-xs text-gray-500 dark:text-gray-400">locked</span>
+        <span class="ms-auto text-xs text-gray-500 dark:text-gray-400">locked</span>
       </:item>
     </.sortable>
     """

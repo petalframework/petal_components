@@ -73,6 +73,184 @@ defmodule PetalComponents.CssAssetsTest do
            "listed as outside the layer, but not there: #{inspect(@outside_the_layer -- outside)}"
   end
 
+  # Right-to-left pages. A logical utility (ms-*, pe-*, start-*, text-end,
+  # border-s) follows the page's `dir`; a physical one (ml-*, pr-*, left-*,
+  # text-right, border-l) does not, so one of those in default.css is a part
+  # that stays behind when the rest of its component mirrors (issue #710).
+  #
+  # Centring is the exception that needs no entry: `left-1/2` against
+  # `-translate-x-1/2` is the middle in both directions, and converting it is
+  # what breaks it. `right-auto` beside it clears a logical offset the base
+  # rule set.
+  #
+  # Everything else that is physical on purpose is listed here with the
+  # reason, and the test fails on any other, in either direction.
+  @physical_on_purpose [
+    # The attr's value names a side of the screen, so the rule does too.
+    {"placement on tooltip",
+     [
+       ".pc-tooltip__content--left",
+       ".pc-tooltip__content--right",
+       ".pc-tooltip__arrow--left",
+       ".pc-tooltip__arrow--right"
+     ]},
+    {"placement on popover",
+     [
+       ".pc-popover__panel--top-start",
+       ".pc-popover__panel--top-end",
+       ".pc-popover__panel--bottom-start",
+       ".pc-popover__panel--bottom-end",
+       ".pc-popover__panel--left",
+       ".pc-popover__panel--left-start",
+       ".pc-popover__panel--left-end",
+       ".pc-popover__panel--right",
+       ".pc-popover__panel--right-start",
+       ".pc-popover__panel--right-end"
+     ]},
+    {"placement on hover_card",
+     ~w(
+       .pc-hover-card__panel--top-start
+       .pc-hover-card__panel--top-end
+       .pc-hover-card__panel--bottom-start
+       .pc-hover-card__panel--bottom-end
+       .pc-hover-card__panel--left
+       .pc-hover-card__panel--left-start
+       .pc-hover-card__panel--left-end
+       .pc-hover-card__panel--right
+       .pc-hover-card__panel--right-start
+       .pc-hover-card__panel--right-end
+     ) ++
+       [
+         ".pc-hover-card__panel--left::before, .pc-hover-card__panel--left-start::before, " <>
+           ".pc-hover-card__panel--left-end::before",
+         ".pc-hover-card__panel--right::before, .pc-hover-card__panel--right-start::before, " <>
+           ".pc-hover-card__panel--right-end::before"
+       ]},
+    {"placement on language_select",
+     [
+       ".pc-language-select .pc-dropdown__menu-items-wrapper-placement--left",
+       ".pc-language-select .pc-dropdown__menu-items-wrapper-placement--right"
+     ]},
+    {"side on dropdown",
+     [
+       ".pc-dropdown__menu-items-wrapper-side--left",
+       ".pc-dropdown__menu-items-wrapper-side--right"
+     ]},
+    {"side on sidebar",
+     [
+       ~s(.pc-sidebar[data-side="left"] .pc-sidebar__panel),
+       ~s(.pc-sidebar[data-side="right"] .pc-sidebar__panel),
+       ~s|.pc-sidebar:not([data-collapsible="none"])[data-side="left"] .pc-sidebar__panel|,
+       ~s|.pc-sidebar:not([data-collapsible="none"])[data-side="right"] .pc-sidebar__panel|
+     ]},
+    {"position on toast",
+     [
+       ".pc-toast-group--top-left",
+       ".pc-toast-group--top-right",
+       ".pc-toast-group--bottom-left",
+       ".pc-toast-group--bottom-right"
+     ]},
+    {"align on data_table columns", ~w(.pc-data-table__cell--right)},
+    {"the carousel's left and right gradients, one on each edge",
+     ~w(.pc-carousel-gradient-overlay-left .pc-carousel-gradient-overlay-right)},
+    # The forms plugin paints a select's chevron with `background-position:
+    # right`, and the padding has to be on the chevron's side.
+    {"room for a select's chevron",
+     [
+       ".pc-select",
+       ".pc-input-group__addon > select",
+       ".pc-data-table__page-size-select.pc-data-table__page-size-select"
+     ]},
+    # The checked thumb travels on translate-x, which is physical. Anchor and
+    # travel have to turn round together.
+    {"the switch thumb's resting edge", ~w(.pc-switch__fake-input-bg)}
+  ]
+
+  @physical_utility ~r/^(?:\S*:)?-?(?:(?:ml|mr|pl|pr|left|right|scroll-ml|scroll-mr|scroll-pl|scroll-pr)-.+|(?:border-l|border-r|rounded-l|rounded-r|rounded-tl|rounded-tr|rounded-bl|rounded-br)(?:-.+)?|(?:text|float|clear)-(?:left|right))$/
+  @physical_property ~r/^(?:(?:margin-|padding-|scroll-margin-|scroll-padding-)?(?:left|right)|border-(?:left|right)(?:-(?:width|style|color))?|border-(?:top|bottom)-(?:left|right)-radius|(?:text-align|float|clear):\s*(?:left|right)\b.*)$/
+
+  test "default.css uses logical utilities, except where a side is meant" do
+    css = File.read!(Path.join(@app_root, "assets/default.css"))
+    {:ok, %{statements: statements}} = PetalComponents.Check.Css.parse(css)
+
+    physical =
+      for st <- statements,
+          found = physical_parts(st.text),
+          found != [],
+          selector =
+            st
+            |> PetalComponents.Check.Css.selectors()
+            |> Enum.join(" ")
+            |> String.replace(~r/\s+/, " ")
+            |> String.trim(),
+          do: {selector, st.line, found}
+
+    listed = for {_reason, selectors} <- @physical_on_purpose, selector <- selectors, do: selector
+    unlisted = Enum.reject(physical, fn {selector, _, _} -> selector in listed end)
+
+    assert unlisted == [],
+           "physical utilities in assets/default.css. Use the logical one (ms-/me-, ps-/pe-, " <>
+             "start-/end-, text-start/text-end, border-s/border-e, rounded-s/rounded-e, " <>
+             "inset-inline-start/-end) so the part mirrors on a dir=\"rtl\" page, or list the " <>
+             "selector in @physical_on_purpose with the reason:\n" <>
+             Enum.map_join(unlisted, "\n", fn {selector, line, found} ->
+               "  line #{line}: #{selector}: #{Enum.join(found, " ")}"
+             end)
+
+    stale = listed -- Enum.map(physical, &elem(&1, 0))
+    assert stale == [], "listed as physical on purpose, but not physical: #{inspect(stale)}"
+  end
+
+  test "the logical-utility guard knows a physical utility when it sees one" do
+    for text <- [
+          "@apply flex ml-2",
+          "@apply -mr-px",
+          "@apply md:pl-4",
+          "@apply dark:border-l-gray-500",
+          "@apply [&::-webkit-calendar-picker-indicator]:right-0",
+          "@apply right-auto",
+          "@apply rounded-tl-md",
+          "@apply text-right!",
+          "left: 0",
+          "margin-right: 1rem",
+          "text-align: left",
+          "border-top-left-radius: 4px"
+        ] do
+      assert physical_parts(text) != [], "missed: #{text}"
+    end
+
+    for text <- [
+          "@apply ms-2 pe-4 start-0 end-full text-start border-s rounded-e-md inset-x-0",
+          "@apply left-1/2 -translate-x-1/2",
+          "@apply start-auto right-auto left-1/2",
+          "@apply origin-top-left bg-gradient-to-r place-items-center",
+          "inset-inline-start: 0",
+          "text-align: start",
+          "transform-origin: top left",
+          "--pc-dropdown-origin-x: right"
+        ] do
+      assert physical_parts(text) == [], "flagged: #{text}"
+    end
+  end
+
+  defp physical_parts("@apply" <> utilities) do
+    utilities = utilities |> String.split() |> Enum.map(&String.trim_trailing(&1, "!"))
+    centred? = "left-1/2" in utilities
+
+    for utility <- utilities,
+        utility =~ @physical_utility,
+        not (centred? and utility in ["left-1/2", "right-auto"]),
+        do: utility
+  end
+
+  defp physical_parts(declaration) do
+    [property | _] = String.split(declaration, ":", parts: 2)
+
+    if String.trim(property) =~ @physical_property or declaration =~ @physical_property,
+      do: [declaration],
+      else: []
+  end
+
   # The icon sizing contract (default.css, at the pagination previous
   # chevron): in every phx.new app the heroicons plugin emits hero-* into
   # the utilities layer, which beats any components-layer rule, so a pc-*
@@ -531,7 +709,10 @@ defmodule PetalComponents.CssAssetsTest do
       # ends. Everything that has to line up with the thumb goes through
       # --pc-slider-anchor*, which does that conversion once.
       offenders =
-        Regex.scan(~r/^\s*(?:left|right|top|bottom):[^;]*--pc-slider-frac[^;]*;/m, css)
+        Regex.scan(
+          ~r/^\s*(?:left|right|top|bottom|inset-inline-start|inset-inline-end):[^;]*--pc-slider-frac[^;]*;/m,
+          css
+        )
 
       assert offenders == [],
              "slider geometry positioned at the raw fraction: #{inspect(offenders)}"

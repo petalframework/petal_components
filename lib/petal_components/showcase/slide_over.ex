@@ -11,7 +11,7 @@ defmodule PetalComponents.Showcase.SlideOver do
       variant="outline"
       phx-click={show_slide_over("right", "showcase-sheet-profile")}
     >
-      <.icon name="hero-pencil-square" class="w-4 h-4 mr-1" /> Edit profile
+      <.icon name="hero-pencil-square" class="w-4 h-4 me-1" /> Edit profile
     </.button>
 
     <.slide_over
@@ -58,8 +58,8 @@ defmodule PetalComponents.Showcase.SlideOver do
       variant="outline"
       phx-click={show_slide_over("right", "showcase-sheet-cart")}
     >
-      <.icon name="hero-shopping-bag" class="w-4 h-4 mr-1" /> Open cart
-      <.badge color="primary" size="sm" label="3" class="ml-2" />
+      <.icon name="hero-shopping-bag" class="w-4 h-4 me-1" /> Open cart
+      <.badge color="primary" size="sm" label="3" class="ms-2" />
     </.button>
 
     <.slide_over
@@ -117,8 +117,8 @@ defmodule PetalComponents.Showcase.SlideOver do
       variant="outline"
       phx-click={show_slide_over("bottom", "showcase-sheet-filters")}
     >
-      <.icon name="hero-adjustments-horizontal" class="w-4 h-4 mr-1" /> Filters
-      <.badge color="primary" size="sm" label="2" class="ml-2" />
+      <.icon name="hero-adjustments-horizontal" class="w-4 h-4 me-1" /> Filters
+      <.badge color="primary" size="sm" label="2" class="ms-2" />
     </.button>
 
     <.slide_over
@@ -193,7 +193,7 @@ defmodule PetalComponents.Showcase.SlideOver do
       variant="outline"
       phx-click={show_slide_over("bottom", "showcase-sheet-queue")}
     >
-      <.icon name="hero-queue-list" class="w-4 h-4 mr-1" /> Open queue
+      <.icon name="hero-queue-list" class="w-4 h-4 me-1" /> Open queue
     </.button>
 
     <.slide_over
@@ -256,7 +256,7 @@ defmodule PetalComponents.Showcase.SlideOver do
       variant="outline"
       phx-click={show_slide_over("bottom", "showcase-sheet-share")}
     >
-      <.icon name="hero-share" class="w-4 h-4 mr-1" /> Share
+      <.icon name="hero-share" class="w-4 h-4 me-1" /> Share
     </.button>
 
     <.slide_over id="showcase-sheet-share" hide origin="bottom" title="Share this page">
@@ -271,7 +271,7 @@ defmodule PetalComponents.Showcase.SlideOver do
             ]
           }
           type="button"
-          class="flex items-center gap-3 px-2 py-3 text-left transition-colors rounded-lg cursor-pointer hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-white/5"
+          class="flex items-center gap-3 px-2 py-3 text-start transition-colors rounded-lg cursor-pointer hover:bg-gray-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-500 dark:hover:bg-white/5"
         >
           <div class="flex items-center justify-center flex-none w-9 h-9 rounded-full bg-gray-100 dark:bg-white/10">
             <.icon name={icon} class="w-4 h-4 text-gray-500 dark:text-gray-400" />

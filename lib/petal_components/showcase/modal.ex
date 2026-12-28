@@ -36,7 +36,7 @@ defmodule PetalComponents.Showcase.Modal do
       "The most common thing a dialog holds. Fields go in the content inside a form, the submit row goes in the :footer, and the button reaches back into the form with the HTML form attribute - the footer band is outside the form element, and form=\"...\" is how a submit crosses that boundary. On a narrow screen the buttons stack with the primary one on top, under the thumb, and unstack to a right-aligned row from sm up." do
     ~H"""
     <.button color="gray" variant="outline" phx-click={show_modal("showcase-modal-form")}>
-      <.icon name="hero-pencil-square" class="w-4 h-4 mr-1" /> Edit profile
+      <.icon name="hero-pencil-square" class="w-4 h-4 me-1" /> Edit profile
     </.button>
 
     <.modal id="showcase-modal-form" title="Edit profile" hide max_width="md">
@@ -154,7 +154,7 @@ defmodule PetalComponents.Showcase.Modal do
       <:footer>
         <div class="flex items-center justify-between w-full gap-4">
           <.button color="gray" variant="ghost" phx-click={hide_modal("showcase-modal-tertiary")}>
-            <.icon name="hero-book-open" class="w-4 h-4 mr-1" /> Read the docs
+            <.icon name="hero-book-open" class="w-4 h-4 me-1" /> Read the docs
           </.button>
           <div class="flex items-center gap-2">
             <.button

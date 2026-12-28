@@ -88,7 +88,7 @@ defmodule PetalComponents.Showcase.UserDropdownMenu do
           <.dropdown_menu_label>Organizations</.dropdown_menu_label>
           <.dropdown_menu_item link_type="button">
             <.avatar name="Acme Inc" size="2xs" random_color /> Acme Inc
-            <.icon name="hero-check" class="w-4 h-4 ml-auto" />
+            <.icon name="hero-check" class="w-4 h-4 ms-auto" />
           </.dropdown_menu_item>
           <.dropdown_menu_item link_type="button">
             <.avatar name="Northwind" size="2xs" random_color /> Northwind
@@ -103,19 +103,19 @@ defmodule PetalComponents.Showcase.UserDropdownMenu do
           <.dropdown_menu_label>Account</.dropdown_menu_label>
           <.dropdown_menu_item link_type="button">
             <.icon name="hero-user" class="w-4 h-4" /> Profile
-            <kbd class="pc-kbd ml-auto"><span>⇧</span><span>⌘</span>P</kbd>
+            <kbd class="pc-kbd ms-auto"><span>⇧</span><span>⌘</span>P</kbd>
           </.dropdown_menu_item>
           <.dropdown_menu_item link_type="button">
             <.icon name="hero-adjustments-horizontal" class="w-4 h-4" /> Preferences
           </.dropdown_menu_item>
           <.dropdown_menu_row>
             <.icon name="hero-paint-brush" class="w-4 h-4" /> Theme
-            <.color_scheme_switch id="account-panel-scheme" variant="segmented" class="ml-auto" />
+            <.color_scheme_switch id="account-panel-scheme" variant="segmented" class="ms-auto" />
           </.dropdown_menu_row>
           <.dropdown_menu_separator />
           <.dropdown_menu_item link_type="button" class="text-danger-600 dark:text-danger-400">
             <.icon name="hero-arrow-right-start-on-rectangle" class="w-4 h-4" /> Sign out
-            <kbd class="pc-kbd ml-auto"><span>⇧</span><span>⌘</span>Q</kbd>
+            <kbd class="pc-kbd ms-auto"><span>⇧</span><span>⌘</span>Q</kbd>
           </.dropdown_menu_item>
         </.user_dropdown_menu>
       </div>
@@ -129,7 +129,7 @@ defmodule PetalComponents.Showcase.UserDropdownMenu do
     ~H"""
     <div class="flex justify-center py-4">
       <div class="flex w-[460px] max-w-full border border-gray-200 h-72 rounded-xl dark:border-gray-800">
-        <div class="flex flex-col flex-none p-2 border-r w-52 border-gray-200 dark:border-gray-800">
+        <div class="flex flex-col flex-none p-2 border-e w-52 border-gray-200 dark:border-gray-800">
           <div class="px-2 py-1 text-sm font-semibold">Acme Inc</div>
           <div class="mt-2 space-y-0.5">
             <div class="flex items-center gap-2 px-2 py-1.5 text-sm text-gray-500 dark:text-gray-400">
@@ -154,7 +154,7 @@ defmodule PetalComponents.Showcase.UserDropdownMenu do
               <.dropdown_menu_label>Organizations</.dropdown_menu_label>
               <.dropdown_menu_item link_type="button">
                 <.avatar name="Acme Inc" size="2xs" random_color /> Acme Inc
-                <.icon name="hero-check" class="w-4 h-4 ml-auto" />
+                <.icon name="hero-check" class="w-4 h-4 ms-auto" />
               </.dropdown_menu_item>
               <.dropdown_menu_item link_type="button">
                 <.avatar name="Northwind" size="2xs" random_color /> Northwind

@@ -204,11 +204,11 @@ defmodule PetalComponents.LanguageSelectTest do
         current_locale="en"
         language_options={@langs}
         label="Sprache wählen"
-        class="ml-4"
+        class="ms-4"
       />
       """)
 
     assert html =~ "Sprache wählen"
-    assert html =~ "ml-4"
+    assert html =~ "ms-4"
   end
 end

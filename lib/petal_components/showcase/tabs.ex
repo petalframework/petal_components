@@ -35,13 +35,13 @@ defmodule PetalComponents.Showcase.Tabs do
     ~H"""
     <.tabs variant="segmented">
       <.tab variant="segmented" is_active link_type="button">
-        <.icon name="hero-chart-bar" class="w-4 h-4 mr-1.5" /> Dashboard
+        <.icon name="hero-chart-bar" class="w-4 h-4 me-1.5" /> Dashboard
       </.tab>
       <.tab variant="segmented" link_type="button">
-        <.icon name="hero-users" class="w-4 h-4 mr-1.5" /> Team
+        <.icon name="hero-users" class="w-4 h-4 me-1.5" /> Team
       </.tab>
       <.tab variant="segmented" link_type="button">
-        <.icon name="hero-cog-6-tooth" class="w-4 h-4 mr-1.5" /> Settings
+        <.icon name="hero-cog-6-tooth" class="w-4 h-4 me-1.5" /> Settings
       </.tab>
     </.tabs>
     """
